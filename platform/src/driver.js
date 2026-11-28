@@ -4,7 +4,7 @@
    çizim yavaşsa sabit görsele düşer. */
 import {driverGear, driverInfo, rozetler, driverErgonomics} from '../data/vaccino-data.js';
 import {buildRepresentativeParts} from './rep-parts.js';
-import {cutTailDiagonals, buildFrameAdditionsR2, frameModelR2, subModel, clearance} from './frame-1900-r2.js';   // 1900 adayı r2 (bölüm 19.7)
+import {cutTailDiagonals, buildFrameAdditions2000, frameModel2000, subModel, clearance, envelopeAt, stepTubeName} from './frame-2000.js';   // dingil 2000 adayı (hardpoints.json)
 
 /* Sekme → GLB katmanları ve kamera açısı. Kask sekmesi kaskın tüm katmanlarını birlikte vurgular. */
 const equipment = {
@@ -452,10 +452,9 @@ export function initializeDriver() {
       shoulderWidth: {mm: 2 * (600 - 15), a: S2D(2150, 520, -585), b: S2D(2150, 520, 585)}
     };
   }
-  /* Bacak/ayak – en yakın boru: Suit ve Shoes köşe noktaları (kalçanın önü, STEP x < 1300) ile 1900 adayı şasinin
-     (kesilmiş STEP ağı + r2 aday boruları: dört kapalı çember dahil) yüzeyi arasındaki en kısa mesafe. Sürücü → STEP: X = 1400 − 1000z, Y = 1000y − 135, Z = 1000x. */
-  function legClearance() {
-    if (!ergo?.model) return null;
+  /* Bacak/ayak – en yakın boru: Suit ve Shoes köşe noktaları (kalçanın önü, STEP x < 1300) ile dingil 2000 adayı şasinin
+     (kesilmiş STEP ağı + hardpoints.json frame_tubes) yüzeyi arasındaki en kısa mesafe. Sürücü → STEP: X = 1400 − 1000z, Y = 1000y − 135, Z = 1000x. */
+  function legPoints() {
     const pts = [], v = new T.Vector3();
     for (const name of ['Suit', 'Shoes']) for (const mesh of layerMeshes.get(name) || []) {
       const pos = mesh.geometry.attributes.position; mesh.updateMatrixWorld(true);
@@ -464,11 +463,17 @@ export function initializeDriver() {
         const X = 1400 - v.z * 1000; if (X < 1300) pts.push([X, v.y * 1000 - 135, v.x * 1000]);
       }
     }
+    return pts;
+  }
+  function legClearance() {
+    if (!ergo?.model) return null;
+    const pts = legPoints();
     if (!pts.length) return null;
     const min = [0, 1, 2].map(k => Math.min(...pts.map(p => p[k]))), max = [0, 1, 2].map(k => Math.max(...pts.map(p => p[k])));
     const local = subModel(ergo.model, min, max, 250);
     let best = {mm: Infinity};
     for (const p of pts) { const r = clearance(p, local, 250); if (r.mm < best.mm) best = {...r, p}; }
+    if (best.ad === 'STEP şasi borusu' && best.at) best.ad = stepTubeName(best.at);
     return best;
   }
   const limitOf = item => { const m = /≥\s*([\d.]+)/.exec(item.sinir) || /≥\s*([\d.]+)/.exec(item.madde || ''); return m ? +m[1].replace('.', '') : null; };
@@ -482,10 +487,10 @@ export function initializeDriver() {
     let model = null;
     for (const name of ['Frame', 'UnknownPartL', 'UnknownPartR']) {
       const m = gltf.scene.getObjectByName(name); if (!m) continue;
-      if (name === 'Frame') { cutTailDiagonals(m); model = frameModelR2(m); }      // 1900 adayı: kuyruk köşegenleri x > 2175 silinir
+      if (name === 'Frame') { cutTailDiagonals(m); model = frameModel2000(m); }      // dingil 2000 adayı: kuyruk köşegeni kalan parçası x ≤ 2140'ta biter
       m.visible = true; m.material = name === 'Frame' ? steel : pillar; frameHolder.add(m);
     }
-    frameHolder.add(buildFrameAdditionsR2(T, new T.MeshStandardMaterial({color: 0xCBB98B, metalness: .5, roughness: .36, transparent: true, opacity: .7, depthWrite: false})));
+    frameHolder.add(buildFrameAdditions2000(T, new T.MeshStandardMaterial({color: 0xCBB98B, metalness: .5, roughness: .36, transparent: true, opacity: .7, depthWrite: false})));
     const parts = buildRepresentativeParts(T);
     frameHolder.add(parts.seat);
     group.add(frameHolder);
@@ -519,7 +524,19 @@ export function initializeDriver() {
         if (!r) { p.textContent = 'Bacak/ayak – en yakın boru: ölçülemedi.'; return p; }
         const where = `${r.ad}, x ≈ ${Math.round(r.at[0])}`;
         if (r.mm <= 0) p.classList.add('is-fail');
-        p.append(`Bacak/ayak – en yakın boru (1900 adayı r2 şasi): `, Object.assign(document.createElement('b'), {textContent: r.mm <= 0 ? `çakışma (${Math.round(r.mm)} mm)` : `${Math.round(r.mm)} mm`}), ` · ${where} `, badge({rozet: 'dogrula'}));
+        p.append(`Bacak/ayak – en yakın boru (dingil 2000 adayı şasi): `, Object.assign(document.createElement('b'), {textContent: r.mm <= 0 ? `çakışma (${Math.round(r.mm)} mm)` : `${Math.round(r.mm)} mm`}), ` · ${where} `, badge({rozet: 'dogrula'}));
+        return p;
+      })(),
+      (() => {
+        /* Mekanik ekip raporu: ön çember aralığında (x 370–500) ayak/bacak zarfı ve çakıştığı boru, poz başına */
+        const p = document.createElement('p'); p.className = 'ergo-line'; p.id = 'ergo-envelope';
+        const e = ergo?.model ? envelopeAt(legPoints(), ergo.model, [370, 500]) : null, pose = mode === 'mileage' ? 'Mileage' : 'ADC';
+        const mm = n => `${Math.round(n)}`;
+        if (!e) { p.textContent = `Ayak/bacak zarfı x 370–500 (${pose}): ölçülemedi.`; return p; }
+        if (!e.n) { p.textContent = `Ayak/bacak zarfı x 370–500 (${pose}): bu aralıkta ayak/bacak noktası yok.`; return p; }
+        if (e.hits.length) p.classList.add('is-fail');
+        p.append(`Ayak/bacak zarfı x 370–500 (${pose}): y ${mm(e.y[0])}…${mm(e.y[1])}, z ${mm(e.z[0])}…${mm(e.z[1])} mm · `,
+          Object.assign(document.createElement('b'), {textContent: e.hits.length ? `çakışma: ${e.hits.map(h => `${h.ad} (${mm(h.mm)} mm)`).join(', ')}` : `en yakın ${e.worst.ad} ${mm(e.worst.mm)} mm`}), ' ', badge({rozet: 'dogrula'}));
         return p;
       })(),
       Object.assign(document.createElement('p'), {className: 'drawer-caveat', textContent: driverErgonomics.not}));

@@ -4,6 +4,7 @@
   "type": "module",
   "description": "VACCİNO showcase site. Static files; no build step and no dependencies.",
   "scripts": {
-    "check:data": "node tools/check-data.mjs"
+    "check:data": "node tools/check-data.mjs && node tools/suspension/check-kinematics.mjs",
+    "check:kinematics": "node tools/suspension/check-kinematics.mjs"
   }
 }

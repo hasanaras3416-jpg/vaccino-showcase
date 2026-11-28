@@ -10,6 +10,21 @@
  *  - Bırakılan planlar yalnızca `eskiPlan` arşivinde ve "Eski plan" rozetiyle durur.
  */
 
+import hardpoints from './hardpoints.json' with {type: 'json'};
+import suspResults from './susp_results.json' with {type: 'json'};
+
+/* Süspansiyon sayıları elle yazılmaz: konumlar hardpoints.json (mekanik ekip), hesaplar susp_results.json (susp_calc.py). */
+const HP = hardpoints, HV = hardpoints.vehicle, AX = suspResults.axles, ST = suspResults.steering;
+const trN = n => Math.round(n).toLocaleString('tr-TR');
+const sgn = (n, k) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(k)}`;
+const yz = p => [p[2], p[1]], mid = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+const armLen = (key, arm) => { const a = HP[key][arm], i = yz(mid(a.pivot_fore, a.pivot_aft)), o = yz(a.outer); return Math.round(Math.hypot(o[0] - i[0], o[1] - i[1])); };
+const coilAngle = key => {   // coilover dikeyden açı (önden görünüş), susp_calc.py analyse ile aynı tanım
+  const lo = HP[key].lower_arm, cv = HP[key].coilover, i = yz(mid(lo.pivot_fore, lo.pivot_aft)), o = yz(lo.outer), f = cv.lower.fraction, t = yz(cv.upper);
+  const s = [i[0] + f * (o[0] - i[0]), i[1] + f * (o[1] - i[1])]; return Math.atan2(Math.abs(s[0] - t[0]), Math.abs(s[1] - t[1])) * 180 / Math.PI;
+};
+const both = fn => [fn('front'), fn('rear')];
+
 export const rozetler = {beyan: 'Ekip beyanı', aday: 'Aday', tahmin: 'Tahmin', dogrula: 'Doğrulanacak', eski: 'Eski plan'};
 /* Rozetli satır: metin + rozet. */
 const r = (metin, rozet) => ({metin, rozet});
@@ -39,7 +54,7 @@ export const stats = [
 export const parts = [
   {id: 'frame', ad: 'Şasi', grup: 'Mekanik', durum: 'Ø30 boru çizimi', rozet: 'aday',
     gorev: 'Tüm parçaları bir arada tutan alüminyum boru iskelet (space frame).',
-    olcu: [r('2.830 × 1.230 × 980 mm (boy × genişlik × yükseklik; tekerlek ve kabuk hariç)', 'aday'), r('Ø30 × 2 mm alüminyum 6061-T6 boru', 'beyan'), r('İskelet ≈ 17 kg (plaka ve kaynak hariç)', 'tahmin'), r('1900 adayında tekerler şasi içinde; toplam boy ≈ şasi boyu 2.830 mm', 'aday')],
+    olcu: [r('2.830 × 1.230 × 980 mm (boy × genişlik × yükseklik; tekerlek ve kabuk hariç)', 'aday'), r('Ø30 × 2 mm alüminyum 6061-T6 boru', 'beyan'), r('İskelet ≈ 17 kg (plaka ve kaynak hariç)', 'tahmin'), r(`Dingil ${trN(HV.wheelbase)} adayında tekerler şasi içinde; toplam boy ≈ şasi boyu 2.830 mm`, 'aday')],
     ayrinti: ['Ön ve arka çift salıncak. Koltuk ve direksiyon kutusunun mil çıkışı araç ortasında.', 'İmalatçı Şahinler Metal; imalat tarihi belli değil.', 'Bağlantı noktaları kilitlenmeden imalata verilmeyecek.', 'Çizimde olmayan tekerlek, süspansiyon, tahrik, koltuk, direksiyon ve kabuk 3B’de temsilidir.', r('Ön cam direkleri şasi gövdesinden ayrı çizilmiş; kaynakla bağlanıp bağlanmayacağı ve yük taşıyıp taşımadığı doğrulanacak.', 'beyan')]},
   {id: 'suspension', ad: 'Süspansiyon', grup: 'Mekanik', durum: 'Çift salıncak · ön ve arka', rozet: 'beyan',
     gorev: 'Tekerlekleri şasiye bağlar, yol hareketini karşılar.',
@@ -72,7 +87,7 @@ export const parts = [
   {id: 'battery', ad: 'Batarya', grup: 'Elektrik', durum: 'Aday', rozet: 'aday',
     gorev: 'Motoru ve elektroniği besleyen enerji paketi.',
     olcu: [r('15S3P LiFePO₄ · 48 V · 18 Ah · 864 Wh', 'aday'), r('Tam dolu 54,75 V (3,65 V/hücre)', 'aday'), r('Şimdilik 9×5 kutu ≈ 316 × 220 × 90 mm', 'tahmin')],
-    ayrinti: [r('1900 adayında kutu diferansiyelin arkasında, x ≈ 2.600–2.820 mm. Önceki konumdaki arka halka çakışması (x = 2150) bu yerleşimde yok.', 'aday'), 'Hücre adayı IFR32700 3,2 V 6 Ah.', 'Kutu seçimi değişebilir; sürücü bölmesinin arkasında kalmalı.', 'Hücre, BMS, şarj cihazı ve güvenlik tasarımı seçilmedi.', r('Shell sınırı: 60 V ve 1.000 Wh', 'dogrula')]},
+    ayrinti: [r('Dingil 2000 adayında kutu diferansiyelin arkasında, x ≈ 2.600–2.820 mm. Önceki konumdaki arka halka çakışması (x = 2150) bu yerleşimde yok.', 'aday'), 'Hücre adayı IFR32700 3,2 V 6 Ah.', 'Kutu seçimi değişebilir; sürücü bölmesinin arkasında kalmalı.', 'Hücre, BMS, şarj cihazı ve güvenlik tasarımı seçilmedi.', r('Shell sınırı: 60 V ve 1.000 Wh', 'dogrula')]},
   {id: 'drive', ad: 'Motor sürücüsü', grup: 'Elektrik', durum: 'Seçilmedi', rozet: 'dogrula',
     gorev: 'Motora ne zaman, ne kadar güç gideceğini yönetir.',
     olcu: ['Yeni araç için sürücü seçilmedi'],
@@ -106,11 +121,16 @@ export const systems = {
     derin: {etiket: 'Mekanik 3B sergisi', href: '#/mechanical'},
     kartlar: [
       {baslik: 'Şasi', deger: '2.830 × 1.230 mm', not: 'Ø30 × 2 mm alüminyum boru', rozet: 'aday',
-        ayrinti: ['STEP çizimi; yükseklik 980 mm, tekerlek ve kabuk hariç.', r('Boru Ø30 × 2 mm, alüminyum 6061-T6.', 'beyan'), r('İskelet ≈ 17 kg; plaka, kaynak ve bağlantılar hariç.', 'tahmin'), r('1900 adayında tekerler şasi içinde; toplam boy ≈ şasi boyu 2.830 mm.', 'aday'), 'İmalatçı Şahinler Metal; tarih belli değil.', 'Bağlantı noktaları kilitlenmeden imalata verilmeyecek.', 'Kaynak bölgesi dayanımı ve yuvarlanma koruması ayrıca doğrulanacak.', 'Çizimde olmayan parçalar 3B’de temsilidir.'], href: '#/mechanical/chassis'},
+        ayrinti: ['STEP çizimi; yükseklik 980 mm, tekerlek ve kabuk hariç.', r('Boru Ø30 × 2 mm, alüminyum 6061-T6.', 'beyan'), r('İskelet ≈ 17 kg; plaka, kaynak ve bağlantılar hariç.', 'tahmin'), r(`Dingil ${trN(HV.wheelbase)} adayında tekerler şasi içinde; toplam boy ≈ şasi boyu 2.830 mm.`, 'aday'), 'İmalatçı Şahinler Metal; tarih belli değil.', 'Bağlantı noktaları kilitlenmeden imalata verilmeyecek.', 'Kaynak bölgesi dayanımı ve yuvarlanma koruması ayrıca doğrulanacak.', 'Çizimde olmayan parçalar 3B’de temsilidir.'], href: '#/mechanical/chassis'},
       {baslik: 'Tahrik', deger: 'Orta motor', not: 'Yarım diferansiyel · mafsallı aks', rozet: 'beyan',
         ayrinti: ['Zincir ve hub motor bırakıldı (Eski plan).', r('Motor etiketi 48 V · 1000 W · 450 dev/dk; anlamı doğrulanacak.', 'dogrula'), 'Marka ve model: Seçilmedi / model bilinmiyor; numune test edilecek.', r('450 dev/dk etiket değeri; motor milinde mi çıkışta mı olduğu doğrulanacak.', 'dogrula'), r('48 V × 20 A = 960 W; etiketteki 1000 W ile uyuşmuyor. Etiket yaklaşık kabul edilir.', 'dogrula'), 'Dişli oranı, aks mili ve flanş henüz bilinmiyor.', 'Birimin üstündeki disk fren sökülecek.', r('Seyir hedefi 30–35 km/sa; Mileage’ı bitirmek için gereken ortalama ≥ 25 km/sa (2026 Chapter II referansı).', 'tahmin'), r('Basit tur modeliyle gereken seyir hızı ≈ 27,4 km/sa.', 'tahmin')], href: '#/mechanical/transmission'},
       {baslik: 'Süspansiyon ve direksiyon', deger: 'Çift salıncak', not: 'Ön ve arka · merkez girişli kremayer', rozet: 'beyan',
-        ayrinti: ['Bağlantı noktaları ve kinematik açık; STEP çiziminde bağlantı tablası yok.', r('Alt kol: ön 207 mm, arka 165 mm; coilover ön ≈302 mm, 40° / arka ≈272 mm, 32°; strok ≥35 mm (1900 adayı r2, CAD’de doğrulanmadı).', 'aday'), r('Göbek rulmanı adayı DAC35680037.', 'aday'), 'Direksiyon: kremayer, mil çıkışı araç ortasında; direksiyon kutusu seçilmedi.', r('Step motor NEMA 43 olarak anılıyor; etiket teyidi bekliyor.', 'dogrula'), 'Elle ve otonom kullanım için dişli kutusu yapılacak.', r('Tekerlek 16 inç; jant ve lastik alınmadı.', 'beyan'), r('Kural: 14–18 inç jant, lastik en az 80 mm.', 'dogrula'), r('Lastik dış çapı ≈ 500 mm varsayımı.', 'tahmin')], href: '#/mechanical/suspension'},
+        ayrinti: ['Bağlantı noktaları ve kinematik açık; STEP çiziminde bağlantı tablası yok.', r(`Alt kol: ön ${armLen('front', 'lower_arm')} mm, arka ${armLen('rear', 'lower_arm')} mm; coilover ön ≈${Math.round(AX.front.coilover_len_mm)} mm / arka ≈${Math.round(AX.rear.coilover_len_mm)} mm; MR ${AX.front.MR} / ${AX.rear.MR}; strok ≥${HP.front.coilover.stroke_min} mm (dingil ${trN(HV.wheelbase)} adayı, CAD’de doğrulanmadı).`, 'aday'),
+          r(`Yay Ks ön ${AX.front.Ks_N_per_mm} N/mm (${AX.front.Ks_lb_per_in} lb/in), arka ${AX.rear.Ks_N_per_mm} N/mm (${AX.rear.Ks_lb_per_in} lb/in); damper c düşük/yüksek ön ${AX.front.c_low_Ns_per_m} / ${AX.front.c_high_Ns_per_m}, arka ${AX.rear.c_low_Ns_per_m} / ${AX.rear.c_high_Ns_per_m} Ns/m.`, 'aday'),
+          r(`Roll center ${AX.front.roll_center_mm.toFixed(1)} / ${AX.rear.roll_center_mm.toFixed(1)} mm; kamber kazancı ${sgn(AX.front.camber_gain_deg_per_25, 2)}° / ${sgn(AX.rear.camber_gain_deg_per_25, 2)}° (+25 mm); gereken strok ≈${AX.front.shock_travel_needed_mm} / ≈${AX.rear.shock_travel_needed_mm} mm.`, 'aday'),
+          r(`Direksiyon açısı: dış ${ST.outer_deg}°, iç ${ST.inner_deg}°, stoper ${ST.stop_inner_deg}° (Ackermann doğrulanmadı).`, 'aday'),
+          r(`Ön ağırlık payı ${HV.front_weight_share} (varsayım); yay ve damper buna bağlı.`, 'dogrula'),
+          r('Rot kolu z değerleri hardpoints.json’da yok; rot kolu çizilmedi.', 'dogrula'), r('Göbek rulmanı adayı DAC35680037.', 'aday'), 'Direksiyon: kremayer, mil çıkışı araç ortasında; direksiyon kutusu seçilmedi.', r('Step motor NEMA 43 olarak anılıyor; etiket teyidi bekliyor.', 'dogrula'), 'Elle ve otonom kullanım için dişli kutusu yapılacak.', r('Tekerlek 16 inç; jant ve lastik alınmadı.', 'beyan'), r('Kural: 14–18 inç jant, lastik en az 80 mm.', 'dogrula'), r('Lastik dış çapı ≈ 500 mm varsayımı.', 'tahmin')], href: '#/mechanical/suspension'},
       {baslik: 'Fren', deger: '4 disk · çift devre', not: 'Hidrolik · disk ve kaliper seçilmedi', rozet: 'beyan',
         ayrinti: [r('Madde 51: tek pedal, çift devre, disk en az 3 mm.', 'dogrula'), 'Ticari parça; disk çapı ve kaliper: Seçilmedi.'], href: '#/mechanical/braking'}
     ]
@@ -325,7 +345,7 @@ export const driverErgonomics = {
     {id: 'cabinHeight', ad: 'İç yükseklik (taban borusu üstü – çatı borusu altı)', sinir: '≈ 920 mm', madde: 'Madde 45f: ≥ 880', rozet: 'dogrula'},
     {id: 'shoulderWidth', ad: 'Omuz hizası iç genişlik (arka halka)', sinir: '≥ 700 mm', madde: 'Madde 45f', rozet: 'dogrula'}
   ],
-  // Bacak/ayak – en yakın boru artık sahnede ölçülür (driver.js · legClearance, 1900 adayı şasi)
+  // Bacak/ayak – en yakın boru artık sahnede ölçülür (driver.js · legClearance, dingil 2000 adayı şasi)
   not: 'Görsel kontrol; mühendislik doğrulaması değil. Ölçüler Ø30 STEP çizimi ve referans sürücü (174 cm) modelinden alınır.'
 };
 
@@ -337,45 +357,55 @@ export const chassisStatus = {
     r('İmalata serbest bırakma bekliyor; bağlantı noktaları kilitlenmeden imalat yok', 'beyan'),
     r('Yer yüksekliği ≈ 120 mm (en alçak boru dış yüzü – zemin)', 'tahmin'),
     r('Kural: yer yüksekliği ≥ 100 mm, sürücü ve balast ile', 'dogrula'),
-    r('Dingil x ≈ 550 / 2.450 mm (ön / arka) · dingil mesafesi 1.900 mm', 'aday'),
-    r('İz ≈ 1.010 / 875 mm (ön / arka)', 'aday'),
-    r('Alt kol: ön 207 mm, arka 165 mm (r2)', 'aday'),
-    r('Akü x ≈ 2.600–2.820 mm, diferansiyel arkasında; kuyruk köşegenleri x ≤ 2.175’te biter (1900 adayı)', 'aday')
+    r(`Dingil x ≈ ${trN(HV.x_front)} / ${trN(HV.x_rear)} mm (ön / arka) · dingil mesafesi ${trN(HV.wheelbase)} mm`, 'aday'),
+    r(`İz ≈ ${trN(HV.track_front)} / ${trN(HV.track_rear)} mm (ön / arka)`, 'aday'),
+    r(`Alt kol: ön ${armLen('front', 'lower_arm')} mm, arka ${armLen('rear', 'lower_arm')} mm (hardpoints.json ${HP.version})`, 'aday'),
+    r('Akü x ≈ 2.600–2.820 mm, diferansiyel arkasında; kuyruk köşegeni kalan parçası x ≤ 2.140’ta düğümde biter (dingil 2000 adayı)', 'aday')
   ],
   eklenecek: {baslik: 'Şasiye eklenecekler', rozet: 'beyan',
     maddeler: ['Omuz hizası enine boru', 'Çatı orta enine boru', 'Taban paneli', 'Sürücü–enerji bölmesi paneli', 'Balast ve çekme kancası noktaları', 'Çelik akü tepsisi']},
   not: 'Tekerlek, süspansiyon, tahrik, koltuk, direksiyon ve kabuk 3B’de temsilidir. Ön cam direkleri şasi gövdesinden ayrı çizilmiştir.'
 };
 
-/* Süspansiyon ADAYI · dingil mesafesi 1900, revizyon 2 (mekanik ekip, 28 Kasım 2026; Vaccino_Suspansiyon_Bolum19.md bölüm 19.7).
-   Değerler kaynaktaki gibidir. ADAY – doğrulanmadı (CAD'de doğrulanmadı). 19.7'de yeniden verilmeyen satırlar önceki hesaptandır (not). */
-export const suspension1900 = {
-  baslik: 'Süspansiyon adayı · dingil mesafesi 1900 · r2',
+/* Süspansiyon ADAYI · dingil mesafesi hardpoints.json'dan. Tüm sayılar hardpoints.json (konum) ve susp_results.json (susp_calc.py) dosyalarından
+   üretilir; burada elle süspansiyon sayısı yazılmaz. ADAY – doğrulanmadı (CAD/FEM'de doğrulanmadı). */
+export const suspension2000 = {
+  baslik: `Süspansiyon adayı · dingil mesafesi ${trN(HV.wheelbase)}`,
   etiket: 'ADAY – doğrulanmadı',
-  kaynak: 'Mekanik ekip, 28 Kasım 2026 · Vaccino_Suspansiyon_Bolum19.md bölüm 19.7',
+  kaynak: `Konumlar: platform/data/hardpoints.json (${HP.version}, ${HP.date}) · hesap: tools/suspension/susp_calc.py → susp_results.json (input_sha1 ${suspResults.input_sha1})`,
   sutunlar: ['', 'Ön', 'Arka'],
   satirlar: [
-    ['Alt kol', '207 mm', '165 mm'],
-    ['Coilover (boy, dikeyden açı)', '≈302 mm, 40°', '≈272 mm, 32°'],
-    ['MR (coilover)', '0.57', '0.63'],
-    ['Yay (Ks)', '≈31 N/mm (177 lb/in)', '≈27 N/mm (154 lb/in)'],
-    ['Damper c düşük/yüksek hız', '2797 / 1290 Ns/m', '2250 / 1038 Ns/m'],
-    ['Kamber kazancı (+25 mm bump)', '−0.69°', '−0.82°/25 mm'],
-    ['Roll center (zeminden)', '36 mm', '37 mm'],
-    ['Strok: bump stop / droop', '+20 / −25 mm', '+20 / −25 mm'],
-    ['Gerekli strok', '≈25 mm', '≈28 mm'],
-    ['Coilover stroku', '≥35 mm', '≥35 mm'],
-    ['Temas noktası yanal kayma', '+0.3 mm', '−0.5 mm'],
-    ['Tekerlek rate Kw', '10.0 N/mm', '10.7 N/mm'],
-    ['Doğal frekans', '2.2 Hz', '2.4 Hz']
+    ['Alt kol / üst kol (önden görünüş)', ...both(k => `${armLen(k, 'lower_arm')} / ${armLen(k, 'upper_arm')} mm`)],
+    ['Coilover (boy, dikeyden açı)', ...both(k => `≈${AX[k].coilover_len_mm.toFixed(1)} mm, ${coilAngle(k).toFixed(1)}°`)],
+    ['Coilover düzlemi · üst bağlantı', ...both(k => `x ${HP[k].coilover.lower.plane_x} · (x ${HP[k].coilover.upper[0]}, y ${HP[k].coilover.upper[1]}, z ±${HP[k].coilover.upper[2]})`)],
+    ['MR (ort.; bump / droop)', ...both(k => `${AX[k].MR} (${AX[k].MR_bump} / ${AX[k].MR_droop})`)],
+    ['Yay (Ks)', ...both(k => `${AX[k].Ks_N_per_mm} N/mm (${AX[k].Ks_lb_per_in} lb/in)`)],
+    ['Damper c düşük/yüksek hız', ...both(k => `${AX[k].c_low_Ns_per_m} / ${AX[k].c_high_Ns_per_m} Ns/m`)],
+    ['Kamber kazancı (+25 mm bump)', ...both(k => `${sgn(AX[k].camber_gain_deg_per_25, 2)}°`)],
+    ['Roll center (zeminden)', ...both(k => `${AX[k].roll_center_mm.toFixed(1)} mm`)],
+    ['Tekerlek hareketi: bump stop / droop', ...both(() => `+${HV.wheel_travel.bump} / −${HV.wheel_travel.droop} mm`)],
+    ['Gereken strok', ...both(k => `≈${AX[k].shock_travel_needed_mm} mm`)],
+    ['Coilover stroku (en az)', ...both(k => `≥${HP[k].coilover.stroke_min} mm`)],
+    ['Temas noktası yanal kayma (+25 mm)', ...both(k => `${sgn(AX[k]['scrub_mm_at_+25'], 2)} mm`)],
+    ['Tekerlek rate Kw', ...both(k => `${AX[k].Kw_N_per_mm} N/mm`)],
+    ['Yaylı kütle (köşe)', ...both(k => `${AX[k].sprung_kg} kg`)],
+    ['Doğal frekans · sönüm ζ düşük/yüksek', ...both(k => `${HV.ride_freq_Hz[k]} Hz · ${HV.zeta.low} / ${HV.zeta.high}`)]
   ],
-  not: 'Temas noktası yanal kayma, tekerlek rate ve doğal frekans 19.7’de yeniden verilmedi; önceki hesaptan.',
-  ackermann: 'Ackermann %100 (L=1900, iz 1010): iç 22.1°, dış 18.5°, dönüş çapı ≈5.1 m (kural ≤6 m).'
+  uyarilar: suspResults.warnings,
+  dogrulanacak: [
+    r(`Ön ağırlık payı ${HV.front_weight_share} (varsayım; toplam ${HV.mass_total_kg} kg). Yay, damper ve tekerlek yükü buna bağlı.`, 'dogrula'),
+    r(`Rot kolu z değerleri yok (hardpoints.json: "${HP.front.tie_rod.note}"). Rot kolu çizilmedi; rot kolu denetimleri ölçülemedi.`, 'dogrula')
+  ],
+  ackermann: `Ackermann %100 (L=${HV.wheelbase}, iz ${HV.track_front}, hedef R ${HV.turning.R_target_m} m, ölçüm "${HV.turning.measure}"): dış ${ST.outer_deg}°, iç ${ST.inner_deg}°, stoper (iç) ${ST.stop_inner_deg}°.`,
+  donusKurali: r('Dönüş yarıçapı ≤6 m (daire merkezi – dış tekerlek). Ölçüm noktası kuralda yazmıyor; Shell\'e sorulacak.', 'dogrula'),
+  direksiyon: ST,
+  mekanikBaslik: 'Şasi değişiklikleri · mekanik ekip metni (aynen; hepsi aday, CAD’de doğrulanmadı)',
+  mekanikMetin: "1) Ayak çakışması: konum değil, enine boru sorun\n\nÖnceki varsayımım yanlıştı: çemberi öne alınca çakışma −8'den −10'a büyüdü. \"Ayaklar x≳630'da\" demiştim, öyle değilmiş. Ayak/bacak zarfı çember aralığında zaten var.\nÇözüm: çemberlerin y=246'daki enine borularını kaldır. Dikmeler z=±250'de kalsın (taban/ray'dan y=246'ya, gerekirse burun üst rayına kadar). Dikme üstleri arasına boyuna bağ koy: ön x=370→500, arka x=2360→2540.\nRijitlik: enine rijitlik tabandan ve mevcut burun/üst raylardan gelecek. FEM bakmalı.\nRapor: hangi boruyla çakıştığını ve ayak/bacak zarfının y ve z aralığını x=370–500'de ver.\n\n2) Coilover dikmeden geçiyor: düzlemini çemberden çıkar\n\nÜst bağlantı: (z=250, y=246), yani boyuna bağın üstünde. Ön x=450, arka x=2395. MR biraz yükseliyor: ön 0.591, arka 0.654.\nÖn düzlem: x=450 (dingil). Alt uç A-kolun çapraz borusuna bağlanır, bacaklar o noktada x≈430/463. Rot kolu x≈330'da olduğu için çakışma kalmaz.\nArka düzlem: x=2395, tahrik aksından 55 mm uzak. Alt uç bacaktan yaklaşık 33 mm braketle bağlanır. CV körüğü ile coilover arasındaki en küçük mesafeyi ölç.\nDikmeye mesafe: yay merkezi ile dikme arası yaklaşık 46 mm.\n\n3) Arka teker +25 mm'de 11 mm\n\nEn yakın boru: muhtemelen x≤2175'te biten \"temsili\" kısa parça. Teker ön kenarı x≈2200. Hangi boru olduğunu raporla.\nÇözüm: o parçayı düğümde bitir (x≤2140) ya da sil.\nBump stop: +20 yerine +15 mm düşünülebilir. Hedef: dinamik ≥25 mm.\n\nYeni değerler (eski 19.9 yay/damper değerlerini geçersiz kılar)\n| | Ön | Arka |\n|---|---|---|\n| MR | 0.591 | 0.654 |\n| Coilover boyu | ≈290 mm | ≈262 mm |\n| Yay | 22.0 N/mm (125 lb/in) | 31.8 N/mm (182 lb/in) |\n| Damper düşük/yüksek | 2015 / 930 Ns/m | 2626 / 1212 Ns/m |\n| Gereken strok | ≈26 mm | ≈29 mm |\nStrok için ≥35 mm koru. Roll center 35.5/37.0 mm, kamber kazancı −0.69/−0.82°."
 };
 
 /* Belirsiz konular: Sistemler › Mekanik ekranındaki "Açık sorular" kartı. */
 export const acikSorular = [
-  {soru: 'Alt kol boyu', not: 'Ön 207 mm, arka 165 mm (1900 adayı r2; CAD’de doğrulanmadı).', rozet: 'aday'},
+  {soru: 'Alt kol boyu', not: `Ön ${armLen('front', 'lower_arm')} mm, arka ${armLen('rear', 'lower_arm')} mm (dingil ${trN(HV.wheelbase)} adayı; CAD’de doğrulanmadı).`, rozet: 'aday'},
   {soru: 'Koltuk konumu ve modeli', not: 'Elde bir otomobil koltuğu var; gerekirse yarış koltuğu alınacak.'},
   {soru: 'Motor dişli oranı', not: 'Aks mili ve flanş da bilinmiyor; numune testiyle ölçülecek.'},
   {soru: 'Şasi imalat tarihi', not: 'İmalatçı Şahinler Metal; bağlantı noktaları kilitlenmeden imalat yok.'},

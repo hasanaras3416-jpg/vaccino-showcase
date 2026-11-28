@@ -7,6 +7,7 @@
  * Çıkış kodu: çelişki varsa 1, yoksa 0. Paket bağımlılığı yoktur.
  */
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {dirname, join} from 'node:path';
 
@@ -84,8 +85,18 @@ for (const race of data.races) {
   if (race.genel.filter(isVerify).length > 2) warn(`races.${race.id}: 2'den fazla "Doğrulanacak" rozeti`);
 }
 
+/* 9. Süspansiyon tek kaynak: susp_results.json, hardpoints.json'un güncel hâlinden üretilmiş olmalı (saf Node, Python gerekmez) */
+{
+  const sha = createHash('sha1').update(readFileSync(join(root, 'platform/data/hardpoints.json'))).digest('hex').slice(0, 12);
+  for (const file of ['susp_results.json', 'susp_curve.json']) {
+    const got = JSON.parse(readFileSync(join(root, 'platform/data', file), 'utf8')).input_sha1;
+    if (got !== sha) warn(`${file} eski: input_sha1 ${got} ≠ hardpoints.json SHA1 ${sha}. Yeniden üretin:\n      python tools/suspension/susp_calc.py platform/data/hardpoints.json\n      (betik çıktıyı çalışma dizinine yazar: platform/data içinden çalıştırın; susp_curve.json için tools/suspension/export_curve.py)`);
+  }
+}
+
 /* 8. Dingil mesafesi 1900 adayı: eski arka dingil / dingil mesafesi (2825 / 2275) ekran verisinde kalmasın */
-for (const value of ['2.825', '2825', '2.275', '2275', 'arka 130 mm', '≈ 395', '≈ 373', '0.61', '26.9 N/mm', '2443']) {   // 2825/2275: eski yerleşim; diğerleri 1900 r1 değerleri (r2: bölüm 19.7)
+for (const value of ['2.825', '2825', '2.275', '2275', 'arka 130 mm', '≈ 395', '≈ 373', '0.61', '26.9 N/mm', '2443',   // 2825/2275: eski yerleşim; diğerleri 1900 r1 değerleri
+  '≈302', '≈272', '2797', '1290 Ns', '1038 Ns', '177 lb', '154 lb', '22.1°', '18.5°', 'L=1900', 'mesafesi 1900', '1.900 mm', '2.175']) {   // 1900 r2 değerleri (dingil 2000 ile geçersiz)
   const where = JSON.stringify({...data, eskiPlan: undefined});
   if (where.includes(value)) warn(`Eski yerleşim değeri "${value}" vaccino-data.js içinde duruyor`);
 }

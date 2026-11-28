@@ -1,0 +1,48 @@
+{
+  "schema": "vaccino-hardpoints/1",
+  "version": "0.1-ADAY",
+  "date": "2026-11-28",
+  "status": "ADAY - CAD/FEM ile dogrulanmadi",
+  "units": "mm, derece, kg, N",
+  "axes": "X boyuna (0 burun, 2800 kuyruk), Y dikey (zemin boru y=0), Z yanal. Yalniz +z yari (sag) verilir; sol = z isareti ters (ayna).",
+  "vehicle": {
+    "wheelbase": 2000,
+    "x_front": 450,
+    "x_rear": 2450,
+    "track_front": 1010,
+    "track_rear": 875,
+    "tyre_R": 250,
+    "tyre_W": 90,
+    "wheel_center_y": 115,
+    "ground_y": -135,
+    "mass_total_kg": 215,
+    "front_weight_share": 0.42,
+    "unsprung_kg": {"front": 7.0, "rear": 7.5},
+    "Kt_N_per_mm": 150,
+    "ride_freq_Hz": {"front": 2.2, "rear": 2.4},
+    "zeta": {"low": 0.65, "high": 0.30},
+    "wheel_travel": {"bump": 20, "droop": 25},
+    "turning": {"R_target_m": 5.9, "measure": "temas", "stop_inner_deg": 24.5}
+  },
+  "front": {
+    "wheel_center": [450, 115, 505],
+    "lower_arm": {"pivot_fore": [370, 15, 270], "pivot_aft": [500, 15, 270], "outer": [450, 15, 477]},
+    "upper_arm": {"pivot_fore": [370, 246, 250], "pivot_aft": [500, 246, 250], "outer": [450, 270, 445]},
+    "coilover": {"lower": {"on": "lower_arm", "fraction": 0.75, "plane_x": 450}, "upper": [450, 246, 250], "stroke_min": 35},
+    "tie_rod": {"inner": [330, 100, null], "outer": [345, 100, null], "note": "z degerleri henuz yok; x,y onerilen"}
+  },
+  "rear": {
+    "wheel_center": [2450, 115, 437.5],
+    "lower_arm": {"pivot_fore": [2360, 15, 250], "pivot_aft": [2540, 15, 250], "outer": [2450, 15, 415]},
+    "upper_arm": {"pivot_fore": [2360, 246, 250], "pivot_aft": [2540, 246, 250], "outer": [2450, 270, 415]},
+    "coilover": {"lower": {"on": "lower_arm", "fraction": 0.75, "plane_x": 2395}, "upper": [2395, 246, 250], "stroke_min": 35}
+  },
+  "frame_tubes": [
+    {"name": "on_cember_1_dikme", "from": [370, 0, 250], "to": [370, 246, 250], "note": "z=+-250; ust rayi kadar uzatilabilir"},
+    {"name": "on_cember_2_dikme", "from": [500, 0, 250], "to": [500, 246, 250]},
+    {"name": "on_boyuna_bag", "from": [370, 246, 250], "to": [500, 246, 250], "note": "enine boru YOK (ayak cakismasi); coilover ust baglanti burada x=450"},
+    {"name": "arka_cember_1_dikme", "from": [2360, 15, 250], "to": [2360, 246, 250]},
+    {"name": "arka_cember_2_dikme", "from": [2540, 15, 250], "to": [2540, 246, 250]},
+    {"name": "arka_boyuna_bag", "from": [2360, 246, 250], "to": [2540, 246, 250], "note": "coilover ust baglanti x=2395"}
+  ]
+}

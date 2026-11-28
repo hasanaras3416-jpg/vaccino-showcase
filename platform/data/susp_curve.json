@@ -1,0 +1,60 @@
+{
+ "input_sha1": "d2456311416a",
+ "source": "susp_calc.py (axle_2d, at_dy)",
+ "axles": {
+  "front": [
+   {
+    "travel_mm": -25,
+    "camber_deg": 0.6616,
+    "coilover_mm": 304.265
+   },
+   {
+    "travel_mm": -12.5,
+    "camber_deg": 0.3328,
+    "coilover_mm": 297.215
+   },
+   {
+    "travel_mm": 0,
+    "camber_deg": -0.0,
+    "coilover_mm": 289.954
+   },
+   {
+    "travel_mm": 12.5,
+    "camber_deg": -0.3402,
+    "coilover_mm": 282.468
+   },
+   {
+    "travel_mm": 25,
+    "camber_deg": -0.6912,
+    "coilover_mm": 274.739
+   }
+  ],
+  "rear": [
+   {
+    "travel_mm": -25,
+    "camber_deg": 0.8067,
+    "coilover_mm": 277.893
+   },
+   {
+    "travel_mm": -12.5,
+    "camber_deg": 0.4023,
+    "coilover_mm": 270.094
+   },
+   {
+    "travel_mm": 0,
+    "camber_deg": -0.0,
+    "coilover_mm": 262.059
+   },
+   {
+    "travel_mm": 12.5,
+    "camber_deg": -0.4064,
+    "coilover_mm": 253.768
+   },
+   {
+    "travel_mm": 25,
+    "camber_deg": -0.8235,
+    "coilover_mm": 245.196
+   }
+  ]
+ }
+}

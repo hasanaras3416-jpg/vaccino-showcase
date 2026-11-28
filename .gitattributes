@@ -1,0 +1,5 @@
+# Mekanik ekip dosyaları: SHA1 (susp_results.json › input_sha1) Windows satır sonlarından bozulmasın
+platform/data/hardpoints.json text eol=lf
+tools/suspension/susp_calc.py text eol=lf
+platform/data/susp_results.json text eol=lf
+platform/data/susp_curve.json text eol=lf

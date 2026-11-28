@@ -22,8 +22,8 @@
     'interactive-upgrades.js','inventory-store.js','inventory-ui.js',
     'mechanical-details.js','presentation.js','season.js','simulation-engine.js',
     'simulation-ui.js','store.js','studio.js','track-geometry.js','track-scene.js',
-    'vehicle-layout.js','vehicle.js','workshop-scene.js','workspace.js','app-screens.js','rep-parts.js','layout-1900.js','suspension-1900.js','frame-1900.js','layout-1900-r2.js','suspension-1900-r2.js','frame-1900-r2.js',
-    '../data/geometry.js','../data/vaccino-data.js','../vendor/driver-gltf-loader.js'
+    'vehicle-layout.js','vehicle.js','workshop-scene.js','workspace.js','app-screens.js','rep-parts.js','hardpoints.js','kinematics.js','suspension-2000.js','frame-2000.js',   // eski layout/suspension/frame-1900(-r2) dosyaları yüklenmez
+    '../data/geometry.js','../data/vaccino-data.js','../data/hardpoints.json','../data/susp_results.json','../vendor/driver-gltf-loader.js'
   ];
   function versioned(url) {
     const resolved=new URL(url,entry);

@@ -1,0 +1,54 @@
+{
+ "input_sha1": "d2456311416a",
+ "version": "0.1-ADAY",
+ "axles": {
+  "front": {
+   "IC_zy": [
+    -1626.9,
+    15.0
+   ],
+   "roll_center_mm": 35.5,
+   "camber_gain_deg_per_25": -0.69,
+   "scrub_mm_at_+25": 0.33,
+   "MR": 0.591,
+   "MR_bump": 0.609,
+   "MR_droop": 0.572,
+   "coilover_len_mm": 290.0,
+   "shock_travel_needed_mm": 26.4,
+   "sprung_kg": 38.1,
+   "wheel_load_N": 443.0,
+   "Kw_N_per_mm": 7.66,
+   "Ks_N_per_mm": 21.97,
+   "Ks_lb_per_in": 125.0,
+   "c_low_Ns_per_m": 2015.0,
+   "c_high_Ns_per_m": 930.0
+  },
+  "rear": {
+   "IC_zy": [
+    -1338.1,
+    15.0
+   ],
+   "roll_center_mm": 37.0,
+   "camber_gain_deg_per_25": -0.82,
+   "scrub_mm_at_+25": 0.3,
+   "MR": 0.654,
+   "MR_bump": 0.675,
+   "MR_droop": 0.633,
+   "coilover_len_mm": 262.1,
+   "shock_travel_needed_mm": 29.2,
+   "sprung_kg": 54.9,
+   "wheel_load_N": 612.0,
+   "Kw_N_per_mm": 13.6,
+   "Ks_N_per_mm": 31.81,
+   "Ks_lb_per_in": 182.0,
+   "c_low_Ns_per_m": 2626.0,
+   "c_high_Ns_per_m": 1212.0
+  }
+ },
+ "steering": {
+  "outer_deg": 19.81,
+  "inner_deg": 23.77,
+  "stop_inner_deg": 24.5
+ },
+ "warnings": []
+}

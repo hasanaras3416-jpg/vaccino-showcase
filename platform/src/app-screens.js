@@ -1,9 +1,9 @@
 /* Uygulama ekranları: Genel, Araç parça listesi, Sistemler, Yarışlar, Envanter, Takım ve Destek.
    Tüm içerik ../data/vaccino-data.js dosyasından okunur. 3B sahneye yalnızca window.vaccino API'si ile dokunulur. */
-import {site, stats, parts, systems, races, inventory, inventoryCategories, inventoryStatuses, team, interfaces, rozetler, acikSorular, eskiPlan, chassisStatus, suspension1900} from '../data/vaccino-data.js';
-import {layout1900r2} from './layout-1900-r2.js';   // 1900 adayı revizyon 2 (önceki: layout-1900.js)
-import {cornerSolver} from './suspension-1900.js';
-import {clearance, runChecksR2, mountPointsR2} from './frame-1900-r2.js';
+import {site, stats, parts, systems, races, inventory, inventoryCategories, inventoryStatuses, team, interfaces, rozetler, acikSorular, eskiPlan, chassisStatus, suspension2000} from '../data/vaccino-data.js';
+import {layout2000, visualConstants} from './hardpoints.js';   // dingil 2000 adayı: hardpoints.json (eski 1900 / r2 dosyaları yüklenmez)
+import {cornerSolver} from './kinematics.js';
+import {runChecks2000, mountPoints2000} from './frame-2000.js';
 
 const $ = id => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -191,15 +191,18 @@ function renderChassisStatus() {
     h('p', {class: 'section-note', text: chassisStatus.not}));
   screen.append(card);
 }
-/* Süspansiyon ADAYI (dingil 1900): mekanik ekibin tablosu, tekerlek hareketi kaydırıcısı, bağlantı noktası – boru
-   uzaklıkları ve çakışma/boşluk denetimi (revizyon 2, bölüm 19.7). Uzaklıklar 3B sahnedeki kesilmiş şasi ağından (vaccino.frameModel); Doğrulanacak. */
+/* Süspansiyon ADAYI (dingil 2000): tablo susp_results.json'dan (vaccino-data.js · suspension2000), tekerlek hareketi
+   kaydırıcısı (JS dört-çubuk, kinematics.js; Python ile uyum: npm run check:kinematics), bağlantı noktası – boru uzaklıkları
+   ve çakışma/boşluk denetimi. Konumlar hardpoints.json'dan (hardpoints.js). Uzaklıklar 3B sahnedeki kesilmiş şasi ağından
+   (vaccino.frameModel); Doğrulanacak. Kırmızılar gizlenmez. */
 const fmtMm = n => `${Math.round(n).toLocaleString('tr-TR')} mm`;
 const fmtDeg = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2).replace('.', ',')}°`;
-function renderSuspension1900() {
+function renderSuspension2000() {
   const screen = document.querySelector('[data-screen=vehicle]');
-  if (!screen || document.getElementById('suspension-1900') || !suspension1900) return;
-  const d = suspension1900, L = layout1900r2;
-  const solvers = Object.fromEntries(['front', 'rear'].map(k => [k, cornerSolver(L.corners[k], L.track[k] / 2, L.wheelY)]));
+  if (!screen || document.getElementById('suspension-2000') || !suspension2000) return;
+  const d = suspension2000, L = layout2000;
+  const toolbar = screen.querySelector('.view-toolbar > span'); if (toolbar) toolbar.textContent = `Ø30 boru şasi · dingil mesafesi ${L.wheelbase} adayı`;
+  const solvers = Object.fromEntries(['front', 'rear'].map(k => [k, cornerSolver(L.corners[k], L.corners[k].wheelCenter[2], L.corners[k].wheelCenter[1])]));
   const solve = (k, t) => solvers[k](t);
   const rest = Object.fromEntries(['front', 'rear'].map(k => [k, solve(k, 0)]));
   const live = h('output', {class: 'susp-live', 'aria-live': 'polite'}), stop = h('p', {class: 'susp-stop', hidden: true});
@@ -219,36 +222,54 @@ function renderSuspension1900() {
   slider.addEventListener('input', update);
   const mounts = h('ul', {class: 'status-lines'}, h('li', {text: 'Ölçülüyor…'}));
   const checks = h('div', {class: 'susp-checks'}, h('p', {class: 'section-note', text: 'Ölçülüyor…'}));
-  const card = h('section', {class: 'card chassis-status suspension-card', id: 'suspension-1900', 'aria-labelledby': 'suspension-1900-title'},
-    h('h2', {class: 'section-heading', id: 'suspension-1900-title'}, d.baslik + ' ', h('span', {class: 'badge-verify badge-aday', text: d.etiket})),
+  const V = visualConstants;
+  const constants = [
+    `Coilover görsel çapları: damper Ø${V.damperD}, yay Ø${V.springD} mm`,
+    `Kremayer yarı boyu ${V.rackHalf} mm (temsili; rot kolu z değeri yok)`,
+    `Arka alçak raylar y ${V.lowRails.y}, z ±${V.lowRails.z}, x ${V.lowRails.x.join('–')}`,
+    `Kuyruk köşegeni kesimi x ≤ ${V.tailCutX} (mekanik metin 3)`,
+    `Arka teker hedef boşluk ≥ ${V.wheelClearanceMin} mm; rot kolu kuralı dikme ekseninin ≥ ${V.steeringRuleAheadOfPost} mm önü`,
+    `Akü x ${V.battery.x.join('–')}, bagaj ${V.luggage.size.join(' × ')}, tahrik birimi kutusu (temsili)`,
+    'Teker modeli ölçek tabanı (V2 GLB) ve coilover gövde/yay görsel oranları'
+  ];
+  const card = h('section', {class: 'card chassis-status suspension-card', id: 'suspension-2000', 'aria-labelledby': 'suspension-2000-title'},
+    h('h2', {class: 'section-heading', id: 'suspension-2000-title'}, d.baslik + ' ', h('span', {class: 'badge-verify badge-aday', text: d.etiket})),
     h('div', {class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Süspansiyon hesap sonuçları'},
       h('table', {class: 'data-table'}, h('thead', {}, h('tr', {}, d.sutunlar.map(text => h('th', {scope: 'col', text})))),
         h('tbody', {}, d.satirlar.map(([a, b, c]) => h('tr', {}, h('th', {scope: 'row', text: a}), h('td', {text: b}), h('td', {text: c})))))),
-    d.not ? h('p', {class: 'section-note', text: d.not}) : null,
+    h('p', {class: 'section-note', text: d.uyarilar.length ? `susp_calc.py uyarıları: ${d.uyarilar.join(' · ')}` : 'susp_calc.py uyarısı yok.'}),
+    h('ul', {class: 'status-lines'}, d.dogrulanacak.map(lineItem)),
     h('p', {class: 'section-note'}, d.ackermann + ' ', h('span', {class: 'badge-verify badge-dogrula', text: 'doğrulanmadı'})),
+    h('p', {class: 'section-note'}, d.donusKurali.metin + ' ', badge(d.donusKurali.rozet)),
     h('label', {class: 'susp-slider', for: 'susp-travel'}, h('span', {text: `Tekerlek hareketi (${L.droop}…+${L.travel} mm · bump stop +${L.bumpStop})`}), slider),
     live, stop,
-    h('p', {class: 'section-note', id: 'susp-travel-note', text: `Dört-çubuk çözümü (önden görünüş). Hesap: +25 mm'de coilover ön ${num(rest.front.coilover - solve('front', 25).coilover)} mm, arka ${num(rest.rear.coilover - solve('rear', 25).coilover)} mm kısalır (mekanik metin: 16–17 mm beklenir).`}),
+    h('p', {class: 'section-note', id: 'susp-travel-note', text: `Dört-çubuk çözümü (önden görünüş, JS). Python (susp_calc.py) ile uyum testi: npm run check:kinematics. +25 mm'de coilover ön ${num(rest.front.coilover - solve('front', 25).coilover)} mm, arka ${num(rest.rear.coilover - solve('rear', 25).coilover)} mm kısalır.`}),
     h('h3', {class: 'status-subhead'}, 'Bağlantı noktası – en yakın boru ', badge('dogrula')), mounts,
     h('h3', {class: 'status-subhead'}, 'Çakışma ve boşluk denetimi ', badge('dogrula')), checks,
-    h('p', {class: 'section-note', text: `${d.kaynak}. Altın renkli borular adayla eklenenler (alçak raylar, dört kapalı çember); turuncu çizgi coilover alt braketi. Uzaklıklar 3B şasi ağının yüzeyinden ölçülür; CAD ölçümü değildir.`}));
+    h('details', {class: 'susp-mech-text'}, h('summary', {}, d.mekanikBaslik + ' ', h('span', {class: 'badge-verify badge-aday', text: d.etiket})),
+      h('p', {class: 'section-note', style: 'white-space: pre-wrap', text: d.mekanikMetin})),
+    h('details', {class: 'susp-constants'}, h('summary', {text: 'hardpoints.json’da olmayan sabitler (görsel / yerleşim)'}),
+      h('ul', {class: 'tag-list'}, constants.map(text => h('li', {text})))),
+    h('p', {class: 'section-note', text: `${d.kaynak}. Altın renkli borular adayla eklenenler (hardpoints frame_tubes: dikmeler ve boyuna bağlar, sağ/sol ayna; arka alçak raylar); turuncu çizgi coilover alt bağlantısı (ön: bacaklar arası çapraz boru, arka: braket). Uzaklıklar 3B şasi ağının yüzeyinden ölçülür; CAD ölçümü değildir.`}));
   screen.append(card);
   update();
   const measure = model => {
-    mounts.replaceChildren(...mountPointsR2(model, clearance, L).map(r => h('li', {class: r.braket || r.mm > 40 ? 'is-warn' : null},
+    mounts.replaceChildren(...mountPoints2000(model, L).map(r => h('li', {class: r.braket ? (r.mm > 0 ? 'is-warn' : null) : r.mm > 40 ? 'is-warn' : null},
       h('span', {text: r.braket ? `${r.ad}: ` : `${r.ad} (${r.boru}): `}),
-      h('b', {text: r.braket ? `${fmtMm(r.mm)} braket` : r.mm <= 0 ? 'boru üstünde' : fmtMm(r.mm)}))));
+      h('b', {text: r.braket ? (r.mm > 0 ? `${r.kind} · ${fmtMm(r.mm)}` : r.kind) : r.mm <= 0 ? 'boru üstünde' : fmtMm(r.mm)}))));
     const groups = new Map();
-    for (const c of runChecksR2(model, solve, L)) { if (!groups.has(c.grup)) groups.set(c.grup, []); groups.get(c.grup).push(c); }
+    for (const c of runChecks2000(model, solve, L)) { if (!groups.has(c.grup)) groups.set(c.grup, []); groups.get(c.grup).push(c); }
     checks.replaceChildren(...[...groups].map(([grup, rows]) => h('div', {class: 'susp-check-group'},
       h('h4', {class: 'susp-check-title', text: grup}),
-      h('ul', {class: 'status-lines'}, rows.map(c => h('li', {class: c.fail ? 'is-fail' : null},
+      h('ul', {class: 'status-lines'}, rows.map(c => h('li', {class: c.fail ? 'is-fail' : c.mm == null ? 'is-warn' : null},
         h('span', {text: `${c.ad}: `}),
-        h('b', {text: c.fail && c.sinir == null ? `çakışma (${fmtMm(c.mm)})` : fmtMm(c.mm)}),
+        h('b', {text: c.mm == null ? 'ölçülemedi' : c.fail && c.sinir == null ? `çakışma (${fmtMm(c.mm)})` : fmtMm(c.mm)}),
         c.sinir != null ? h('span', {class: 'susp-limit', text: ` · şart ≥ ${c.sinir} mm`}) : null,
+        c.boru ? h('small', {class: 'susp-check-note', text: ` · ${c.boru}`}) : null,
         c.not ? h('small', {class: 'susp-check-note', text: ` · ${c.not}`}) : null))))));
+    window.vaccino && (window.vaccino.suspensionChecks = {mounts: mountPoints2000(model, L), checks: runChecks2000(model, solve, L)});
   };
-  // Ölçüm modeli 3B sahne yüklenince gelir (kesilmiş STEP ağı + r2 boruları); WebGL yoksa ölçüm yapılmaz
+  // Ölçüm modeli 3B sahne yüklenince gelir (kesilmiş STEP ağı + hardpoints boruları); WebGL yoksa ölçüm yapılmaz
   if (window.vaccino?.frameModel) measure(window.vaccino.frameModel);
   else document.addEventListener('vaccino:frame-model', () => window.vaccino?.frameModel ? measure(window.vaccino.frameModel) : mounts.replaceChildren(h('li', {text: '3B şasi yüklenemedi; ölçüm yapılamadı.'})), {once: true});
 }
@@ -421,7 +442,7 @@ function onRoute() {
 renderHome();
 renderVehicle();
 renderChassisStatus();
-renderSuspension1900();
+renderSuspension2000();
 renderInventoryControls();
 renderInventory();
 renderSupport();
