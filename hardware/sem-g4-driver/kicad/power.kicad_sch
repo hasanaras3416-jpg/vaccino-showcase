@@ -1,0 +1,7129 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "c0578f1b-19a3-5198-ac41-00f697eabda6")
+  (paper "A3")
+  (title_block
+    (title "Güç girişi ve besleme zinciri")
+    (date "2026-11-28")
+    (rev "0.1")
+    (company "Vaccino - SEM-G4 48V/1kW BLDC/PMSM sürücü")
+    (comment 1 "Otomatik üretildi: tools/gen_sch.py (kaynak: tools/design.py)")
+    (comment 2 "DURUM: Taslak - üretim öncesi tasarım incelemesi gerekli"))
+  (lib_symbols
+    (symbol "Connector_Generic:Conn_01x01"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x01"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Conn_01x01_1_1"
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -1.27)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:+BATT"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "+BATT"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power battery"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+BATT\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "+BATT_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+BATT_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0) hide
+          (name "+BATT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:GND"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:D_Zener"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "D_Zener"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Zener diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "D_Zener_0_1"
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 -1.27)
+            (xy -1.27 1.27)
+            (xy -0.762 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -1.27)
+            (xy 1.27 1.27)
+            (xy -1.27 0)
+            (xy 1.27 -1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "D_Zener_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:C_Polarized"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.778 2.286)
+            (xy -0.762 2.286))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 2.794)
+            (xy -1.27 1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:C"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Regulator_Switching:LM5164DDA"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -8.89 11.43 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LM5164DDA"
+        (at 5.08 11.43 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias"
+        (at 1.27 -11.43 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm5164.pdf?ts=1598311864250&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FLM5164%253FHQS%253DTI-null-null-octopart-df-pf-null-wwe"
+        (at -7.62 8.89 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "step-down dc-dc buck regulator adjustable"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "1A synchronous buck converter with ultra-low IQ, 6V - 100V input, adjustable output voltage, HSOP-8"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "HSOP*1EP*3.9x4.9*P1.27mm*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "LM5164DDA_1_1"
+        (rectangle
+          (start -10.16 10.16)
+          (end 10.16 -10.16)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin power_in line
+          (at -2.54 -12.7 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -12.7 7.62 0)
+          (length 2.54)
+          (name "VIN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "EN/UVLO"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -12.7 -5.08 0)
+          (length 2.54)
+          (name "RON"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 12.7 -2.54 180)
+          (length 2.54)
+          (name "FB"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin open_collector line
+          (at 12.7 -5.08 180)
+          (length 2.54)
+          (name "PGOOD"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 12.7 7.62 180)
+          (length 2.54)
+          (name "BST"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_out line
+          (at 12.7 2.54 180)
+          (length 2.54)
+          (name "SW"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -12.7 90)
+          (length 2.54)
+          (name "EP"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:L"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "L"
+        (at -1.27 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "L"
+        (at 1.905 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "inductor choke coil reactor magnetic"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Inductor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "L_0_1"
+        (arc
+          (start 0 -2.54)
+          (mid 0.6323 -1.905)
+          (end 0 -1.27)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 -1.27)
+          (mid 0.6323 -0.635)
+          (end 0 0)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 0)
+          (mid 0.6323 0.635)
+          (end 0 1.27)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (arc
+          (start 0 1.27)
+          (mid 0.6323 1.905)
+          (end 0 2.54)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "L_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:+12V"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "+12V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+12V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "+12V_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+12V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0) hide
+          (name "+12V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Regulator_Switching:AP63205WU"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -7.62 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "AP63205WU"
+        (at 2.54 6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+        (at 0 -22.86 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "2A Buck DC/DC"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "2A, 1.1MHz Buck DC/DC Converter, fixed 5.0V output voltage, TSOT-23-6"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "TSOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "AP63205WU_0_1"
+        (rectangle
+          (start -7.62 5.08)
+          (end 7.62 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "AP63205WU_1_1"
+        (pin input line
+          (at 10.16 -2.54 180)
+          (length 2.54)
+          (name "FB"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -10.16 -2.54 0)
+          (length 2.54)
+          (name "EN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -10.16 2.54 0)
+          (length 2.54)
+          (name "IN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 10.16 2.54 180)
+          (length 2.54)
+          (name "SW"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 10.16 0 180)
+          (length 2.54)
+          (name "BST"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:+5V"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "+5V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+5V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "+5V_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+5V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0) hide
+          (name "+5V"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Regulator_Linear:TLV75733PDBV"
+      (pin_names
+        (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -3.81 5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TLV75733PDBV"
+        (at 0 5.715 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+        (at 0 8.255 0)
+        (effects
+          (font
+            (size 1.27 1.27) italic) hide))
+      (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv757p.pdf"
+        (at 0 1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "LDO Regulator Fixed Positive"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "1A Low IQ Small Size Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "SOT?23*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "TLV75733PDBV_0_1"
+        (rectangle
+          (start -5.08 4.445)
+          (end 5.08 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "TLV75733PDBV_1_1"
+        (pin power_in line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "IN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -7.62 90)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 0 0)
+          (length 2.54)
+          (name "EN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin no_connect line
+          (at 5.08 0 180)
+          (length 2.54) hide
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_out line
+          (at 7.62 2.54 180)
+          (length 2.54)
+          (name "OUT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:+3V3"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "+3V3"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "+3V3_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+3V3_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0) hide
+          (name "+3V3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:FerriteBead_Small"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "FB"
+        (at 1.905 1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "FerriteBead_Small"
+        (at 1.905 -1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "L ferrite bead inductor filter"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Ferrite bead, small symbol"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "FerriteBead_Small_0_1"
+        (polyline
+          (pts
+            (xy 0 -1.27)
+            (xy 0 -0.7874))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0.889)
+            (xy 0 1.2954))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.8288 0.2794)
+            (xy -1.1176 1.4986)
+            (xy 1.8288 -0.2032)
+            (xy 1.1176 -1.4224)
+            (xy -1.8288 0.2794))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "FerriteBead_Small_1_1"
+        (pin passive line
+          (at 0 2.54 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -2.54 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:+3.3VA"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "+3.3VA"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+3.3VA\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "+3.3VA_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+3.3VA_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0) hide
+          (name "+3.3VA"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "Device:LED"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LED"
+        (at 0 -2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "LED diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Light emitting diode"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "LED_0_1"
+        (polyline
+          (pts
+            (xy -1.27 -1.27)
+            (xy -1.27 1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 0)
+            (xy 1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -1.27)
+            (xy 1.27 1.27)
+            (xy -1.27 0)
+            (xy 1.27 -1.27))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.048 -0.762)
+            (xy -4.572 -2.286)
+            (xy -3.81 -2.286)
+            (xy -4.572 -2.286)
+            (xy -4.572 -1.524))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.778 -0.762)
+            (xy -3.302 -2.286)
+            (xy -2.54 -2.286)
+            (xy -3.302 -2.286)
+            (xy -3.302 -1.524))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "LED_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:PWR_FLAG"
+      (power)
+      (pin_numbers hide)
+      (pin_names
+        (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#FLG"
+        (at 0 1.905 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "PWR_FLAG"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "flag power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Special symbol for telling ERC where power comes from"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "PWR_FLAG_0_0"
+        (pin power_out line
+          (at 0 0 90)
+          (length 0)
+          (name "pwr"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "PWR_FLAG_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy -1.016 1.905)
+            (xy 0 2.54)
+            (xy 1.016 1.905)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))))
+    (symbol "Connector:TestPoint"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0.762) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 6.858 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 5.08 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "test point tp"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Pin* Test*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (text "[in]"
+    (at 25.4 31.75 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "511fd44a-085b-55d4-a13a-3cef09f6f3de"))
+  (text "[bulk]"
+    (at 68.58 31.75 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "a7da8ea3-928f-5058-bc83-852c8d1a4676"))
+  (text "[b12]"
+    (at 144.78 31.75 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "672d28fe-f1a7-587f-8ece-03a778795f5d"))
+  (text "[b5]"
+    (at 25.4 162.56 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "798718ba-6c76-5d1a-8d0f-fc97bd3a096d"))
+  (text "[ldo]"
+    (at 116.84 162.56 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "482d7fb0-5167-5077-ba91-37c0bc5cdea6"))
+  (text "[flags]"
+    (at 254 162.56 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "5e3ed6b3-7bbb-5961-a446-664937282ee6"))
+  (text "[tp]"
+    (at 290.83 162.56 0)
+    (effects
+      (font
+        (size 1.5 1.5))
+      (justify left bottom))
+    (uuid "44afdfcd-122c-5604-85e4-9fb949d7b064"))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x01")
+    (at 43.18 35.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bda42a47-7437-5827-96e7-582209b5524a")
+    (property "Reference" "J1"
+      (at 43.18 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BATT+"
+      (at 43.18 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_4.3mm_M4_Pad_Via"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "M4 kablo pabucu, 4 mm² (AWG12) kablo"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d923d6a8-e119-5327-8891-353f80360394"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "J1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 38.1 35.56)
+      (xy 33.02 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "081e6c7a-b535-5c2e-a951-b5fb1aad02c0"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 33.02 35.56 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "437fe784-489e-5911-b711-b9982dd3413c")
+    (property "Reference" "#PWR2001"
+      (at 33.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 30.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 33.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 33.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0d4853c8-adfe-54a2-8234-7a7310ea54f2"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2001")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x01")
+    (at 43.18 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "54c5246c-4e7e-5b0e-8fe1-acfa93bba24c")
+    (property "Reference" "J2"
+      (at 43.18 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BATT-"
+      (at 43.18 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_4.3mm_M4_Pad_Via"
+      (at 43.18 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 43.18 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "M4 kablo pabucu, 4 mm² (AWG12) kablo"
+      (at 43.18 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ba7e3832-bab9-5ef6-a410-456a355e07b0"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "J2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 38.1 43.18)
+      (xy 33.02 43.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2b76c40a-5b33-5f90-91d4-2d90ab618a2d"))
+  (symbol
+    (lib_id "power:GND")
+    (at 33.02 43.18 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "51d8ca63-6505-5bac-adb6-8c1e192c33b5")
+    (property "Reference" "#PWR2002"
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 30.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 33.02 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b641a8e5-08d7-54ea-bde3-76c8e544b6fc"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2002")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:D_Zener")
+    (at 40.64 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "58efae05-766f-5001-bea0-8ee416eb1e81")
+    (property "Reference" "D1"
+      (at 40.64 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SMCJ58A"
+      (at 40.64 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMC"
+      (at 40.64 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 40.64 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "SMCJ58A"
+      (at 40.64 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Littelfuse"
+      (at 40.64 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "TVS, 58 V standoff (13S tam dolu 54.6 V)"
+      (at 40.64 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f02ef792-a0d1-5efb-af9b-81ae583bb435"))
+    (pin "2"
+      (uuid "9c0a8137-9640-5dee-b4e2-8388bc83cd16"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "D1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 36.83 50.8)
+      (xy 31.75 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ce579c62-ede0-5f67-9b00-8680eabf9211"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 31.75 50.8 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2d274a8b-98bf-5bc1-81f4-5ccb4777ab8d")
+    (property "Reference" "#PWR2003"
+      (at 31.75 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 28.75 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 31.75 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 31.75 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e7a4fcfd-85a3-5e00-a092-20ab25be6c09"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2003")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 44.45 50.8)
+      (xy 49.53 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e14cfbe1-85f0-55ee-8431-68f20e066ab0"))
+  (symbol
+    (lib_id "power:GND")
+    (at 49.53 50.8 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e06102c0-bca3-52f4-8518-ec8911467865")
+    (property "Reference" "#PWR2004"
+      (at 49.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 52.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 49.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 49.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a033a0e7-0053-5016-b264-e6e3e98f7a0f"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2004")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 71.12 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2134d931-822a-560a-93e0-5fd1904661df")
+    (property "Reference" "C1"
+      (at 74.93 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220uF 100V"
+      (at 74.93 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+      (at 71.12 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR2A221"
+      (at 71.12 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic"
+      (at 71.12 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+      (at 71.12 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9c02269e-1e79-552f-acc1-c8cf90e838e4"))
+    (pin "2"
+      (uuid "e9a5f004-0f48-5bf2-9851-ec88a02cd854"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 46.99)
+      (xy 71.12 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d9757194-432d-5e7e-af2c-5406d26c4eb5"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 71.12 41.91 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "08b6e0fd-4d89-543f-a01a-87a8151a434c")
+    (property "Reference" "#PWR2005"
+      (at 71.12 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 71.12 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "82f4c1b2-35b0-544f-8edf-22fbe0bb794e"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2005")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 54.61)
+      (xy 71.12 59.69))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e4741bf3-8ed4-5ffb-8a61-ff8c8ea0231b"))
+  (symbol
+    (lib_id "power:GND")
+    (at 71.12 59.69 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "be9fa093-ab20-52ce-992e-49456e63de01")
+    (property "Reference" "#PWR2006"
+      (at 71.12 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 71.12 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2fc7bef6-5687-596e-80bc-c9a9199b96d1"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2006")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 71.12 86.36 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b7ee6c0a-c5d4-564e-b9dc-ec6ca388c58e")
+    (property "Reference" "C2"
+      (at 74.93 85.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220uF 100V"
+      (at 74.93 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+      (at 71.12 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR2A221"
+      (at 71.12 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic"
+      (at 71.12 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+      (at 71.12 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d21c3e00-945c-5042-87c3-90f06246833f"))
+    (pin "2"
+      (uuid "49ddd9c5-75cb-5afe-875f-b68b388427e8"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 82.55)
+      (xy 71.12 77.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2ab9f099-dfc5-5c97-8bf9-72da0efe2a77"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 71.12 77.47 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4dfda55e-7222-53db-9d95-038e8f4bbdab")
+    (property "Reference" "#PWR2007"
+      (at 71.12 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 71.12 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6e317bd0-9a86-5054-a9be-7aad37577e58"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2007")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 90.17)
+      (xy 71.12 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "49425f6d-9b0e-5de4-bb95-c2be63d00b72"))
+  (symbol
+    (lib_id "power:GND")
+    (at 71.12 95.25 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "406a88cd-d519-5b7d-86c9-c58f5b9eb201")
+    (property "Reference" "#PWR2008"
+      (at 71.12 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 71.12 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "11bf24b2-24b4-5b0e-aa69-71e2a602faef"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2008")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 71.12 121.92 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9503d116-98a7-5f66-b8fd-d6f11a050a47")
+    (property "Reference" "C3"
+      (at 74.93 120.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220uF 100V"
+      (at 74.93 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+      (at 71.12 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR2A221"
+      (at 71.12 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic"
+      (at 71.12 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+      (at 71.12 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1e8180c3-2a09-5643-8606-6c2eb3d05318"))
+    (pin "2"
+      (uuid "e373a806-6187-5a35-a94d-53ad4cc6150d"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 118.11)
+      (xy 71.12 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "16549d62-7de7-57f7-8d3b-7a2cd7b65e25"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 71.12 113.03 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "02fdee0d-21c1-5404-8a60-5a8c8a6c3bbe")
+    (property "Reference" "#PWR2009"
+      (at 71.12 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 71.12 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "04e9cea3-284d-53a3-bb4e-1315d47b91da"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2009")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 125.73)
+      (xy 71.12 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1013e7bf-b6dc-513e-a39b-4b850d9b15cc"))
+  (symbol
+    (lib_id "power:GND")
+    (at 71.12 130.81 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "efded93b-e19f-58a6-92d7-c825a35cdfa5")
+    (property "Reference" "#PWR2010"
+      (at 71.12 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 71.12 135.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 71.12 130.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b03dd4de-de29-53ba-969c-e53d3bf887f6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2010")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 106.68 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ebbe2516-7776-5b75-ad70-f95054630232")
+    (property "Reference" "C4"
+      (at 110.49 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220uF 100V"
+      (at 110.49 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+      (at 106.68 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "EEU-FR2A221"
+      (at 106.68 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Panasonic"
+      (at 106.68 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+      (at 106.68 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b6e9672f-190c-5663-87c6-6d38e21c1405"))
+    (pin "2"
+      (uuid "5d7ea0e8-821b-56a3-a8f6-376a1ef3a848"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C4")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 106.68 46.99)
+      (xy 106.68 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "665e062c-1ad7-50e6-bd95-69321f881bb4"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 106.68 41.91 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "dd39235c-6155-5aaa-b7a3-bf825540e1cd")
+    (property "Reference" "#PWR2011"
+      (at 106.68 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 106.68 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 106.68 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0eb64c13-68b8-548f-9b16-201b96dd3b67"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2011")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 106.68 54.61)
+      (xy 106.68 59.69))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4d3aa7c3-fb29-54b4-91b5-135a95378c51"))
+  (symbol
+    (lib_id "power:GND")
+    (at 106.68 59.69 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2b610f02-6dc3-5350-963a-816668bca2b9")
+    (property "Reference" "#PWR2012"
+      (at 106.68 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 106.68 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 106.68 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1aa3c6a6-7e37-5f3e-bde5-0d1908ce0c16"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2012")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 106.68 86.36 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "eb5d1104-b477-5685-9a1d-01fd20e30add")
+    (property "Reference" "C5"
+      (at 110.49 85.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF 100V"
+      (at 110.49 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 106.68 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM21BR72A104KAC4L"
+      (at 106.68 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b4e1d54a-3e7d-5aa5-b9b9-f26ca7f6b2ab"))
+    (pin "2"
+      (uuid "3501bd2f-d6cf-535d-8848-3bf4f8dcbabb"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C5")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 106.68 82.55)
+      (xy 106.68 77.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1dd4792a-d3ce-50d4-bea1-3a9a487347bb"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 106.68 77.47 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ecb81b23-0e99-5c96-b1b1-f8d8874fe923")
+    (property "Reference" "#PWR2013"
+      (at 106.68 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 106.68 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 106.68 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e772c472-d36e-5c7f-83e2-6d3837e0d274"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2013")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 106.68 90.17)
+      (xy 106.68 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2f41f82c-25da-5073-ad98-338668cd77c3"))
+  (symbol
+    (lib_id "power:GND")
+    (at 106.68 95.25 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4870b98d-5f89-5629-8621-7fa5a1e9bf78")
+    (property "Reference" "#PWR2014"
+      (at 106.68 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 106.68 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 106.68 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 106.68 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f351be53-bbff-5b13-bbcc-6102eccbff03"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2014")
+          (unit 1)))))
+  (symbol
+    (lib_id "Regulator_Switching:LM5164DDA")
+    (at 177.8 43.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "20669457-3d87-58bd-ae18-ec367bd87a19")
+    (property "Reference" "U1"
+      (at 177.8 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LM5164DDA"
+      (at 177.8 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias"
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "LM5164DDAR"
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Texas Instruments"
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "100 V, 1 A COT buck"
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3ad39289-4b77-5984-814f-7c3b54335038"))
+    (pin "2"
+      (uuid "072fd5d5-f2d0-5320-a0d8-e6f06b025e54"))
+    (pin "3"
+      (uuid "aa76d1e0-767c-51de-9224-88dda6ee777c"))
+    (pin "4"
+      (uuid "1967b745-557a-5a63-882f-3a464da6dbd7"))
+    (pin "5"
+      (uuid "d7d587a3-4af8-5a8e-84b9-c733109c6fce"))
+    (pin "6"
+      (uuid "7f5a9e9e-cea9-5e92-9226-b03be8c85ded"))
+    (pin "7"
+      (uuid "914005a8-ef3b-594c-a39f-420899aee145"))
+    (pin "8"
+      (uuid "261653d9-3e5c-5e04-9148-2313676ffc31"))
+    (pin "9"
+      (uuid "d3d9acb4-5c43-5b68-89f0-dba713cdf7ec"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "U1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 175.26 55.88)
+      (xy 175.26 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "128b300d-943b-57bf-ada1-28a9dbb74fe5"))
+  (symbol
+    (lib_id "power:GND")
+    (at 175.26 60.96 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "57b1d9a8-8815-5bf4-9c40-aef7a88bb88f")
+    (property "Reference" "#PWR2015"
+      (at 175.26 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 175.26 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 175.26 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 175.26 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2b4ab550-a35f-5e1a-afb2-9797fc9c18a8"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2015")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 165.1 35.56)
+      (xy 160.02 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bc8afa72-b2f4-591b-a169-977368c95467"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 160.02 35.56 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3420b5bf-bba8-5bc8-b6f6-1b48f6e9ab61")
+    (property "Reference" "#PWR2016"
+      (at 160.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 157.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 160.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 160.02 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9d1da241-cbf7-53b9-8a70-2c05d8581f43"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2016")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 165.1 40.64)
+      (xy 160.02 40.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0d2db8e2-d172-549f-8e82-8322fd8dfd68"))
+  (label "BUCK12_EN"
+    (at 160.02 40.64 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "747cc1b3-41c9-5cde-9179-cab4b1f7584e"))
+  (wire
+    (pts
+      (xy 165.1 48.26)
+      (xy 160.02 48.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b6787ec2-5651-5466-b31b-fd477d4af70c"))
+  (label "BUCK12_RON"
+    (at 160.02 48.26 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "570e5e1d-fc45-5675-a7be-10eee044e47a"))
+  (wire
+    (pts
+      (xy 190.5 45.72)
+      (xy 195.58 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6bb30b4d-0bc3-5b29-9b98-1f2b5147b427"))
+  (label "BUCK12_FB"
+    (at 195.58 45.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "db58834b-6407-51ce-b70a-d954a81c0a4f"))
+  (no_connect
+    (at 190.5 48.26)
+    (uuid "27abf457-d090-5709-843d-4da9710c03a2"))
+  (wire
+    (pts
+      (xy 190.5 35.56)
+      (xy 195.58 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6614040d-aad3-5087-a366-373586cb99fc"))
+  (label "BUCK12_BST"
+    (at 195.58 35.56 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "67ac7147-b1f0-518f-aa89-75390330955a"))
+  (wire
+    (pts
+      (xy 190.5 40.64)
+      (xy 195.58 40.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9a7fffd3-306f-5d91-8666-0102ee433ae4"))
+  (label "BUCK12_SW"
+    (at 195.58 40.64 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "26e326d1-66ed-5bff-8a45-1b02f383a630"))
+  (wire
+    (pts
+      (xy 180.34 55.88)
+      (xy 180.34 60.96))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4c066296-4ae7-5c77-9694-49233176c309"))
+  (symbol
+    (lib_id "power:GND")
+    (at 180.34 60.96 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ae1a04a4-4431-5d14-aa69-30b0584b83bb")
+    (property "Reference" "#PWR2017"
+      (at 180.34 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 180.34 66.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 180.34 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 180.34 60.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "99c08147-399b-5805-b518-d930587a1b35"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2017")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 147.32 86.36 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "42693dfe-236a-51ef-9a94-1890cf6377f3")
+    (property "Reference" "C6"
+      (at 151.13 85.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2.2uF 100V"
+      (at 151.13 87.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 147.32 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 147.32 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM32ER72A225KA35L"
+      (at 147.32 86.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d4d471da-1132-5b83-b132-9a34e176dfdc"))
+    (pin "2"
+      (uuid "c748c380-ff84-5f18-a562-7dcfdc8cde08"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C6")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 147.32 82.55)
+      (xy 147.32 77.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ffa124df-4e04-5351-9105-c60b73ce7a38"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 147.32 77.47 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "046bf2a9-6776-5e3b-bdb3-64bf5ce96065")
+    (property "Reference" "#PWR2018"
+      (at 147.32 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 147.32 72.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 147.32 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 147.32 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d26b302b-94fd-5014-9fe9-fb6292c4bc70"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2018")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 147.32 90.17)
+      (xy 147.32 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e69bc500-f59e-5838-9840-f156b51602ee"))
+  (symbol
+    (lib_id "power:GND")
+    (at 147.32 95.25 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "992c6690-1716-5a05-aef2-320e7f2e5981")
+    (property "Reference" "#PWR2019"
+      (at 147.32 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 147.32 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 147.32 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 147.32 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f48e34d7-cb49-5138-9884-65cde7ab4af6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2019")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 147.32 121.92 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ad32038b-62e7-5e91-9fbf-8641a429ed27")
+    (property "Reference" "R1"
+      (at 151.13 120.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "330k"
+      (at 151.13 123.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 147.32 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 147.32 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "UVLO ~14 V (bench testi için). VERIFY"
+      (at 147.32 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7d79e3aa-15bf-56bb-8b07-3cffa7261ee6"))
+    (pin "2"
+      (uuid "70174892-8f6f-5892-bda3-be9a43cf6177"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 147.32 118.11)
+      (xy 147.32 113.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a544eebf-c5ec-5e8e-8877-7f07227e9da7"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 147.32 113.03 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9c229d3e-5e2b-5954-afe0-2d9503b2a8f2")
+    (property "Reference" "#PWR2020"
+      (at 147.32 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 147.32 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 147.32 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 147.32 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c2f3f796-807a-5794-a97a-e3c1580dc512"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2020")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 147.32 125.73)
+      (xy 147.32 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "180ce728-b234-542f-87a3-58fb0c78695f"))
+  (label "BUCK12_EN"
+    (at 147.32 130.81 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "e0d86dd5-6050-5465-a33d-05ac6d656178"))
+  (symbol
+    (lib_id "Device:R")
+    (at 213.36 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e67d0ac9-d12e-5bf8-a55f-3b09d15e89a3")
+    (property "Reference" "R2"
+      (at 217.17 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "39k"
+      (at 217.17 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 213.36 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.36 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "416663a5-92ad-51e0-8ace-e2ec8678c36a"))
+    (pin "2"
+      (uuid "50b3bc14-410a-5c94-8780-766ad9924361"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 213.36 52.07)
+      (xy 213.36 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "28e15196-1ac1-5b1b-9b9a-8b5257bf02f0"))
+  (label "BUCK12_EN"
+    (at 213.36 46.99 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "554887c6-81d3-57b9-a4a6-20f4b94b0a7f"))
+  (wire
+    (pts
+      (xy 213.36 59.69)
+      (xy 213.36 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c3aac5ce-9dbd-59a2-95ea-28db5a138722"))
+  (symbol
+    (lib_id "power:GND")
+    (at 213.36 64.77 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "045b3b51-9e11-59c0-a751-24c9584f7e78")
+    (property "Reference" "#PWR2021"
+      (at 213.36 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 213.36 69.85 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 213.36 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.36 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "194a3d1a-e269-517d-aed8-9a1195a1389a"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2021")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 213.36 101.6 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a8765bb8-ba52-5923-a569-4e96d773cf96")
+    (property "Reference" "R3"
+      (at 217.17 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100k"
+      (at 217.17 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 213.36 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.36 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "fsw ~300 kHz @12 V. VERIFY RON formülü"
+      (at 213.36 101.6 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ed138eef-feea-5232-a968-3a3ffb9bc9ac"))
+    (pin "2"
+      (uuid "965185d2-1cde-5d0b-b764-2fbca934639b"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 213.36 97.79)
+      (xy 213.36 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7563e9f2-8604-57c1-bf89-26fc78e3de3e"))
+  (label "BUCK12_RON"
+    (at 213.36 92.71 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "527c0226-e8a4-5396-8b9a-11a60b43bdb1"))
+  (wire
+    (pts
+      (xy 213.36 105.41)
+      (xy 213.36 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6ddcf154-dd66-5f24-a278-1d886ad81238"))
+  (symbol
+    (lib_id "power:GND")
+    (at 213.36 110.49 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "88683b77-b01d-5b4b-ba52-14862a947a57")
+    (property "Reference" "#PWR2022"
+      (at 213.36 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 213.36 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 213.36 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.36 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "65f2d342-6bc5-56aa-a3aa-a8c03ef804fc"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2022")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 236.22 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9e10266f-3e52-5995-bb86-e77f4675c173")
+    (property "Reference" "C7"
+      (at 240.03 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2.2nF"
+      (at 240.03 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 236.22 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 236.22 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "BST kapasitörü. VERIFY"
+      (at 236.22 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e81fbc66-49c5-596b-955e-e58aaa964681"))
+    (pin "2"
+      (uuid "11eb10e7-aacf-57da-afe4-8758edc75be9"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C7")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 236.22 52.07)
+      (xy 236.22 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b024325f-b255-5330-96a4-4b6a7b73427f"))
+  (label "BUCK12_BST"
+    (at 236.22 46.99 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "cd7611cf-ae97-553b-b6b0-48457ed7a6c9"))
+  (wire
+    (pts
+      (xy 236.22 59.69)
+      (xy 236.22 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ae9bfa42-d932-51fb-a508-30146cd4daaf"))
+  (label "BUCK12_SW"
+    (at 236.22 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "d7c1a3e5-71ef-56b2-96d9-0662c9ecde91"))
+  (symbol
+    (lib_id "Device:L")
+    (at 236.22 106.68 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3f74094d-57e4-5d40-bac1-36ab4c9283f4")
+    (property "Reference" "L1"
+      (at 240.03 105.41 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "47uH 1.5A"
+      (at 240.03 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Inductor_SMD:L_Bourns_SRR1260"
+      (at 236.22 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 236.22 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "SRR1260-470M"
+      (at 236.22 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Bourns"
+      (at 236.22 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "50473ce4-1662-5eff-8f60-9424feac0670"))
+    (pin "2"
+      (uuid "a3cdae6b-e3c5-53e2-a33f-1c97d86948a6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "L1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 236.22 102.87)
+      (xy 236.22 97.79))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5f8723fe-6a02-5a9b-aca0-d117a3b41530"))
+  (label "BUCK12_SW"
+    (at 236.22 97.79 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "e37fa3bb-2b3d-595e-a6e2-31c9a0e8c1c3"))
+  (wire
+    (pts
+      (xy 236.22 110.49)
+      (xy 236.22 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4fee471e-2c8e-5d39-ae4d-91e708800de2"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 236.22 115.57 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "011041c4-6c3b-54fa-a72a-c52b8609536e")
+    (property "Reference" "#PWR2023"
+      (at 236.22 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 236.22 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 236.22 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 236.22 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "44f56ba4-52e7-545b-9d68-90bacf90669a"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2023")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 269.24 50.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0858e0f4-320b-5645-aaa7-24ff4625baed")
+    (property "Reference" "R4"
+      (at 273.05 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "453k"
+      (at 273.05 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 269.24 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 269.24 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Vout = 1.2 V x (1 + 453k/49.9k) = 12.1 V"
+      (at 269.24 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ae0693d2-1061-5be9-bf08-fab4f16402c2"))
+    (pin "2"
+      (uuid "8c46b82a-3803-51b9-b613-8d980f36fdde"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R4")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 269.24 46.99)
+      (xy 269.24 41.91))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "88bb5f83-a2d9-5e79-a753-9d7351566ddd"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 269.24 41.91 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5e61a91a-3e5f-551f-b5f7-157bfd9f7062")
+    (property "Reference" "#PWR2024"
+      (at 269.24 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 269.24 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 269.24 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 269.24 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "994fe37e-cb1c-5e8d-b391-9a875967ca9e"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2024")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 269.24 54.61)
+      (xy 269.24 59.69))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "175b224f-ff5a-5a34-811e-4f3ca649c35c"))
+  (label "BUCK12_FB"
+    (at 269.24 59.69 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ba83e05b-a567-5d7d-b573-0e993d2048f2"))
+  (symbol
+    (lib_id "Device:R")
+    (at 269.24 99.06 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0bbf9c08-6b00-5a2c-a12a-62ecc10f06ea")
+    (property "Reference" "R5"
+      (at 273.05 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "49.9k"
+      (at 273.05 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 269.24 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 269.24 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f9abff5d-a835-5820-b1ee-267ca0edd2f3"))
+    (pin "2"
+      (uuid "469fede8-f77e-56b6-9883-6559094c04c0"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R5")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 269.24 95.25)
+      (xy 269.24 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c09e29da-6ed3-51a2-a862-01fb1cb2b11c"))
+  (label "BUCK12_FB"
+    (at 269.24 90.17 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "87dce904-31bd-5fc9-b5c5-1765b33fbb3a"))
+  (wire
+    (pts
+      (xy 269.24 102.87)
+      (xy 269.24 107.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8f833835-f540-58b2-a8f6-1d923ec0e1f4"))
+  (symbol
+    (lib_id "power:GND")
+    (at 269.24 107.95 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7f7ee4eb-afaf-5b05-91e0-8232ca82aa47")
+    (property "Reference" "#PWR2025"
+      (at 269.24 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 269.24 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 269.24 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 269.24 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ae18f132-a735-5164-8f5d-2d4de42943a6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2025")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 289.56 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "66044622-07f7-5115-b9a6-2171f32053aa")
+    (property "Reference" "R6"
+      (at 293.37 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "301k"
+      (at 293.37 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 289.56 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 289.56 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Tip-3 ripple enjeksiyonu Rr. VERIFY"
+      (at 289.56 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f279f722-ea2d-50e6-9d6e-3acdd58cb4da"))
+    (pin "2"
+      (uuid "f09e73b0-c0a6-54e2-ac86-8f2ce690087a"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R6")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 289.56 52.07)
+      (xy 289.56 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9457edac-d049-513f-8098-9fa819fc6dcd"))
+  (label "BUCK12_SW"
+    (at 289.56 46.99 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "bd6d1ac6-2c7c-51a7-b865-40f5226f61d5"))
+  (wire
+    (pts
+      (xy 289.56 59.69)
+      (xy 289.56 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "745a0680-059f-561d-9a5e-6749b6982c3a"))
+  (label "BUCK12_RR"
+    (at 289.56 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "5027cf8a-f460-5935-8528-b19d022c15d0"))
+  (symbol
+    (lib_id "Device:C")
+    (at 289.56 106.68 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "848c6ef1-fbfe-5e98-832b-412732cca619")
+    (property "Reference" "C8"
+      (at 293.37 105.41 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "3.3nF"
+      (at 293.37 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 289.56 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 289.56 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Cr"
+      (at 289.56 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ba7b4791-d839-5796-b2c9-1ad33f77a91f"))
+    (pin "2"
+      (uuid "bee5d085-390d-5175-bdae-73248859c04b"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C8")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 289.56 102.87)
+      (xy 289.56 97.79))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ffdf0c3a-8307-5420-b621-b0849c741e9a"))
+  (label "BUCK12_RR"
+    (at 289.56 97.79 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "bc8148c4-fdcf-5819-b2ed-97dc774ed22b"))
+  (wire
+    (pts
+      (xy 289.56 110.49)
+      (xy 289.56 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "290ecf5e-8df8-5132-85ba-d8611f7b9497"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 289.56 115.57 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c2ae52d5-f3ff-58b4-b90c-d1959c378db8")
+    (property "Reference" "#PWR2026"
+      (at 289.56 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 289.56 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 289.56 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 289.56 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "27a3d536-91ad-563b-a8d2-97e82d5be6b0"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2026")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 314.96 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "eb913992-a899-5f81-afdc-4fc00d91a891")
+    (property "Reference" "C9"
+      (at 318.77 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100pF"
+      (at 318.77 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 314.96 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Cac"
+      (at 314.96 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "bfbe88ab-2575-5b85-9825-e8d9e40f83ef"))
+    (pin "2"
+      (uuid "687ac1cb-fd59-5ddb-b7f2-9f7ee02e19d7"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C9")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 314.96 52.07)
+      (xy 314.96 46.99))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5c205363-19be-57d3-acd3-68189d2917d9"))
+  (label "BUCK12_RR"
+    (at 314.96 46.99 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "acff8c88-f5cc-5fc7-84b0-9cfad1074953"))
+  (wire
+    (pts
+      (xy 314.96 59.69)
+      (xy 314.96 64.77))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ff6b1576-570e-573f-9f6b-910fc1b94585"))
+  (label "BUCK12_FB"
+    (at 314.96 64.77 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "bd320098-4064-5133-bf67-730a0415f42c"))
+  (symbol
+    (lib_id "Device:C")
+    (at 314.96 99.06 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5d4545bc-9773-5ae0-a908-15568a2b7c29")
+    (property "Reference" "C10"
+      (at 318.77 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22uF 25V"
+      (at 318.77 100.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 314.96 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM32ER71E226KE15L"
+      (at 314.96 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5473285a-3906-58cd-bdd2-3857beb10882"))
+    (pin "2"
+      (uuid "a3792d50-88ef-5d91-83aa-78a38c6b6588"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C10")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 314.96 95.25)
+      (xy 314.96 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "701f71f2-3c3e-5e91-9903-7ed258da29bc"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 314.96 90.17 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f8e50c60-8454-5a6f-97e8-a886466328e6")
+    (property "Reference" "#PWR2027"
+      (at 314.96 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 314.96 85.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 314.96 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ea6ee1b3-b85a-56f4-bf56-66dc7d4822b0"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2027")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 314.96 102.87)
+      (xy 314.96 107.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a8701366-5e52-5d19-a761-0b3decebe11f"))
+  (symbol
+    (lib_id "power:GND")
+    (at 314.96 107.95 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1c0bca4d-e13d-5c69-b99b-7a7af60ca31c")
+    (property "Reference" "#PWR2028"
+      (at 314.96 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 314.96 113.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 314.96 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 107.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4169ba2c-5e6a-5b1f-be20-6bd23c3f0001"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2028")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 314.96 134.62 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ff4bf79d-e2b4-52ef-b639-d9f3f56e7562")
+    (property "Reference" "C11"
+      (at 318.77 133.35 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22uF 25V"
+      (at 318.77 135.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+      (at 314.96 134.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 134.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM32ER71E226KE15L"
+      (at 314.96 134.62 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b43e9204-73c9-5267-910d-a08c3dcac35c"))
+    (pin "2"
+      (uuid "2dd74a95-e67e-5102-9934-77891075ee0f"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C11")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 314.96 130.81)
+      (xy 314.96 125.73))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7d822856-caba-5b31-b146-b9c305c990b7"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 314.96 125.73 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fed28e63-cb99-5592-9dbc-93cb3c08fa6d")
+    (property "Reference" "#PWR2029"
+      (at 314.96 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 314.96 120.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 314.96 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 125.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a249a36d-525f-5065-8a31-caa6e2e7844d"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2029")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 314.96 138.43)
+      (xy 314.96 143.51))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "030c6781-be9d-55ea-96ac-7d9bc4e1f781"))
+  (symbol
+    (lib_id "power:GND")
+    (at 314.96 143.51 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b0197b87-88f0-5ee4-9a28-cef7514b4ee2")
+    (property "Reference" "#PWR2030"
+      (at 314.96 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 314.96 148.59 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 314.96 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 314.96 143.51 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "594ce0db-173c-585f-9b3f-ca0b221536ad"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2030")
+          (unit 1)))))
+  (symbol
+    (lib_id "Regulator_Switching:AP63205WU")
+    (at 48.26 167.64 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3e767bfd-70b5-504c-8e7e-53c83083ca2f")
+    (property "Reference" "U2"
+      (at 48.26 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "AP63205WU"
+      (at 48.26 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+      (at 48.26 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 48.26 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "AP63205WU-7"
+      (at 48.26 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Diodes Inc."
+      (at 48.26 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "32 V, 2 A, 1.1 MHz"
+      (at 48.26 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "90924367-cb0a-5272-9867-6860299f88b2"))
+    (pin "2"
+      (uuid "a90c5c7a-f26e-5d33-b076-737c5653f67e"))
+    (pin "3"
+      (uuid "3d2156bf-5237-5b37-91f0-c7e57d749a65"))
+    (pin "4"
+      (uuid "8f0e9b75-e431-5098-b958-4588dbbb5e69"))
+    (pin "5"
+      (uuid "79820377-ba3b-5ca6-afc3-a70f4d654277"))
+    (pin "6"
+      (uuid "3b08777a-96c8-5524-b0a4-6713129119cc"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "U2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 58.42 170.18)
+      (xy 63.5 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "29b2529b-afbf-58f9-a0cd-b7760a135777"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 63.5 170.18 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "48bba38f-1f31-5345-b6dd-4bfd8a2a2e06")
+    (property "Reference" "#PWR2031"
+      (at 63.5 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 66.5 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 63.5 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 63.5 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ed85612f-8b40-5de9-bce3-d45ef92a4696"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2031")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 38.1 170.18)
+      (xy 33.02 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1b6d5fc0-28cc-51ea-981e-e85dbaf2abe9"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 33.02 170.18 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "02136c7d-7df3-50f1-a94f-a673acda4e3f")
+    (property "Reference" "#PWR2032"
+      (at 33.02 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 30.02 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 33.02 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 33.02 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d82d5ca8-78a6-5912-9238-5ea84e7e95e1"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2032")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 38.1 165.1)
+      (xy 33.02 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c18ed306-7ed4-5b99-8378-75d3c32c6e91"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 33.02 165.1 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6d4ed847-1372-5555-a4d6-6c8a3d4e1daa")
+    (property "Reference" "#PWR2033"
+      (at 33.02 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 30.02 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 33.02 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 33.02 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d7e50486-620c-5214-ad06-8883891fb694"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2033")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 48.26 175.26)
+      (xy 48.26 180.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "97dfed70-30f5-5802-8f92-d9e971eaa9df"))
+  (symbol
+    (lib_id "power:GND")
+    (at 48.26 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ec589826-ce18-56e5-a2c5-905fdc846400")
+    (property "Reference" "#PWR2034"
+      (at 48.26 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 48.26 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 48.26 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 48.26 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "69a56adb-c9ec-5e9d-9bb5-5906f5355dcb"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2034")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 58.42 165.1)
+      (xy 63.5 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4280977d-0309-5fe4-9ec9-61fc7f5e9f87"))
+  (label "BUCK5_SW"
+    (at 63.5 165.1 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "87c07730-c08a-565b-9077-677a9627782f"))
+  (wire
+    (pts
+      (xy 58.42 167.64)
+      (xy 63.5 167.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8d9eab97-9944-5de1-8101-c3bdbf2b551c"))
+  (label "BUCK5_BST"
+    (at 63.5 167.64 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "cf0d974f-2670-5e73-823e-2133f6f91443"))
+  (symbol
+    (lib_id "Device:C")
+    (at 27.94 208.28 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9edf77e6-dc90-5a54-a6ab-ea4d51faf335")
+    (property "Reference" "C12"
+      (at 31.75 207.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10uF 25V"
+      (at 31.75 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 27.94 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 27.94 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM21BR61E106KA73L"
+      (at 27.94 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "825b3d41-2c70-5615-82a4-596ae9bcda4a"))
+    (pin "2"
+      (uuid "a356c6be-9690-5954-9e65-f735ff0dff77"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C12")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 27.94 204.47)
+      (xy 27.94 199.39))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "be106965-b98d-5874-bdc4-1c51a4edeac3"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 27.94 199.39 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0aa0532d-4bc2-5734-92ff-6993228733fb")
+    (property "Reference" "#PWR2035"
+      (at 27.94 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 27.94 194.31 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 27.94 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 27.94 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7e9c2b16-e29f-5653-a3a3-5810b10cf1da"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2035")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 27.94 212.09)
+      (xy 27.94 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "598fa20c-e200-53eb-b788-efc165384cb6"))
+  (symbol
+    (lib_id "power:GND")
+    (at 27.94 217.17 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f405cd1d-e53d-5709-b00e-67d3b9964bd7")
+    (property "Reference" "#PWR2036"
+      (at 27.94 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 27.94 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 27.94 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 27.94 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "77c0548b-f5e0-5dee-bba6-4ebd4f78acb1"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2036")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 27.94 251.46 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e75f6028-edb6-5ff0-ac11-27bd2288c6df")
+    (property "Reference" "C13"
+      (at 31.75 250.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF"
+      (at 31.75 252.73 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 27.94 251.46 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 27.94 251.46 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "bdc9d1d3-f3c4-57f9-b703-04b262c382ad"))
+    (pin "2"
+      (uuid "7532b25d-4ddf-59e2-98a6-0992b287f0f7"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C13")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 27.94 247.65)
+      (xy 27.94 242.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b0b49a5f-dd14-5bef-9ec3-c6c685180506"))
+  (label "BUCK5_BST"
+    (at 27.94 242.57 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "89a29626-60fe-5eab-af7b-4dfe1678aad1"))
+  (wire
+    (pts
+      (xy 27.94 255.27)
+      (xy 27.94 260.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5d320113-9d10-5e5e-8ba4-ceeaeffbcab1"))
+  (label "BUCK5_SW"
+    (at 27.94 260.35 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "28fef6de-16d9-51ff-8ef0-1d3264f37e15"))
+  (symbol
+    (lib_id "Device:L")
+    (at 81.28 187.96 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "584517b4-e859-51ef-98ab-45d8d50331bb")
+    (property "Reference" "L2"
+      (at 85.09 186.69 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "4.7uH 2A"
+      (at 85.09 189.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Inductor_SMD:L_Bourns_SRN6045TA"
+      (at 81.28 187.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 187.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "SRN6045TA-4R7M"
+      (at 81.28 187.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Bourns"
+      (at 81.28 187.96 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "516eb09c-3a01-5f9c-b0b4-d29ce32cbca2"))
+    (pin "2"
+      (uuid "9402ef4d-460b-5a0a-9684-afa1b2ea9589"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "L2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 81.28 184.15)
+      (xy 81.28 179.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8d1bdb0d-8710-52a4-9514-c9188b50dd64"))
+  (label "BUCK5_SW"
+    (at 81.28 179.07 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "2c89d925-0517-55ff-8a56-6463d4271d8f"))
+  (wire
+    (pts
+      (xy 81.28 191.77)
+      (xy 81.28 196.85))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9502f0bf-ae3f-57fe-91b4-1850604be09d"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 81.28 196.85 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ed28cd14-5036-50d7-8288-3bbc342f97c1")
+    (property "Reference" "#PWR2037"
+      (at 81.28 196.85 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 81.28 196.85 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 196.85 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 196.85 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4f9c3780-23bb-518f-8da6-5ac8c239dbc2"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2037")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 81.28 223.52 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8a4f5978-7f73-5181-a9ec-fb74566a7010")
+    (property "Reference" "C14"
+      (at 85.09 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22uF 10V"
+      (at 85.09 224.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 81.28 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM21BR61A226ME44L"
+      (at 81.28 223.52 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ada6b1bf-1080-5818-90a0-3e988b878a63"))
+    (pin "2"
+      (uuid "c7ae43b0-ecb5-5eb5-ba56-cf8c826bdcae"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C14")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 81.28 219.71)
+      (xy 81.28 214.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d1b79b5b-c7db-55e9-8b14-d94c6fcc49dc"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 81.28 214.63 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f3876339-0292-540f-ae87-e4655cec3681")
+    (property "Reference" "#PWR2038"
+      (at 81.28 214.63 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 81.28 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 214.63 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 214.63 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "86ee040b-b17c-5e32-a93c-8a82b677d978"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2038")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 81.28 227.33)
+      (xy 81.28 232.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2419c48d-e162-516c-8f7a-ca13f133e22a"))
+  (symbol
+    (lib_id "power:GND")
+    (at 81.28 232.41 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4ce38f29-cb3e-5ddd-808f-0fea0048202a")
+    (property "Reference" "#PWR2039"
+      (at 81.28 232.41 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 81.28 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 232.41 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 232.41 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a5177fd8-b688-53a7-8a4e-fe2796c62fa8"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2039")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 81.28 259.08 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "75993e96-4774-507b-8aa8-4f7046e8fd74")
+    (property "Reference" "C15"
+      (at 85.09 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22uF 10V"
+      (at 85.09 260.35 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 81.28 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "GRM21BR61A226ME44L"
+      (at 81.28 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e0033306-9e84-5988-8311-d7d4c171fece"))
+    (pin "2"
+      (uuid "681d208b-2d24-5c86-9357-5673091e5f56"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C15")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 81.28 255.27)
+      (xy 81.28 250.19))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bfa71dfd-7e00-54ba-ac31-338b52aeb839"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 81.28 250.19 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e0d97d89-f4c1-586c-acdf-07caa9e44fb9")
+    (property "Reference" "#PWR2040"
+      (at 81.28 250.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 81.28 245.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 250.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 250.19 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "cd7fc9b6-8182-5815-98dd-4347be3aad38"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2040")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 81.28 262.89)
+      (xy 81.28 267.97))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6f32375d-cc20-5710-b330-2a67f5c2d8d2"))
+  (symbol
+    (lib_id "power:GND")
+    (at 81.28 267.97 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6553c3dc-30f8-5ae3-a81a-96bc47c029ec")
+    (property "Reference" "#PWR2041"
+      (at 81.28 267.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 81.28 273.05 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 81.28 267.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 81.28 267.97 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "32337004-0d6a-5ebc-964e-4588d95b456f"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2041")
+          (unit 1)))))
+  (symbol
+    (lib_id "Regulator_Linear:TLV75733PDBV")
+    (at 137.16 167.64 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "021d457e-973d-5d3c-8a27-d4164c76d2a2")
+    (property "Reference" "U3"
+      (at 137.16 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "TLV75733PDBV"
+      (at 137.16 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+      (at 137.16 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 137.16 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "TLV75733PDBVR"
+      (at 137.16 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Texas Instruments"
+      (at 137.16 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "1 A LDO"
+      (at 137.16 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "25929807-f56c-5106-b7e5-fb24585a6bc6"))
+    (pin "2"
+      (uuid "d6e97c09-22f0-5200-a213-ac6d713f4f55"))
+    (pin "3"
+      (uuid "db8ed36a-6f51-5e9a-8cd6-8c194cc9b3bf"))
+    (pin "4"
+      (uuid "d5d6c898-7b1c-510c-aaac-df6722e60c18"))
+    (pin "5"
+      (uuid "a58c7793-6c7d-54a6-8c1c-47dba6ae745e"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "U3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 129.54 165.1)
+      (xy 124.46 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "40739d9b-9d3b-5e7d-8504-860876ac6133"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 124.46 165.1 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "92ac502d-ac66-5144-b6b7-ba38758c2246")
+    (property "Reference" "#PWR2042"
+      (at 124.46 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 121.46 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 124.46 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 124.46 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2e5ce3fb-4869-5e4c-94dc-43d937842438"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2042")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 137.16 175.26)
+      (xy 137.16 180.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d73907ab-72d0-57cf-8b46-027b35c5f09a"))
+  (symbol
+    (lib_id "power:GND")
+    (at 137.16 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4e259dee-e531-5753-939c-8561a46bda89")
+    (property "Reference" "#PWR2043"
+      (at 137.16 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 137.16 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 137.16 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 137.16 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d00ab9a7-7e6f-5f79-a8a4-d631d59db7dd"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2043")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 129.54 167.64)
+      (xy 124.46 167.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b1f21173-fde4-590b-bd8e-3f2792618ec9"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 124.46 167.64 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3ca9472a-ebe1-51d7-bc8f-5f169edc99ae")
+    (property "Reference" "#PWR2044"
+      (at 124.46 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 121.46 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 124.46 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 124.46 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "22f54a47-d8d8-58d1-83c0-81b2acc124d8"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2044")
+          (unit 1)))))
+  (no_connect
+    (at 142.24 167.64)
+    (uuid "33a27b99-53b5-5d53-932c-c4b8aecdc6c1"))
+  (wire
+    (pts
+      (xy 144.78 165.1)
+      (xy 149.86 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "76620fff-d0f7-5ecd-9175-6e4a80c4191b"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 149.86 165.1 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b2a8952b-ba05-549e-aa53-48312b883eda")
+    (property "Reference" "#PWR2045"
+      (at 149.86 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 152.86 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 149.86 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 149.86 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3dbb927c-7e1f-5748-a817-d11a06cc2b94"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2045")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 119.38 208.28 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bac6b73d-e1de-5dba-9b31-1244db8b4781")
+    (property "Reference" "C16"
+      (at 123.19 207.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "1uF"
+      (at 123.19 209.55 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 119.38 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2991650d-9be9-55f7-ad23-2be800ee0543"))
+    (pin "2"
+      (uuid "9fb07bea-b9de-5553-aa41-09e0414b7f9e"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C16")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 204.47)
+      (xy 119.38 199.39))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "024ab089-de24-5039-8c45-50e0284e99ce"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 119.38 199.39 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9c4e4430-a533-529d-a944-1f2404a29c38")
+    (property "Reference" "#PWR2046"
+      (at 119.38 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 119.38 194.31 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 119.38 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "20e1dd36-ef79-527f-a192-492eabf985a9"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2046")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 212.09)
+      (xy 119.38 217.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5ae5efa6-f152-5ac5-b2b7-d8a42733025a"))
+  (symbol
+    (lib_id "power:GND")
+    (at 119.38 217.17 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "71e237ff-dae1-5b5a-b0a1-f918b8d05db2")
+    (property "Reference" "#PWR2047"
+      (at 119.38 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 119.38 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 119.38 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 217.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "be43ce87-3203-5760-b7c2-a26e48c91292"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2047")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 119.38 243.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bd794e30-eb2f-5a63-9749-1d6806a7a55e")
+    (property "Reference" "C17"
+      (at 123.19 242.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "1uF"
+      (at 123.19 245.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 119.38 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "16449a46-e06d-5aa7-b17a-7fb9dd31550e"))
+    (pin "2"
+      (uuid "a2691a29-7932-59d9-b7d7-2134427d55ca"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C17")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 240.03)
+      (xy 119.38 234.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f3df4b20-0b26-5aa6-842e-6f68b3d30cd5"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 119.38 234.95 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2d24ccab-df69-5a7f-8f4a-80e91776caad")
+    (property "Reference" "#PWR2048"
+      (at 119.38 234.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 119.38 229.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 119.38 234.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 234.95 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "fd5c9d4e-91fa-58e9-a28a-ecfc5bdf7592"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2048")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 119.38 247.65)
+      (xy 119.38 252.73))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "85aa28f6-e7ae-5a58-83ec-8d4f0f2079e7"))
+  (symbol
+    (lib_id "power:GND")
+    (at 119.38 252.73 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "70a1c782-43a1-52a9-b056-e8f8cbb6a1bc")
+    (property "Reference" "#PWR2049"
+      (at 119.38 252.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 119.38 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 119.38 252.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 119.38 252.73 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d5f6f86c-2fe1-5dac-924b-bc34dc7c9ad7"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2049")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:FerriteBead_Small")
+    (at 172.72 177.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "463089ca-b0da-5544-8087-18bd7b47b7c9")
+    (property "Reference" "FB1"
+      (at 176.53 176.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "600R@100MHz"
+      (at 176.53 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Inductor_SMD:L_0805_2012Metric"
+      (at 172.72 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "BLM21PG601SN1D"
+      (at 172.72 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Murata"
+      (at 172.72 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "Analog besleme filtresi"
+      (at 172.72 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3c3b3832-d94f-5b1c-910b-40ee7c575b8c"))
+    (pin "2"
+      (uuid "79147567-614a-5f9c-9f9e-9966ea4c0ea6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "FB1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 175.26)
+      (xy 172.72 170.18))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d90ba1a0-5a8f-5f4a-99c4-2a2bc5e52d10"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 172.72 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "84cf595a-0987-57af-8824-90cc816775ce")
+    (property "Reference" "#PWR2050"
+      (at 172.72 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 172.72 165.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "14ecce38-5fb2-5ca7-b4b3-76e9cb382a35"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2050")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 180.34)
+      (xy 172.72 185.42))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "aaaa8f85-15d0-56d1-b3b2-f9f5d7cf1b09"))
+  (symbol
+    (lib_id "power:+3.3VA")
+    (at 172.72 185.42 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c19e7c4e-89cf-559e-902e-532a2a861289")
+    (property "Reference" "#PWR2051"
+      (at 172.72 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3.3VA"
+      (at 172.72 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d1cc381e-88d1-5d75-9b55-f88b38e5c4f9"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2051")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 172.72 213.36 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "eded1b87-6b1a-5920-9de5-9e1834577d4f")
+    (property "Reference" "C18"
+      (at 176.53 212.09 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "1uF"
+      (at 176.53 214.63 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 172.72 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 213.36 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d0cbfc39-9819-509f-9bca-90869229122b"))
+    (pin "2"
+      (uuid "cd7484f1-9695-583f-9264-c30d1c613548"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C18")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 209.55)
+      (xy 172.72 204.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "9f143b9e-05c9-54b3-b133-4e2b754c45c5"))
+  (symbol
+    (lib_id "power:+3.3VA")
+    (at 172.72 204.47 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "841bb9d1-ec0a-51f7-b2d0-99c8ed0afacb")
+    (property "Reference" "#PWR2052"
+      (at 172.72 204.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3.3VA"
+      (at 172.72 199.39 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 204.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 204.47 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9578c137-0905-5deb-9fdb-d5c823ddaff6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2052")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 217.17)
+      (xy 172.72 222.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f4d1f5ae-9f52-55ac-b1cf-db9ac922eaf9"))
+  (symbol
+    (lib_id "power:GND")
+    (at 172.72 222.25 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8bd24e0b-f5b3-52f9-9844-69f9589b361d")
+    (property "Reference" "#PWR2053"
+      (at 172.72 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 172.72 227.33 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "1822cc68-7caa-570a-abac-f5b0026ed576"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2053")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 172.72 248.92 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "839df24d-f5e9-5516-b28b-af081a325c43")
+    (property "Reference" "C19"
+      (at 176.53 247.65 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF"
+      (at 176.53 250.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 172.72 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f47e02b1-3b7a-5563-92dd-3d1a6c61d57e"))
+    (pin "2"
+      (uuid "55bc0138-4e52-53ef-a810-45b5825486f4"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "C19")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 245.11)
+      (xy 172.72 240.03))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "25822865-79c3-560e-8d29-2508a01ea6d5"))
+  (symbol
+    (lib_id "power:+3.3VA")
+    (at 172.72 240.03 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "48c893ac-91f6-54fa-987f-7ef1b65c7aec")
+    (property "Reference" "#PWR2054"
+      (at 172.72 240.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3.3VA"
+      (at 172.72 234.95 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 240.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 240.03 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9c27ef77-fb88-5a57-92d4-95fca006f72a"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2054")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 252.73)
+      (xy 172.72 257.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "771f140e-d9cd-5371-a8ce-783e42fbe64d"))
+  (symbol
+    (lib_id "power:GND")
+    (at 172.72 257.81 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3fa15180-c6e5-5c12-af9b-e777faa05229")
+    (property "Reference" "#PWR2055"
+      (at 172.72 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 172.72 262.89 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f373ce4e-31dc-576e-9d71-590529cc949d"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2055")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 208.28 180.34 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "915021ac-6afb-5a84-8a69-3a75b2b4a00e")
+    (property "Reference" "R7"
+      (at 212.09 179.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "2.2k"
+      (at 212.09 181.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 208.28 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 208.28 180.34 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "74250855-0e19-5cab-b6dd-6cee3fb63280"))
+    (pin "2"
+      (uuid "8b1f2591-3163-5d37-b9db-9b5ede14d466"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "R7")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 208.28 176.53)
+      (xy 208.28 171.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7757e085-da3b-509c-baf8-e12b4e49aeec"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 208.28 171.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b7e15d43-60fb-5238-ab2f-9012f1685d6d")
+    (property "Reference" "#PWR2056"
+      (at 208.28 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 208.28 166.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 208.28 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 208.28 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5269a14c-1132-5f07-b1c7-9d10884a5dcf"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2056")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 208.28 184.15)
+      (xy 208.28 189.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b7f1f3e0-3122-5b68-939e-5f1c89cf823f"))
+  (label "LED_PWR"
+    (at 208.28 189.23 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "6250195d-1565-501c-a450-b609cd0c980d"))
+  (symbol
+    (lib_id "Device:LED")
+    (at 223.52 208.28 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "dca8ad0c-4bb6-5c43-bf80-ff8336446429")
+    (property "Reference" "D2"
+      (at 223.52 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "GREEN PWR"
+      (at 223.52 210.82 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "LED_SMD:LED_0603_1608Metric"
+      (at 223.52 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 223.52 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "LTST-C191KGKT"
+      (at 223.52 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Manufacturer" "Lite-On"
+      (at 223.52 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "43695ecb-f2fe-5646-998b-419a717eb89d"))
+    (pin "2"
+      (uuid "d448b8ed-9461-5c45-a8f0-941c669f979f"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "D2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 219.71 208.28)
+      (xy 214.63 208.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d6cf1821-86e3-57c4-9acb-4fd2c07456c5"))
+  (symbol
+    (lib_id "power:GND")
+    (at 214.63 208.28 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "627e547a-61d5-59f3-b283-9285811bbdfc")
+    (property "Reference" "#PWR2057"
+      (at 214.63 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 211.63 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 214.63 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 214.63 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "428945b4-59c6-50a2-bf29-e2835c92b745"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2057")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 227.33 208.28)
+      (xy 232.41 208.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a84a7b9d-c350-55e1-954a-c09aca79aadd"))
+  (label "LED_PWR"
+    (at 232.41 208.28 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "a02aad53-14bb-54b7-a308-fdb519f84618"))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 167.64 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "8a6cc3f3-1251-59fb-afc7-97d482ddbed1")
+    (property "Reference" "#FLG01"
+      (at 260.35 166.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b13b0bc3-0361-51fb-a4ad-90e1a0b13bc0"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG01")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 167.64)
+      (xy 256.54 172.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3af4ac02-4324-59e7-9186-a953e042ac74"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 256.54 172.72 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "dc481325-a374-58c7-a476-534e37b6df08")
+    (property "Reference" "#PWR2058"
+      (at 256.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 256.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e4ec0589-2920-561d-ad50-4ecefd3b2c7d"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2058")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 185.42 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "2dd22ef1-090a-5b9f-9fca-58a4885e0194")
+    (property "Reference" "#FLG02"
+      (at 260.35 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 186.69 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "963d7db9-4fb5-538b-9463-8d050490aedf"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG02")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 185.42)
+      (xy 256.54 190.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "da69b011-4340-5f31-8c6d-f03b5307c3df"))
+  (symbol
+    (lib_id "power:GND")
+    (at 256.54 190.5 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "51b01a95-236f-58d3-886e-10be2292877a")
+    (property "Reference" "#PWR2059"
+      (at 256.54 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 256.54 195.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "33ac68b6-456d-577a-ac62-5f577c3b14a8"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2059")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 203.2 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "b77d418d-46cc-571b-b1d7-7cdbb1fbfb05")
+    (property "Reference" "#FLG03"
+      (at 260.35 201.93 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 204.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9c01c26a-3035-5134-b533-c3145aa4106e"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG03")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 203.2)
+      (xy 256.54 208.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "83f02bf0-ebcd-5731-8471-e17d1f2d0f8a"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 256.54 208.28 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "367ff4ea-4a6f-5d65-a8f5-d9d13f8960c3")
+    (property "Reference" "#PWR2060"
+      (at 256.54 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 256.54 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9831c85b-f764-5c7d-b067-e71fea5fab62"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2060")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 220.98 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "381f9f3e-c64c-51fa-a0b4-bf6f6c1e0578")
+    (property "Reference" "#FLG04"
+      (at 260.35 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "98a1ee20-faa6-5b18-a80a-bfa192256f6b"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG04")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 220.98)
+      (xy 256.54 226.06))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1de4c8af-dc68-5f8f-8363-10ed1e903be3"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 256.54 226.06 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7f4dc119-5e4c-5ae3-afd6-e15caaeb7c79")
+    (property "Reference" "#PWR2061"
+      (at 256.54 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 256.54 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "258920c1-5a9e-5597-8692-f33e21f79730"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2061")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 238.76 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "8f8a4c14-f80e-56b1-86a2-074a4c9af3a9")
+    (property "Reference" "#FLG05"
+      (at 260.35 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 240.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 238.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 238.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "82e18453-8baa-592f-921d-8eca4215631a"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG05")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 238.76)
+      (xy 256.54 243.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fee10141-4854-5e31-8277-5a7405cad173"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 256.54 243.84 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "576a7d21-01ae-5929-8afb-e2f818ba50f6")
+    (property "Reference" "#PWR2062"
+      (at 256.54 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 256.54 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3aab5796-be25-5ec2-a16a-241ae4b44df1"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2062")
+          (unit 1)))))
+  (symbol
+    (lib_id "power:PWR_FLAG")
+    (at 256.54 259.08 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "a4c3bfc2-fe4c-5a65-be3e-02fd18e2ee6e")
+    (property "Reference" "#FLG06"
+      (at 260.35 257.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide))
+    (property "Value" "PWR_FLAG"
+      (at 260.35 260.35 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" ""
+      (at 256.54 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a8c8f5ef-24d6-54d0-8111-dfc24980e228"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#FLG06")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 256.54 259.08)
+      (xy 256.54 264.16))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "93a874ef-4ef3-5ed6-9310-a187c6ee5c26"))
+  (symbol
+    (lib_id "power:+3.3VA")
+    (at 256.54 264.16 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d873dc26-3431-5253-9733-4874141935ef")
+    (property "Reference" "#PWR2063"
+      (at 256.54 264.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3.3VA"
+      (at 256.54 264.16 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 256.54 264.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 256.54 264.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b718ecc7-cb1f-5e52-bcdc-8f3a60791d58"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2063")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 294.64 167.64 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "72c81350-1d3c-55e8-9861-e60be0c65947")
+    (property "Reference" "TP1"
+      (at 298.45 166.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "+BATT"
+      (at 298.45 168.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 294.64 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9408e045-f6b4-531d-b4d6-bb957ace2eb9"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "TP1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 294.64 167.64)
+      (xy 294.64 172.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0fc5a692-11ef-5329-aa4a-3825dd3e8720"))
+  (symbol
+    (lib_id "power:+BATT")
+    (at 294.64 172.72 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "dc8146b3-c523-5120-a254-3a018e2b385e")
+    (property "Reference" "#PWR2064"
+      (at 294.64 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+BATT"
+      (at 294.64 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 294.64 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2375bd7c-1c2e-5df5-a6de-a1f4d2167b1b"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2064")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 294.64 185.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "449963ee-28c6-5207-aeec-898ac55068c4")
+    (property "Reference" "TP2"
+      (at 298.45 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "+12V"
+      (at 298.45 186.69 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 294.64 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 185.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "fcfdcf56-777f-5f07-9019-744192883703"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "TP2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 294.64 185.42)
+      (xy 294.64 190.5))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "728386e5-4a39-5a91-a052-6b22b23a5c5c"))
+  (symbol
+    (lib_id "power:+12V")
+    (at 294.64 190.5 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8ef5a75a-59ae-5fef-8f1a-225dc9974e2b")
+    (property "Reference" "#PWR2065"
+      (at 294.64 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+12V"
+      (at 294.64 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 294.64 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 190.5 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "474bc12e-f05c-5cf7-adbf-469ada358912"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2065")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 294.64 203.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f17269d6-cb4d-5588-baed-71ab0ff896d0")
+    (property "Reference" "TP3"
+      (at 298.45 201.93 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "+5V"
+      (at 298.45 204.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 294.64 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 203.2 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "013f7d75-4fe2-52b2-9bd2-3b33f061c2a1"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "TP3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 294.64 203.2)
+      (xy 294.64 208.28))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "57dda629-8ce1-560b-b353-9e0e1d7fbc1a"))
+  (symbol
+    (lib_id "power:+5V")
+    (at 294.64 208.28 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a22f2d14-6ed6-55a8-813d-33f3742dcb4c")
+    (property "Reference" "#PWR2066"
+      (at 294.64 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+5V"
+      (at 294.64 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 294.64 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e324d8ad-ffa6-5aa2-aa58-35773ce0c248"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2066")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 294.64 220.98 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0ee40861-301e-5d6f-a12d-73ab56a4d59e")
+    (property "Reference" "TP4"
+      (at 298.45 219.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "+3V3"
+      (at 298.45 222.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 294.64 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 220.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "d5610fe1-1ed9-510a-bb60-da9c93f0406c"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "TP4")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 294.64 220.98)
+      (xy 294.64 226.06))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e0fffbf3-1784-54b6-88b9-d0e1117945e0"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 294.64 226.06 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "36a49c76-1d46-59da-a2d2-2b2e00105b24")
+    (property "Reference" "#PWR2067"
+      (at 294.64 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 294.64 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 294.64 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 226.06 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8965eaca-21f8-557e-931d-d36b80f2d77d"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2067")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 294.64 238.76 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7f646c7c-3768-5639-ae39-cd98684b89b5")
+    (property "Reference" "TP5"
+      (at 298.45 237.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "GND"
+      (at 298.45 240.03 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 294.64 238.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 238.76 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9069d158-0a36-50c8-8674-ad1202b542d6"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "TP5")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 294.64 238.76)
+      (xy 294.64 243.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "bc34e317-2cb3-5056-b00d-d31771a48b8c"))
+  (symbol
+    (lib_id "power:GND")
+    (at 294.64 243.84 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b9385e1f-67ff-5573-865b-ac2d90991f7c")
+    (property "Reference" "#PWR2068"
+      (at 294.64 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 294.64 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 294.64 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 294.64 243.84 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "bf2494e5-b2c2-59fe-957b-c22600c3bee9"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/c0578f1b-19a3-5198-ac41-00f697eabda6"
+          (reference "#PWR2068")
+          (unit 1))))))

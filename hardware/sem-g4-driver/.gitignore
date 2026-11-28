@@ -1,0 +1,6 @@
+kicad/*-backups/
+kicad/fp-info-cache
+kicad/*.kicad_prl
+kicad/*.lck
+kicad/_autosave-*
+tools/__pycache__/
