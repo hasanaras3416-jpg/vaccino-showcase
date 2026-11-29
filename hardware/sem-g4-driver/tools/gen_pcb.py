@@ -19,40 +19,40 @@ from gen_sch import build, U
 FPDIR = "/usr/share/kicad/footprints"
 MM = pcbnew.FromMM
 
-BOARD_W, BOARD_H = 130.0, 100.0
+BOARD_W, BOARD_H = 140.0, 100.0
 OX, OY = 50.0, 50.0  # page offset
 
 # Hand floorplan of one phase cell, by component order in design.py (dx, dy, rot).
 # Commutation loop: MLCC(+BATT->GND) | QH | QL | shunt kept within ~15 mm.
 # Gate loop: driver -> 4.7R -> gate, driver directly right of the FETs.
 PHASE_CELL = [
-    (29.0, 12.0, 0),    # 0  LM5109B
-    (27.5, 22.0, 0),    # 1  PWM_H pulldown
-    (31.0, 22.0, 0),    # 2  PWM_L pulldown
-    (29.0, 16.5, 0),    # 3  VDD 1uF
-    (29.0, 18.8, 0),    # 4  VDD 100nF
-    (30.0, 5.0, 0),     # 5  bootstrap diode
-    (30.0, 7.8, 0),     # 6  bootstrap cap
-    (23.0, 7.0, 0),     # 7  gate R high
-    (23.0, 16.0, 0),    # 8  gate R low
-    (23.0, 9.5, 0),     # 9  G-S pulldown high
-    (23.0, 18.5, 0),    # 10 G-S pulldown low
-    (17.0, 7.0, 0),     # 11 high-side FET
-    (17.0, 16.0, 0),    # 12 low-side FET
-    (17.0, 24.0, 0),    # 13 shunt
-    (12.2, 27.6, 0),    # 14 Kelvin + net tie
-    (21.8, 27.6, 0),    # 15 Kelvin - net tie
-    (4.0, 17.0, 90),    # 16 MLCC
-    (7.5, 17.0, 90),    # 17 MLCC
-    (11.0, 17.0, 90),   # 18 MLCC
-    (5.0, 23.0, 0),     # 19 snubber R (DNP)
-    (9.5, 23.0, 0),     # 20 snubber C (DNP)
-    (6.0, 7.0, 0),      # 21 phase M4 pad
+    (28.0, 14.0, 180),  # 0  LM5109B (çıkışlar sola, MOSFET'lere bakar)
+    (33.5, 9.0, 0),     # 1  PWM_H pulldown
+    (33.5, 11.0, 0),    # 2  PWM_L pulldown
+    (33.0, 17.5, 90),   # 3  VDD 1uF
+    (34.8, 17.5, 90),   # 4  VDD 100nF
+    (29.6, 21.5, 0),    # 5  bootstrap diode
+    (25.0, 21.5, 90),   # 6  bootstrap cap
+    (21.8, 11.0, 0),    # 7  gate R high
+    (21.8, 19.3, 0),    # 8  gate R low
+    (21.8, 13.0, 0),    # 9  G-S pulldown high
+    (21.8, 21.3, 0),    # 10 G-S pulldown low
+    (16.0, 8.0, 90),    # 11 high-side FET (drain üstte)
+    (16.0, 16.0, 90),   # 12 low-side FET (drain = faz düğümü)
+    (16.0, 24.0, 0),    # 13 shunt
+    (12.0, 27.2, 0),    # 14 Kelvin + net tie
+    (20.0, 27.2, 0),    # 15 Kelvin - net tie
+    (7.5, 15.5, 0),     # 16 MLCC
+    (7.5, 19.0, 0),     # 17 MLCC
+    (7.5, 22.5, 0),     # 18 MLCC
+    (3.5, 26.5, 90),    # 19 snubber R (DNP)
+    (7.5, 26.5, 0),     # 20 snubber C (DNP)
+    (5.5, 7.0, 0),      # 21 phase M4 pad
 ]
 PHASE_X = {"phA": 22.0, "phB": 58.0, "phC": 94.0}
 FIXED = {  # group -> list of (x, y, rot) in component order
     "in": [(8, 13, 0), (8, 25, 0), (17, 19, 90)],
-    "bulk": [(34, 38, 0), (62, 38, 0), (90, 38, 0), (112, 38, 0), (48, 38, 0)],
+    "bulk": [(34, 38, 0), (62, 38, 0), (98, 38, 0), (120, 38, 0), (48, 38, 0)],
 }
 # functional regions for auto-packed groups (x, y, w, h)
 REGIONS = {
@@ -63,15 +63,17 @@ REGIONS = {
     "isA":   (42, 48, 13, 24), "isB": (55, 48, 13, 24), "isC": (68, 48, 13, 24),
     "vref":  (42, 72, 8, 12), "vbus": (50, 72, 8, 12),
     "vA": (58, 72, 7, 12), "vB": (65, 72, 7, 12), "vC": (72, 72, 8, 12),
-    "ntc":   (82, 25, 11, 6),
+    "ntc":   (81, 26, 12, 5),
     "mcu":   (81, 48, 20, 20), "dec": (81, 68, 20, 8), "deca": (101, 68, 9, 8),
     "clk":   (101, 48, 9, 9), "rst": (101, 57, 9, 11),
     "swd":   (81, 76, 11, 9), "led": (92, 76, 9, 9),
     "usb":   (80, 85, 17, 14), "i2c": (97, 86, 13, 10),
-    "f":     (110, 47, 8, 5), "hall": (110, 52, 18, 13), "thr": (110, 65, 18, 13),
-    "can":   (110, 78, 18, 12), "uart": (108, 90, 14, 9),
+    "safety": (71, 30.5, 19, 16),
+    "f":     (110.5, 47, 8, 6), "estop": (119, 46, 17, 10),
+    "hall":  (110.5, 56, 28, 10), "thr": (110.5, 66, 28, 10),
+    "can":   (110.5, 76, 28, 12), "uart": (110.5, 88, 14, 10),
 }
-HOLES = [(4, 36), (126, 34), (4, 96), (126, 96)]
+HOLES = [(4, 36), (136, 34), (4, 96), (136, 96)]
 
 
 def read_netlist(path):

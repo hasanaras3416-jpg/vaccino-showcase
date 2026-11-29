@@ -1,53 +1,54 @@
 Kategori,Referanslar,Adet,Değer,Footprint,Üretici,MPN,Takılacak,Doğrulama,Not
+Entegreler,U8 U9 U10 U11 U12 U13 U14,7,74LVC1G08,SOT-23-5,Texas Instruments,SN74LVC1G08DBVR,Evet,,EN_HW = ESTOP_OK & DRV_EN_MCU
 Entegreler,U2,1,AP63205WU,TSOT-23-6,Diodes Inc.,AP63205WU-7,Evet,,"32 V, 2 A, 1.1 MHz"
 Entegreler,U4 U5 U6,3,LM5109BMA,SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,LM5109BMAX/NOPB,Evet,,"100 V yarım köprü sürücü, 1 A"
 Entegreler,U1,1,LM5164DDA,HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias,Texas Instruments,LM5164DDAR,Evet,,"100 V, 1 A COT buck"
 Entegreler,U7,1,STM32G474RET6,LQFP-64_10x10mm_P0.5mm,STMicroelectronics,STM32G474RET6,Evet,,"170 MHz Cortex-M4F, 6 OPAMP, 7 COMP, HRTIM"
-Entegreler,U8,1,TJA1051T/3,SOIC-8_3.9x4.9mm_P1.27mm,NXP,"TJA1051T/3,118",Evet,,
+Entegreler,U15,1,TJA1051T/3,SOIC-8_3.9x4.9mm_P1.27mm,NXP,"TJA1051T/3,118",Evet,,
 Entegreler,U3,1,TLV75733PDBV,SOT-23-5,Texas Instruments,TLV75733PDBVR,Evet,,1 A LDO
-Entegreler,U9,1,USBLC6-2SC6,SOT-23-6,STMicroelectronics,USBLC6-2SC6,Evet,,
+Entegreler,U16,1,USBLC6-2SC6,SOT-23-6,STMicroelectronics,USBLC6-2SC6,Evet,,
 MOSFET,Q1 Q2 Q3 Q4 Q5 Q6,6,BSC035N10NS5,TDSON-8-1,Infineon,BSC035N10NS5ATMA1,Evet,,"100 V, 3.5 mΩ, SuperSO8"
+Diyot / LED / TVS,D8,1,BAT54S,SOT-23,Nexperia,BAT54S,Evet,,5 V girişi ~3.6 V'a kıskaçlar (reset'te pin analog modda)
 Diyot / LED / TVS,D3 D4 D5,3,ES1D,D_SMA,onsemi,ES1D,Evet,,"Bootstrap diyot, 200 V ultra hızlı"
 Diyot / LED / TVS,D2,1,GREEN PWR,LED_0603_1608Metric,Lite-On,LTST-C191KGKT,Evet,,
 Diyot / LED / TVS,D6,1,GREEN STATUS,LED_0603_1608Metric,Lite-On,LTST-C191KGKT,Evet,,
+Diyot / LED / TVS,D9,1,NUP2105L,SOT-23,onsemi,NUP2105LT1G,Evet,,CAN ESD koruması
 Diyot / LED / TVS,D7,1,RED FAULT,LED_0603_1608Metric,Lite-On,LTST-C191KRKT,Evet,,
 Diyot / LED / TVS,D1,1,SMCJ58A,D_SMC,Littelfuse,SMCJ58A,Evet,,"TVS, 58 V standoff (13S tam dolu 54.6 V)"
 Bobin,L2,1,4.7uH 2A,L_Bourns_SRN6045TA,Bourns,SRN6045TA-4R7M,Evet,,
 Bobin,L1,1,47uH 1.5A,L_Bourns_SRR1260,Bourns,SRR1260-470M,Evet,,
 Ferrit,FB1,1,600R@100MHz,L_0805_2012Metric,Murata,BLM21PG601SN1D,Evet,,Analog besleme filtresi
-Kristal,Y1,1,8MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-8.000MHZ-B2-T,Evet,Datasheet kontrolü,CL=18 pF -> 2x 27 pF. CL
+Kristal,Y1,1,8MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-8.000MHZ-B2-T,Evet,,CL=18 pF -> 2x 27 pF (stray ~4.5 pF)
 Sigorta,F1,1,500mA,Fuse_1206_3216Metric,Bel Fuse,0ZCJ0050AF2E,Evet,,Harici 5 V çıkış koruması
-Direnç,R73 R74,2,100R,R_0603_1608Metric,,,Evet,,
-Direnç,R3,1,100k,R_0603_1608Metric,,,Evet,Datasheet kontrolü,fsw ~300 kHz @12 V. RON formülü
+Direnç,R77 R78,2,100R,R_0603_1608Metric,,,Evet,,
+Direnç,R3,1,100k,R_0603_1608Metric,,,Evet,,100k -> 300 kHz (datasheet örneği ile aynı)
 Direnç,R46 R48 R50 R52,4,100k,R_0805_2012Metric,,,Evet,,
-Direnç,R8 R9 R12 R13 R16 R17 R20 R21 R24 R25 R28 R29 R54 R55 R64 R66 R68 R70,18,10k,R_0603_1608Metric,,,Evet,,Boot sırasında kapalı tut
-Direnç,R72,1,120R,R_0603_1608Metric,,,Evet,,
-Direnç,R79,1,1M,R_0603_1608Metric,,,Evet,,
-Direnç,R56 R57 R59 R61 R63 R65 R69 R71,8,1k,R_0603_1608Metric,,,Evet,,
+Direnç,R8 R9 R12 R13 R16 R17 R20 R21 R24 R25 R28 R29 R54 R55 R56 R57 R66 R68 R70 R72 R74,21,10k,R_0603_1608Metric,,,Evet,,Boot sırasında kapalı tut
+Direnç,R2,1,110k,R_0603_1608Metric,,,Evet,,
+Direnç,R76,1,120R,R_0603_1608Metric,,,Evet,,
+Direnç,R1 R83,2,1M,R_0603_1608Metric,,,Evet,,UVLO açılış 1.5 V x (1M+110k)/110k = 15.1 V (datasheet: üst direnç ~1 MΩ)
+Direnç,R58 R59 R61 R63 R65 R67 R71 R73,8,1k,R_0603_1608Metric,,,Evet,,
 Direnç,R32 R34 R36 R38 R40 R42,6,1k 0.1%,R_0603_1608Metric,,,Evet,,
 Direnç,R14 R22 R30,3,1mR 3W,R_2512_6332Metric,,WSLP25121L000FEA,Evet,Datasheet kontrolü,Akım şöntü
 Direnç,R7 R44 R45,3,2.2k,R_0603_1608Metric,,,Evet,,
-Direnç,R67,1,20k,R_0603_1608Metric,,,Evet,,
+Direnç,R69,1,20k,R_0603_1608Metric,,,Evet,,
 Direnç,R33 R35 R37 R39 R41 R43,6,20k 0.1%,R_0603_1608Metric,,,Evet,,
-Direnç,R6,1,301k,R_0603_1608Metric,,,Evet,Datasheet kontrolü,Tip-3 ripple enjeksiyonu Rr
-Direnç,R1,1,330k,R_0603_1608Metric,,,Evet,Datasheet kontrolü,UVLO ~14 V (bench testi için)
-Direnç,R2,1,39k,R_0603_1608Metric,,,Evet,,
 Direnç,R10 R11 R18 R19 R26 R27,6,4.7R,R_0603_1608Metric,,,Evet,,"Gate direnci, EMI/hız ayarı"
-Direnç,R58 R60 R62 R75 R76,5,4.7k,R_0603_1608Metric,,,Evet,,
-Direnç,R4,1,453k,R_0603_1608Metric,,,Evet,,Vout = 1.2 V x (1 + 453k/49.9k) = 12.1 V
+Direnç,R60 R62 R64 R79 R80,5,4.7k,R_0603_1608Metric,,,Evet,,
+Direnç,R4 R6,2,453k,R_0603_1608Metric,,,Evet,,Vout = 1.2 V x (1 + 453k/49.9k) = 12.1 V
+Direnç,R75,1,47k,R_0603_1608Metric,,,Evet,,Kablo koparsa DUR (fail-safe); 3.3 V girişte 2.7 V
 Direnç,R5,1,49.9k,R_0603_1608Metric,,,Evet,,
-Direnç,R47 R49 R51 R53 R77 R78,6,5.1k,R_0603_1608Metric,,,Evet,,
+Direnç,R47 R49 R51 R53 R81 R82,6,5.1k,R_0603_1608Metric,,,Evet,,
 Direnç,R15 R23 R31,3,2.2R,R_1206_3216Metric,,,Hayır (DNP),,RC snubber (opsiyonel)
 Termistör,TH1,1,10k B3380,R_0603_1608Metric,Murata,NCP18XH103F03RB,Evet,,MOSFET'lerin yanına yerleştir
-Kapasitör,C13 C19 C21 C28 C35 C52 C53 C54 C55 C56 C58 C60 C62 C65 C69 C70 C71 C72 C73 C74,20,100nF,C_0603_1608Metric,,,Evet,,VBAT pini
+Kapasitör,C13 C19 C21 C28 C35 C52 C53 C54 C55 C56 C58 C60 C62 C65 C66 C67 C68 C69 C70 C71 C72 C76 C77 C78 C79 C80 C81 C82,28,100nF,C_0603_1608Metric,,,Evet,,VBAT pini
 Kapasitör,C5,1,100nF 100V,C_0805_2012Metric,,GRM21BR72A104KAC4L,Evet,,
-Kapasitör,C9,1,100pF,C_0603_1608Metric,,,Evet,,Cac
 Kapasitör,C48,1,10nF,C_0603_1608Metric,,,Evet,,
 Kapasitör,C12,1,10uF 25V,C_0805_2012Metric,,GRM21BR61E106KA73L,Evet,,
-Kapasitör,C41 C43 C45 C49 C50 C51 C66 C67 C68,9,1nF,C_0603_1608Metric,,,Evet,,Fark filtresi ~80 kHz
+Kapasitör,C41 C43 C45 C49 C50 C51 C73 C74 C75,9,1nF,C_0603_1608Metric,,,Evet,,Fark filtresi ~80 kHz
 Kapasitör,C16 C17 C18 C47 C59 C61,6,1uF,C_0603_1608Metric,,,Evet,,VDDA
 Kapasitör,C20 C22 C27 C29 C34 C36,6,1uF 25V,C_0805_2012Metric,,,Evet,,Bootstrap kapasitörü
-Kapasitör,C7,1,2.2nF,C_0603_1608Metric,,,Evet,Datasheet kontrolü,BST kapasitörü
+Kapasitör,C7,1,2.2nF,C_0603_1608Metric,,,Evet,,BST kapasitörü
 Kapasitör,C6 C23 C24 C25 C30 C31 C32 C37 C38 C39,10,2.2uF 100V,C_1210_3225Metric,,GRM32ER72A225KA35L,Evet,,Köprüye en yakın dekuplaj
 Kapasitör,C1 C2 C3 C4,4,220uF 100V,CP_Radial_D12.5mm_P5.00mm,Panasonic,EEU-FR2A221,Evet,Datasheet kontrolü,"Low-ESR DC link, ripple >=1.5 A. stok/ölçü"
 Kapasitör,C42 C44 C46,3,22pF,C_0603_1608Metric,,,Evet,,
@@ -55,21 +56,23 @@ Kapasitör,C14 C15,2,22uF 10V,C_0805_2012Metric,,GRM21BR61A226ME44L,Evet,,
 Kapasitör,C10 C11,2,22uF 25V,C_1210_3225Metric,,GRM32ER71E226KE15L,Evet,,
 Kapasitör,C63 C64,2,27pF,C_0603_1608Metric,,,Evet,,
 Kapasitör,C8,1,3.3nF,C_0603_1608Metric,,,Evet,,Cr
-Kapasitör,C75,1,4.7nF,C_0603_1608Metric,,,Evet,,
+Kapasitör,C83,1,4.7nF,C_0603_1608Metric,,,Evet,,
 Kapasitör,C57,1,4.7uF,C_0805_2012Metric,,,Evet,,
+Kapasitör,C9,1,56pF,C_0603_1608Metric,,,Evet,,CB (datasheet tip-3 örneği)
 Kapasitör,C26 C33 C40,3,2.2nF 100V,C_0805_2012Metric,,,Hayır (DNP),,
 Konnektör / ped,J1,1,BATT+,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, 4 mm² (AWG12) kablo"
 Konnektör / ped,J2,1,BATT-,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, 4 mm² (AWG12) kablo"
-Konnektör / ped,J9,1,CAN,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,Evet,,
+Konnektör / ped,J10 J11,2,CAN,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,Evet,,İki konnektör paralel: hat zincirleme geçer (otonom bilgisayar <-> sürücü <-> diğer düğümler)
+Konnektör / ped,J9,1,ESTOP,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,Evet,,Pin1-Pin2 arası NC acil stop butonu veya otonom bilgisayardan 3.3-5 V enable. Açık devre = DUR
 Konnektör / ped,J7,1,HALL/TEMP,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,JST,B6B-PH-K-S,Evet,,
-Konnektör / ped,J11,1,I2C,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,IMU / ek sensör
+Konnektör / ped,J13,1,I2C,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,IMU / ek sensör
 Konnektör / ped,J3,1,PHASE_A,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
 Konnektör / ped,J4,1,PHASE_B,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
 Konnektör / ped,J5,1,PHASE_C,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
 Konnektör / ped,J6,1,SWD,PinHeader_2x05_P1.27mm_Vertical,,,Evet,,"ST-Link V2/V3, 10 pin Cortex Debug"
 Konnektör / ped,J8,1,THROTTLE,JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical,JST,B5B-PH-K-S,Evet,,"Hall gaz (0-5 V), fren anahtarı, yardımcı giriş"
-Konnektör / ped,J10,1,UART,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,Telemetri / Nextion ekran
-Konnektör / ped,J12,1,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,Korean Hroparts,TYPE-C-31-M-12,Evet,,VESC benzeri konfigürasyon / DFU
+Konnektör / ped,J12,1,UART,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,Telemetri / Nextion ekran
+Konnektör / ped,J14,1,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,Korean Hroparts,TYPE-C-31-M-12,Evet,,VESC benzeri konfigürasyon / DFU
 Buton,SW2,1,BOOT (USB DFU),SW_SPST_B3U-1000P,Omron,B3U-1000P,Evet,,BOOT basılıyken RESET -> USB DFU ile ST-Link'siz yükleme
 Buton,SW1,1,RESET,SW_SPST_B3U-1000P,Omron,B3U-1000P,Evet,,
 Lehim köprüsü,JP1,1,CAN TERM,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,Evet,,Hattın sonundaysa kapat

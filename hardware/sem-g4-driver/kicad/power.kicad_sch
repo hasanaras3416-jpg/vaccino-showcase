@@ -3147,7 +3147,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "330k"
+    (property "Value" "1M"
       (at 151.13 123.19 0)
       (effects
         (font
@@ -3163,7 +3163,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "UVLO ~14 V (bench testi için). VERIFY"
+    (property "Note" "UVLO açılış 1.5 V x (1M+110k)/110k = 15.1 V (datasheet: üst direnç ~1 MΩ)"
       (at 147.32 121.92 0)
       (effects
         (font
@@ -3250,7 +3250,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "39k"
+    (property "Value" "110k"
       (at 217.17 57.15 0)
       (effects
         (font
@@ -3364,7 +3364,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "fsw ~300 kHz @12 V. VERIFY RON formülü"
+    (property "Note" "100k -> 300 kHz (datasheet örneği ile aynı)"
       (at 213.36 101.6 0)
       (effects
         (font
@@ -3467,7 +3467,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "BST kapasitörü. VERIFY"
+    (property "Note" "BST kapasitörü"
       (at 236.22 55.88 0)
       (effects
         (font
@@ -3836,7 +3836,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "301k"
+    (property "Value" "453k"
       (at 293.37 57.15 0)
       (effects
         (font
@@ -3852,7 +3852,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Tip-3 ripple enjeksiyonu Rr. VERIFY"
+    (property "Note" "Tip-3 ripple RA: 48->12 V, 300 kHz için FB'de ~20 mV"
       (at 289.56 55.88 0)
       (effects
         (font
@@ -4015,7 +4015,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "100pF"
+    (property "Value" "56pF"
       (at 318.77 57.15 0)
       (effects
         (font
@@ -4031,7 +4031,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Cac"
+    (property "Note" "CB (datasheet tip-3 örneği)"
       (at 314.96 55.88 0)
       (effects
         (font

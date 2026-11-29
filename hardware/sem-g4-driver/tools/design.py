@@ -83,17 +83,17 @@ c(S, "U", "Regulator_Switching:LM5164DDA", "LM5164DDA",
    "FB": "BUCK12_FB", "PGOOD": "NC", "BST": "BUCK12_BST", "SW": "BUCK12_SW"},
   mpn="LM5164DDAR", mfr="Texas Instruments", note="100 V, 1 A COT buck", group="b12")
 C(S, "2.2uF 100V", "+BATT", "GND", fp=C1210, mpn="GRM32ER72A225KA35L", group="b12")
-R(S, "330k", "+BATT", "BUCK12_EN", note="UVLO ~14 V (bench testi için). VERIFY", group="b12")
-R(S, "39k", "BUCK12_EN", "GND", group="b12")
-R(S, "100k", "BUCK12_RON", "GND", note="fsw ~300 kHz @12 V. VERIFY RON formülü", group="b12")
-C(S, "2.2nF", "BUCK12_BST", "BUCK12_SW", note="BST kapasitörü. VERIFY", group="b12")
+R(S, "1M", "+BATT", "BUCK12_EN", note="UVLO açılış 1.5 V x (1M+110k)/110k = 15.1 V (datasheet: üst direnç ~1 MΩ)", group="b12")
+R(S, "110k", "BUCK12_EN", "GND", group="b12")
+R(S, "100k", "BUCK12_RON", "GND", note="100k -> 300 kHz (datasheet örneği ile aynı)", group="b12")
+C(S, "2.2nF", "BUCK12_BST", "BUCK12_SW", note="BST kapasitörü", group="b12")
 c(S, "L", "Device:L", "47uH 1.5A", "Inductor_SMD:L_Bourns_SRR1260", {"1": "BUCK12_SW", "2": "+12V"},
   mpn="SRR1260-470M", mfr="Bourns", group="b12")
 R(S, "453k", "+12V", "BUCK12_FB", note="Vout = 1.2 V x (1 + 453k/49.9k) = 12.1 V", group="b12")
 R(S, "49.9k", "BUCK12_FB", "GND", group="b12")
-R(S, "301k", "BUCK12_SW", "BUCK12_RR", note="Tip-3 ripple enjeksiyonu Rr. VERIFY", group="b12")
+R(S, "453k", "BUCK12_SW", "BUCK12_RR", note="Tip-3 ripple RA: 48->12 V, 300 kHz için FB'de ~20 mV", group="b12")
 C(S, "3.3nF", "BUCK12_RR", "+12V", note="Cr", group="b12")
-C(S, "100pF", "BUCK12_RR", "BUCK12_FB", note="Cac", group="b12")
+C(S, "56pF", "BUCK12_RR", "BUCK12_FB", note="CB (datasheet tip-3 örneği)", group="b12")
 for _ in range(2):
     C(S, "22uF 25V", "+12V", "GND", fp=C1210, mpn="GRM32ER71E226KE15L", group="b12")
 
@@ -203,7 +203,7 @@ C(S, "100nF", "TEMP_FET", "GND", group=g)
 S = "mcu"
 mcu = {
     "1": "+3V3",            # VBAT
-    "2": "NC", "3": "NC", "4": "NC",          # PC13..PC15
+    "2": "DRV_EN_MCU", "3": "NC", "4": "NC",  # PC13 sürücü enable, PC14..PC15
     "5": "OSC_IN", "6": "OSC_OUT",            # PF0/PF1 HSE 8 MHz
     "7": "NRST",            # PG10-NRST
     "8": "VA_SENSE", "9": "VB_SENSE", "10": "VC_SENSE",   # PC0..PC2 ADC12_IN6..8
@@ -219,11 +219,11 @@ mcu = {
     "27": "GND", "28": "+3.3VA", "29": "+3.3VA",
     "30": "UART_TX", "33": "UART_RX",                     # PB10/PB11 USART3
     "31": "GND", "32": "+3V3",
-    "34": "NC",             # PB12
-    "35": "PWM_AL", "36": "PWM_BL", "37": "PWM_CL",       # PB13..15 TIM1_CH1N..3N
+    "34": "ESTOP_OK",       # PB12 TIM1_BKIN (donanım break)
+    "35": "PWM_AL_M", "36": "PWM_BL_M", "37": "PWM_CL_M", # PB13..15 TIM1_CH1N..3N
     "38": "HALL1", "39": "HALL2", "40": "HALL3",          # PC6..PC8 TIM3_CH1..3
     "41": "BRAKE",          # PC9
-    "42": "PWM_AH", "43": "PWM_BH", "44": "PWM_CH",       # PA8..PA10 TIM1_CH1..3
+    "42": "PWM_AH_M", "43": "PWM_BH_M", "44": "PWM_CH_M", # PA8..PA10 TIM1_CH1..3
     "45": "USB_DM", "46": "USB_DP",
     "47": "GND", "48": "+3V3",
     "49": "SWDIO", "50": "SWCLK",
@@ -251,7 +251,7 @@ C(S, "1uF", "+3.3VA", "GND", note="VREF+", group="deca")
 C(S, "100nF", "+3.3VA", "GND", note="VREF+", group="deca")
 c(S, "Y", "Device:Crystal_GND24", "8MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
   {"1": "OSC_IN", "3": "OSC_OUT", "2": "GND", "4": "GND"},
-  mpn="ABM8-8.000MHZ-B2-T", mfr="Abracon", note="CL=18 pF -> 2x 27 pF. VERIFY CL", group="clk")
+  mpn="ABM8-8.000MHZ-B2-T", mfr="Abracon", note="CL=18 pF -> 2x 27 pF (stray ~4.5 pF)", group="clk")
 C(S, "27pF", "OSC_IN", "GND", group="clk")
 C(S, "27pF", "OSC_OUT", "GND", group="clk")
 C(S, "100nF", "NRST", "GND", group="rst")
@@ -264,6 +264,22 @@ c(S, "SW", "Switch:SW_Push", "BOOT (USB DFU)", "Button_Switch_SMD:SW_SPST_B3U-10
 c(S, "J", "Connector:Conn_ARM_JTAG_SWD_10", "SWD", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical",
   {"1": "+3V3", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND", "6": "SWO", "7": "NC",
    "8": "NC", "9": "GND", "10": "NRST"}, note="ST-Link V2/V3, 10 pin Cortex Debug", group="swd")
+# --- Donanım enable / acil durdurma kapılaması (rev0.2) ---
+# EN_HW = ESTOP_OK AND DRV_EN_MCU;  PWM_xx (sürücüye) = PWM_xx_M AND EN_HW
+# Yazılım kilitlense bile ESTOP hattı açılınca 6 gate sinyali de donanımla düşer.
+SOT235 = "Package_TO_SOT_SMD:SOT-23-5"
+c(S, "U", "74xGxx:74LVC1G08", "74LVC1G08", SOT235,
+  {"1": "ESTOP_OK", "2": "DRV_EN_MCU", "3": "GND", "4": "EN_HW", "5": "+3V3"},
+  mpn="SN74LVC1G08DBVR", mfr="Texas Instruments", note="EN_HW = ESTOP_OK & DRV_EN_MCU", group="safety")
+C(S, "100nF", "+3V3", "GND", group="safety")
+R(S, "10k", "DRV_EN_MCU", "GND", note="Reset sırasında sürücü kapalı", group="safety")
+R(S, "10k", "EN_HW", "GND", group="safety")
+for sig in ["AH", "AL", "BH", "BL", "CH", "CL"]:
+    c(S, "U", "74xGxx:74LVC1G08", "74LVC1G08", SOT235,
+      {"1": f"PWM_{sig}_M", "2": "EN_HW", "3": "GND", "4": f"PWM_{sig}", "5": "+3V3"},
+      mpn="SN74LVC1G08DBVR", mfr="Texas Instruments", group="safety")
+    C(S, "100nF", "+3V3", "GND", group="safety")
+
 R(S, "1k", "LED_STATUS", "LED_ST_A", group="led")
 c(S, "D", "Device:LED", "GREEN STATUS", LED0603, {"K": "GND", "A": "LED_ST_A"},
   mpn="LTST-C191KGKT", mfr="Lite-On", group="led")
@@ -301,6 +317,15 @@ R(S, "10k", "+3V3", "AUX_IN_RAW", group="thr")
 R(S, "1k", "AUX_IN_RAW", "AUX_IN", group="thr")
 C(S, "100nF", "AUX_IN", "GND", group="thr")
 
+c(S, "J", "Connector_Generic:Conn_01x03", "ESTOP", "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+  {"1": "+5V_EXT", "2": "ESTOP_IN", "3": "GND"}, mpn="B3B-PH-K-S", mfr="JST",
+  note="Pin1-Pin2 arası NC acil stop butonu veya otonom bilgisayardan 3.3-5 V enable. Açık devre = DUR", group="estop")
+R(S, "10k", "ESTOP_IN", "ESTOP_OK", note="Seri akım sınırlama", group="estop")
+R(S, "47k", "ESTOP_OK", "GND", note="Kablo koparsa DUR (fail-safe); 3.3 V girişte 2.7 V", group="estop")
+c(S, "D", "Diode:BAT54S", "BAT54S", "Package_TO_SOT_SMD:SOT-23", {"A": "GND", "K": "+3V3", "COM": "ESTOP_OK"},
+  mpn="BAT54S", mfr="Nexperia", note="5 V girişi ~3.6 V'a kıskaçlar (reset'te pin analog modda)", group="estop")
+C(S, "100nF", "ESTOP_OK", "GND", group="estop")
+
 c(S, "U", "Interface_CAN_LIN:TJA1051T-3", "TJA1051T/3", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
   {"TXD": "CAN_TX", "RXD": "CAN_RX", "VCC": "+5V", "VIO": "+3V3", "GND": "GND", "S": "GND",
    "CANH": "CANH", "CANL": "CANL"}, mpn="TJA1051T/3,118", mfr="NXP", group="can")
@@ -309,8 +334,12 @@ C(S, "100nF", "+3V3", "GND", group="can")
 R(S, "120R", "CANH", "CAN_TERM", group="can")
 c(S, "JP", "Jumper:SolderJumper_2_Open", "CAN TERM", "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
   {"A": "CAN_TERM", "B": "CANL"}, note="Hattın sonundaysa kapat", group="can")
-c(S, "J", "Connector_Generic:Conn_01x03", "CAN", "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
-  {"1": "CANH", "2": "CANL", "3": "GND"}, mpn="B3B-PH-K-S", mfr="JST", group="can")
+c(S, "D", "Power_Protection:NUP2105L", "NUP2105L", "Package_TO_SOT_SMD:SOT-23",
+  {"1": "CANH", "2": "CANL", "A": "GND"}, mpn="NUP2105LT1G", mfr="onsemi", note="CAN ESD koruması", group="can")
+for _ in range(2):
+    c(S, "J", "Connector_Generic:Conn_01x03", "CAN", "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      {"1": "CANH", "2": "CANL", "3": "GND"}, mpn="B3B-PH-K-S", mfr="JST",
+      note="İki konnektör paralel: hat zincirleme geçer (otonom bilgisayar <-> sürücü <-> diğer düğümler)", group="can")
 
 c(S, "J", "Connector_Generic:Conn_01x04", "UART", "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
   {"1": "+5V_EXT", "2": "UART_TX_C", "3": "UART_RX_C", "4": "GND"}, mpn="B4B-PH-K-S", mfr="JST",

@@ -15,6 +15,8 @@ if [[ "${1:-}" == "--pcb" ]]; then
     echo "PCB zaten var; elle layout'u korumak için atlandı (üzerine yazmak için: --pcb --force)."
   else
     python3 gen_pcb.py "$K/sem-g4-driver.net" "$K/sem-g4-driver.kicad_pcb"
+    python3 route_power.py "$K/sem-g4-driver.kicad_pcb"
+    python3 router.py "$K/sem-g4-driver.kicad_pcb" 4
     python3 fill_zones.py "$K/sem-g4-driver.kicad_pcb"
   fi
 fi

@@ -21,6 +21,7 @@ PRICE_BY_MPN = {
     "EEU-FR2A221": 0.90, "GRM21BR61A226ME44L": 0.08, "GRM32ER71E226KE15L": 0.25,
     "B3B-PH-K-S": 0.10, "B4B-PH-K-S": 0.12, "B5B-PH-K-S": 0.14, "B6B-PH-K-S": 0.15,
     "TYPE-C-31-M-12": 0.25, "B3U-1000P": 0.60,
+    "SN74LVC1G08DBVR": 0.12, "NUP2105LT1G": 0.20, "BAT54S": 0.03,
 }
 FREE = {"Net tie (PCB içi)", "Test noktası", "Montaj deliği", "Lehim köprüsü"}
 

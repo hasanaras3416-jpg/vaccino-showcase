@@ -1,6 +1,6 @@
 # SEM-G4 — 48 V / 1 kW Motor Sürücü: Tasarım ve Proje Planı
 
-**Durum:** rev 0.1 taslak (2026-11-28). Şema tamamlandı ve bağlantı doğrulamasından geçti. PCB'de yerleşim (floorplan) var, yol çizimi yapılmadı. **Henüz üretime hazır değil.** Üretime kadar olan adımlar aşağıda.
+**Durum:** rev 0.2 (2026-11-29). Şema motor ve otonom kontrol gereksinimlerine göre güncellendi, pin haritası ST verisiyle ve kritik değerler datasheet'lerle doğrulandı. PCB'de güç katı bakırı ve otomatik yol çizimi var. Üretim durumu için Bölüm 13'e bakın.
 
 > Bu tasarım [paltatech/VESC-controller](https://github.com/paltatech/VESC-controller) projesinden fikir alır (donanım aşırı akım kesmesi, boot sırasında gate'lerin kapalı tutulması, filtrelenmiş ölçüm girişleri). Devre o projeden kopyalanmadı, sıfırdan çizildi.
 
@@ -18,7 +18,9 @@
 | PWM | 20–30 kHz, merkez hizalı | |
 | Verim hedefi | ≥ %98 (güç katı, tipik yük) | Shell Eco-marathon'da asıl metrik |
 | Haberleşme | CAN, USB-C, UART (Nextion/telemetri), I2C | |
-| Kart | 130 × 100 mm, 4 katman, dış katmanlar 2 oz | |
+| Kart | 140 × 100 mm, 4 katman, dış katmanlar 2 oz | |
+| Motor | 48 V, 1000 W, 450 dev/dk, 20 A nominal, 3 faz BLDC, diferansiyelle birleşik | 5 telli hall: +5 V, GND, HA, HB, HC |
+| Otonom kontrol | CAN (FDCAN2, 2 paralel konnektör) + donanım enable / acil durdurma girişi | UART yedek kanal |
 
 ## 2. Mimari
 
@@ -35,7 +37,9 @@ flowchart LR
   BR --> SH[3x 1 mΩ şönt]
   SH --> MCU
   LDO --> MCU[STM32G474RET6<br/>OPAMP1-3, COMP, TIM1]
-  MCU -->|PWM 6 kanal| DRV
+  MCU -->|PWM 6 kanal| AND[7x 74LVC1G08<br/>donanım enable]
+  ES[ESTOP girişi<br/>fail-safe] --> AND
+  AND --> DRV
   MOT -->|Hall + NTC| MCU
   MCU --- IO[CAN · USB-C · UART · I2C · gaz/fren]
 ```
@@ -71,15 +75,23 @@ flowchart LR
 - Dirençler %0.1 olmalı. CMRR doğrudan direnç eşleşmesine bağlıdır.
 
 ### 3.4 Donanım aşırı akım kesmesi (OCP)
-- G4 COMP1/2/4, DAC eşiğiyle OPAMP çıkışlarını izler ve TIM1 BRK2 girişine bağlanır. PWM tek saat çevriminde kesilir, yazılım hatası olsa bile.
-- **Doğrulanacak:** OPAMP VOUT pinlerinin (PA2, PA6, PB1) komparatör girişlerine dahili yönlendirmesi CubeMX'te kontrol edilmeli. Gerekirse rev0.2'de VOUT bir komparatör pinine 0 Ω ile bağlanır.
+- ST verisi kontrol edildi: OPAMP1/2 çıkış pinleri (PA2, PA6) komparatör girişi **değil**. Bu yüzden komparatörler OPAMP'ların + girişlerine bağlanır: **PA1 → COMP1_INP, PA7 → COMP2_INP, PB0 → COMP4_INP**. ST'nin B-G431B-ESC1 kartı da aynı yöntemi kullanır.
+- + girişteki gerilim: V = 0.952 × V_şönt + 78.6 mV (VREF_IS = 1.65 V, 1k/20k bölücü). 60 A'de 135.7 mV. DAC çözünürlüğü yaklaşık 0.84 A/LSB.
+- Komparatör çıkışları dahili olarak TIM1 BKIN2'ye bağlanır. PWM bir saat çevriminde kesilir, yazılım hatası olsa bile. Donanım değişikliği gerekmedi.
+
+### 3.4b Donanım enable / acil durdurma (rev 0.2)
+- 6 PWM hattı, 74LVC1G08 AND kapılarından geçer. Kapıların ortak enable'ı **EN_HW = ESTOP_OK AND DRV_EN_MCU**.
+- **Fail-safe:** ESTOP girişi 47k ile GND'ye çekilidir. Acil stop butonu (NC kontak, +5V_EXT → ESTOP_IN) açılırsa ya da kablo koparsa EN_HW düşer ve 6 gate sinyali de donanımla sıfırlanır. MCU kilitlense bile bu çalışır.
+- Otonom bilgisayar ESTOP_IN'i 3.3 V veya 5 V lojikle sürebilir (watchdog enable). 10k seri direnç + BAT54S kıskacı ESTOP_OK'u ≤ 3.6 V'ta tutar, çünkü G4 pinleri reset sonrasında analog moddadır ve bu modda 5 V toleranslı değildir.
+- ESTOP_OK aynı zamanda PB12 = TIM1_BKIN'e bağlıdır, firmware durumdan haberdar olur. DRV_EN_MCU (PC13) 10k ile GND'ye çekilidir, reset sırasında sürücü kapalıdır.
+- Not: Yarışma kurallarındaki acil stop genellikle batarya hattını kontaktörle keser. Bu giriş ona ek bir katmandır, onun yerine geçmez.
 
 ### 3.5 DC link
 - Kapasitör ripple akımı en kötü durumda ≈ 0.5 × I_faz,RMS ≈ 15 A (sürekli 30 A'de). Bu yükü çoğunlukla 10 adet 2.2 µF/100 V MLCC (1210) taşır, elektrolitikler enerji deposu görevi görür.
 - Eco-marathon'daki düşük ortalama akımda bu fazlasıyla yeterli. 1 kW sürekli çalışma planlanıyorsa elektrolitiklerin sıcaklığı ölçülmeli.
 
 ### 3.6 Besleme zinciri
-- LM5164: V_FB = 1.2 V. 453 k / 49.9 k → 12.1 V. R_ON = 100 k → yaklaşık 300 kHz. EN/UVLO: 330 k / 39 k → yaklaşık 14 V'ta açılır (tezgâh testinde düşük gerilimle çalışabilsin diye). **Değerler TI datasheet formülleriyle doğrulanmalı.**
+- LM5164 (datasheet SNVSAU4 ile doğrulandı): V_FB = 1.2 V (1.181–1.218 V). 453 k / 49.9 k → 12.1 V. R_ON = 100 k → 300 kHz (datasheet örneğiyle aynı). EN eşiği 1.5 V yükselen. 1 M / 110 k → 15.1 V'ta açılır. Tip-3 ripple: RA 453 k, CA 3.3 nF, CB 56 pF; 48→12 V'ta FB'de ≈ 20 mV. 15 V tezgâh testinde ripple ≈ 5 mV'a düşer, hafif frekans titremesi normaldir.
 - 12 V yük: 3 sürücü (Qg × 2 × f × 3 ≈ 10 mA) + AP63205 girişi (≈ 70 mA) → yaklaşık 0.1 A. LM5164 1 A kapasiteli.
 
 ## 4. MCU pin haritası (STM32G474RET6, LQFP-64)
@@ -97,6 +109,8 @@ flowchart LR
 | Gaz | PC4 | ADC2_IN5 |
 | Hall 1/2/3 | PC6 / PC7 / PC8 | TIM3_CH1/2/3 |
 | Fren / yardımcı giriş | PC9 / PC10 | GPIO |
+| Acil durdurma (ESTOP_OK) | PB12 | TIM1_BKIN |
+| Sürücü enable (DRV_EN_MCU) | PC13 | GPIO, 10k pull-down |
 | LED durum / hata | PC11 / PC12 | GPIO |
 | CAN RX / TX | PB5 / PB6 | FDCAN2 |
 | UART TX / RX | PB10 / PB11 | USART3 |
@@ -106,7 +120,7 @@ flowchart LR
 | HSE 8 MHz | PF0 / PF1 | |
 | BOOT0 | PB8 | 10 k pull-down + DFU butonu |
 
-**İlk iş:** Bu tabloyu STM32CubeMX'te bir `.ioc` dosyası olarak kurup çakışma olmadığını doğrulayın. Özellikle FDCAN2 (PB5/PB6) ve TIM1_CHxN (PB13–15) alternatif fonksiyonlarına bakın.
+**Doğrulandı (rev 0.2):** Tablodaki 35 fonksiyonun hepsi ST'nin resmi [STM32_open_pin_data](https://github.com/STMicroelectronics/STM32_open_pin_data) verisinde (`STM32G474R(B-C-E)Tx.xml`) ilgili pinde mevcut. Firmware başlarken CubeMX `.ioc` dosyası yine de oluşturulmalı (saat ağacı ve DMA için).
 
 ## 5. Malzeme listesi
 
@@ -143,18 +157,17 @@ Genel pasifler (0603 direnç ve kapasitör) herhangi bir X7R / %1 parça olabili
 
 ## 7. Üretim öncesi doğrulama listesi
 
-Aşağıdaki değerler mühendislik bilgisine dayanıyor ama bu oturumda TI'nin sitesine erişilemediği için **datasheet ile karşılaştırılamadı**. Her biri kontrol edilip işaretlenmeli.
+Üretici sitelerine bu ortamdan erişilemedi. Doğrulamalar ST'nin açık pin verisi ve web araması ile yapıldı, kaynaklar satırlarda.
 
-- [ ] LM5164: V_FB (1.2 V), R_ON–frekans formülü, EN/UVLO eşiği, BST kapasitörü (2.2 nF), tip-3 ripple ağı (Rr 301 k, Cr 3.3 nF, Cac 100 pF)
-- [ ] LM5109B: dahili bootstrap diyotu var mı? (Tasarıma harici ES1D eklendi, dahili diyot varsa bile zararı yok.) Giriş eşiği 3.3 V ile uyumlu mu? Önerilen boot kapasitörü
-- [ ] AP63205: önerilen bobin (4.7 µH) ve çıkış kapasitörü
-- [ ] BSC035N10NS5: Qg, R_DS(on), TDSON-8 pad düzeni
-- [ ] WSLP2512 1 mΩ: güç sınıfı, pad ölçüsü (veya eşdeğer şönt)
-- [ ] Kristal ABM8-8 MHz: yük kapasitesi (CL) → 27 pF seçimi
-- [ ] EEU-FR2A221: stok, ölçü (12.5 × 25 mm?), ripple akımı
-- [ ] STM32G474: CubeMX'te pin haritası, OPAMP→COMP dahili yönlendirmesi, FDCAN2 pinleri
-- [ ] USB-C HRO TYPE-C-31-M-12 footprint'i ile sipariş edilecek parçanın eşleşmesi
-- [ ] Yarışma kitabı: gerilim sınırı, acil stop, sigorta, izolasyon ve enerji ölçüm cihazı (joulemetre) gereksinimleri
+- [x] LM5164: V_FB 1.2 V, EN 1.5 V, R_ON 100 k = 300 kHz, tip-3 ağı → değerler düzeltildi ([TI SNVSAU4](https://www.ti.com/lit/pdf/SNVSAU4))
+- [x] LM5109B: **dahili bootstrap diyotu yok**, harici diyot gerekli → ES1D tasarımda. V_IH en kötü 2.2 V, 3.3 V lojik uygun ([TI LM5109B](https://www.ti.com/lit/gpn/LM5109B))
+- [x] AP63205: 4.7 µH, 2×22 µF çıkış, 100 nF BST — datasheet tipik devresiyle aynı ([Diodes AP6320x](https://www.mouser.com/datasheet/2/115/AP63200_AP63201_AP63203_AP63205-1525010.pdf))
+- [x] STM32G474: 35 pin fonksiyonu ST açık pin verisiyle doğrulandı. OCP komparatörleri OPAMP + girişlerine taşındı (3.4)
+- [x] BSC035N10NS5: KiCad resmi kütüphanesinin sembol ve footprint'i (TDSON-8-1) kullanıldı
+- [ ] WSLP2512 1 mΩ şönt: tedarik sırasında eşdeğeri seçilebilir (2512, 1 mΩ, ≥ 2 W)
+- [ ] EEU-FR2A221: stok ve ölçü (12.5 mm çap, 5 mm adım footprint). Eşdeğer 100 V / 220 µF low-ESR olabilir
+- [ ] USB-C HRO TYPE-C-31-M-12: sipariş edilen parçanın footprint ile eşleştiği kontrol edilmeli
+- [ ] Yarışma kitabı: gerilim sınırı, acil stop kontaktörü, sigorta ve joulemetre gereksinimleri
 
 ## 8. İlk enerji verme (bring-up) prosedürü
 
