@@ -14,7 +14,7 @@ Shell Eco-marathon aracı için STM32G474 tabanlı, üç fazlı FOC motor sürü
 
 - Şema PDF: [docs/schematic.pdf](docs/schematic.pdf)
 - Yerleşim: [docs/pcb_floorplan.png](docs/pcb_floorplan.png)
-- BOM: [bom/BOM.csv](bom/BOM.csv)
+- BOM: [bom/BOM.csv](bom/BOM.csv) · Maliyet (Excel, tahmini fiyatlar): [bom/SEM-G4_Maliyet.xlsx](bom/SEM-G4_Maliyet.xlsx)
 
 Açmak için: KiCad 7 veya daha yeni bir sürümle `kicad/sem-g4-driver.kicad_pro` dosyasını açın.
 Yeniden üretmek için: `tools/build.sh` (KiCad 7 `kicad-cli` ve `pcbnew` Python modülü gerekir).

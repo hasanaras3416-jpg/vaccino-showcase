@@ -8,6 +8,7 @@ python3 gen_sch.py "$K"
 kicad-cli sch export netlist -o "$K/sem-g4-driver.net" "$K/sem-g4-driver.kicad_sch" >/dev/null
 python3 verify.py "$K/sem-g4-driver.net"
 python3 gen_bom.py ../bom
+python3 gen_cost.py ../bom/BOM.csv ../bom/SEM-G4_Maliyet.xlsx
 kicad-cli sch export pdf -o ../docs/schematic.pdf "$K/sem-g4-driver.kicad_sch" >/dev/null
 if [[ "${1:-}" == "--pcb" ]]; then
   if [[ -f "$K/sem-g4-driver.kicad_pcb" && "${2:-}" != "--force" ]]; then
