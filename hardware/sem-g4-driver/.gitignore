@@ -4,3 +4,6 @@ kicad/*.kicad_prl
 kicad/*.lck
 kicad/_autosave-*
 tools/__pycache__/
+kicad/*_rrr.*
+kicad/*_pass*.*
+kicad/*_pre.*

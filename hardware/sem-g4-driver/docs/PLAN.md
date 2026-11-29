@@ -231,3 +231,27 @@ hardware/sem-g4-driver/
 ```
 
 Rev 0.1 için karar şu: şema şimdilik `design.py` üzerinden üretiliyor. Takım KiCad'de doğrudan çalışmaya geçmeye karar verdiğinde `.kicad_sch` dosyaları kaynak olur ve jeneratör bırakılır.
+
+Rev 0.2'de eklenen araçlar: `route_power.py` (güç bakırı ve via'lar), `router.py` (ızgara tabanlı A* router, sök-ve-yeniden-çiz), `gen_fab.py` (Gerber, delik, CPL, JLC BOM → `fab/`).
+
+## 13. Üretim durumu (rev 0.2, 2026-11-29)
+
+| Kontrol | Durum |
+|---|---|
+| Şema bağlantı doğrulaması (`verify.py`) | ✅ Geçti (235 bileşen, 131 net) |
+| MCU pin haritası (ST açık pin verisi) | ✅ 35/35 fonksiyon doğrulandı |
+| Kritik datasheet değerleri | ✅ LM5164, LM5109B, AP63205 (Bölüm 7) |
+| Courtyard çakışması | ✅ 0 |
+| DRC: aralık / kısa devre / delik | ✅ 0 hata ([drc_report.txt](drc_report.txt)) |
+| DRC: boşta yol / via | ✅ 0 |
+| Güç katı bakırı (faz, +BATT, şönt, Kelvin) | ✅ Tamam |
+| Sinyal yolları | ⚠️ 1511 yol, 513 via çizildi. **21 bağlantı eksik** (aşağıda) |
+| Silkscreen | ⚠️ 148 kozmetik uyarı (referans yazıları üst üste). Üretimi engellemez, toparlanması önerilir |
+| Gerber / delik / CPL / JLC BOM | ✅ `fab/` klasöründe üretiliyor. **Eksik bağlantılar tamamlanmadan sipariş verilmemeli** |
+
+**Eksik 21 bağlantı:** PWM_BL (2), PWM_CH_M, PWM_CL_M, VA_SENSE, VB_SENSE, VBUS_SENSE, ISC_P, ISC_N, TEMP_MOTOR, USB_DP, USB_DM, CAN_RX, OSC_IN, BOOT0, LED_STATUS, AUX_IN, ESTOP_OK, GND (1 pad), +BATT (3 pad: bus gerilimi bölücüsü gibi +BATT düzleminin dışında kalan pedler). KiCad'de *Route → Interactive Router* (push-and-shove) ile ratsnest çizgilerini takip ederek tamamlanabilir, yaklaşık 1 saatlik iş. Sonrasında DRC'de 0 bağlantı eksik kalmalı.
+
+**Bilinen sınırlamalar:**
+- Sinyal yolları otomatik router ile çizildi. Analog ölçüm hatlarında (VA/VB/VC/VBUS_SENSE, ISx) yer yer uzun ve çapraz yollar var. Son sürümde bu hatların MCU'ya kısa yoldan ve kesintisiz GND düzlemi üzerinden gitmesi için elle iyileştirme önerilir.
+- JLCPCB montajında bazı footprint'lerin döndürme açıları farklı yorumlanabilir. Siparişte JLC'nin önizleme ekranında kontrol edilmeli.
+- Layout bundan sonra KiCad'de elle düzenlenecekse `build.sh --pcb` **çalıştırılmamalı**, aksi halde kart baştan üretilir. Şema değişiklikleri F8 ile aktarılmalı.
