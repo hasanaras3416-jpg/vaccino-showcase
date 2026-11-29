@@ -12,8 +12,8 @@ import pcbnew
 G = 0.2                     # grid pitch (mm)
 EDGE = 0.5                  # copper-to-edge
 VIA_D, VIA_H = 0.6, 0.3
-VIA_COST = 12.0
-MAX_EXPAND = 600000
+VIA_COST = 8.0
+MAX_EXPAND = 2000000
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
 CLASS_CLR = {"Default": 0.15, "HV": 0.6, "Power": 0.15, "USB": 0.15}
 MARGIN = 0.01
@@ -537,7 +537,7 @@ class Router:
         self.stamp(code, "circle", list(LAYERS), (x, y, VIA_D / 2), True)
 
     # ------------------------------------------------------------ main
-    def run(self, priority=()):
+    def run(self, priority=(), save=True):
         t0 = time.time()
         self.obs = self.obstacles()
         plane_nets = {z.GetNetCode() for z in self.inner}
@@ -606,11 +606,85 @@ class Router:
                 self.commit(code, path, None, w)
                 tree_cells += [p for p in path] + self.cells_of(rest[gi], grids, code)
                 rest.pop(gi)
-        self.b.Save(self.path)
+        if save:
+            self.b.Save(self.path)
         print("Router: %d yol, %d via, %.0f s" % (self.new_tracks, self.new_vias, time.time() - t0))
         if failed:
             print("Yönlendirilemeyen (%d): %s" % (len(failed), ", ".join(sorted(set(failed)))))
         return failed
+
+
+PROTECTED = ("GND", "+BATT", "SW_", "SRC_", "SH", "HB_", "HO_", "LO_", "G_")
+
+
+def unconnected_count(path):
+    b = pcbnew.LoadBoard(path)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    b.BuildConnectivity()
+    return b.GetConnectivity().GetUnconnectedCount(True)
+
+
+def rip_up_reroute(path, failed, rounds=2):
+    """For each failed net: remove signal nets crossing its area, route it first, re-route the victims.
+    Keep the result only if the board-wide unconnected count drops."""
+    import os, shutil
+    base = path[:-len(".kicad_pcb")]
+    tmp = base + "_rrr"
+    best = unconnected_count(path)
+    print("RRR başlangıç: %d bağlanmamış bağlantı" % best, flush=True)
+    for rnd in range(rounds):
+        improved = False
+        for name in list(dict.fromkeys(n.replace(" (düzleme)", "") for n in failed)):
+            shutil.copy(path, tmp + ".kicad_pcb")
+            if os.path.exists(base + ".kicad_pro"):
+                shutil.copy(base + ".kicad_pro", tmp + ".kicad_pro")
+            r = Router(tmp + ".kicad_pcb")
+            code = next((c for c, n in r.netname.items() if n.split("/")[-1] == name), None)
+            if code is None:
+                continue
+            xs, ys = [], []
+            for fp in r.b.GetFootprints():
+                for pd in fp.Pads():
+                    if pd.GetNetCode() == code:
+                        xs.append(mm(pd.GetPosition().x))
+                        ys.append(mm(pd.GetPosition().y))
+            if not xs:
+                continue
+            m = 3.0
+            l, t, rr_, bt = min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m
+            victims = set()
+            for tr in r.b.GetTracks():
+                n = r.netname.get(tr.GetNetCode(), "").split("/")[-1]
+                if not n or n.startswith(PROTECTED) or tr.GetNetCode() == code:
+                    continue
+                p1 = tr.GetPosition() if isinstance(tr, pcbnew.PCB_VIA) else tr.GetStart()
+                if l <= mm(p1.x) <= rr_ and t <= mm(p1.y) <= bt:
+                    victims.add(tr.GetNetCode())
+            vnames = [r.netname[v].split("/")[-1] for v in victims]
+            del r
+            # remove victims in a separate load (in-place removal confuses the SWIG board proxy)
+            bb_ = pcbnew.LoadBoard(tmp + ".kicad_pcb")
+            dead = [tr for tr in bb_.GetTracks() if tr.GetNetCode() in victims]
+            for tr in dead:
+                bb_.Delete(tr)
+            bb_.Save(tmp + ".kicad_pcb")
+            del bb_
+            r = Router(tmp + ".kicad_pcb")
+            f2 = r.run(priority=[name] + vnames, save=True)
+            now = unconnected_count(tmp + ".kicad_pcb")
+            print("  RRR %s (%d kurban): %d -> %d" % (name, len(victims), best, now), flush=True)
+            if now < best:
+                shutil.copy(tmp + ".kicad_pcb", path)
+                best = now
+                failed = f2
+                improved = True
+        if not improved:
+            break
+    for ext in (".kicad_pcb", ".kicad_pro"):
+        if os.path.exists(tmp + ext):
+            os.remove(tmp + ext)
+    print("RRR sonu: %d bağlanmamış bağlantı" % best)
+    return best
 
 
 def multipass(path, passes=4):
@@ -644,6 +718,8 @@ def multipass(path, passes=4):
     for f in glob.glob(base + "_pass*") + glob.glob(base + "_pre.*"):
         os.remove(f)
     print("En iyi sonuç: %d net kaldı: %s" % (len(set(best_failed)), ", ".join(sorted(set(best_failed)))))
+    if best_failed:
+        rip_up_reroute(path, best_failed)
     return best_failed
 
 
