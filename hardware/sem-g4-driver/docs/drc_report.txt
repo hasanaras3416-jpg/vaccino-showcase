@@ -1,5 +1,5 @@
 ** Drc report for sem-g4-driver.kicad_pcb **
-** Created on 2026-11-29 14:15:00 **
+** Created on 2026-11-30 20:02:35 **
 
 ** Found 148 DRC violations **
 [silk_overlap]: Silkscreen overlap
@@ -539,15 +539,7 @@
     Local override; Severity: warning
     @(123.2750 mm, 92.2750 mm): Reference 'U13'
 
-** Found 21 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(75.4750 mm, 137.4750 mm): Pad 1 [+BATT] of TP1 on F.Cu
-    @(100.9925 mm, 123.1750 mm): Pad 1 [+BATT] of R46 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(97.0500 mm, 89.1750 mm): Via [+BATT] on F.Cu - B.Cu
-    @(100.9925 mm, 123.1750 mm): Pad 1 [+BATT] of R46 on F.Cu
+** Found 18 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(135.6750 mm, 99.2500 mm): Pad 61 [/STM32G474 mikrodenetleyici/BOOT0] of U7 on F.Cu
@@ -556,10 +548,6 @@
     Local override; Severity: error
     @(139.6750 mm, 99.2500 mm): Pad 53 [/STM32G474 mikrodenetleyici/LED_STATUS] of U7 on F.Cu
     @(142.8800 mm, 126.9550 mm): Pad 1 [/STM32G474 mikrodenetleyici/LED_STATUS] of R58 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(132.2500 mm, 103.1750 mm): Pad 5 [/STM32G474 mikrodenetleyici/OSC_IN] of U7 on F.Cu
-    @(152.2250 mm, 100.7750 mm): Pad 1 [/STM32G474 mikrodenetleyici/OSC_IN] of Y1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(122.1375 mm, 93.7250 mm): Pad 1 [/STM32G474 mikrodenetleyici/PWM_CH_M] of U13 on F.Cu
