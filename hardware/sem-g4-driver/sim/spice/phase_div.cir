@@ -1,0 +1,24 @@
+* Phase / bus voltage divider: 100k / 5.1k, 1 nF (phase) and 10 nF (bus)
+VIN in 0 PWL(0 0 10u 0 10.02u 54.6 200u 54.6)
+R1 in out 100k
+R2 out 0 5.1k
+C1 out 0 1n
+R3 in outb 100k
+R4 outb 0 5.1k
+C2 outb 0 10n
+.control
+set noaskquit
+tran 10n 200u
+meas tran vfinal find v(out) at=190u
+let target = 0.99 * vfinal
+meas tran t99 when v(out)=target rise=1
+let settle_us = (t99 - 10u) * 1e6
+let ratio = vfinal / 54.6
+meas tran vb find v(outb) at=190u
+let fullscale_V = 3.3 / ratio
+echo "RESULT div settle_us" $&settle_us
+echo "RESULT div ratio" $&ratio
+echo "RESULT div fullscale_V" $&fullscale_V
+quit
+.endc
+.end

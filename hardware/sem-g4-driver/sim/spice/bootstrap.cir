@@ -1,0 +1,43 @@
+* SEM-G4 high-side bootstrap supply at 97 % duty (worst case: shortest low-side time), 20 kHz.
+* LM5109B modelled behaviourally: HO switches to HB (2.5 ohm) when HI, to HS (1.6 ohm) otherwise.
+* MOSFET gate = 7 nF (Qg ~ 70 nC at 10 V). HB quiescent + leakage = 0.3 mA.
+VBAT bat 0 54.6
+V12 v12 0 12
+VHI hi 0 PULSE(0 1 2u 10n 10n 48.0u 50u)
+* complementary low side with 300 ns dead time
+VLI li 0 PULSE(1 0 1.7u 10n 10n 48.6u 50u)
+* half bridge
+S1 bat sw g_hi_ref sw SWM
+S2 sw 0 li 0 SWL
+.model SWM sw(vt=4 vh=0.2 ron=0.004 roff=1e7)
+.model SWL sw(vt=0.5 vh=0.05 ron=0.004 roff=1e7)
+* MOSFET body diodes
+DBH sw bat DBODY
+DBL 0 sw DBODY
+.model DBODY D(IS=1e-9 RS=0.005 N=1.2 TT=50n)
+* bootstrap: ES1D from 12 V, 1 uF
+D1 v12 hb ES1D
+.model ES1D D(IS=1n RS=0.08 N=1.6 CJO=15p TT=25n BV=200)
+CB hb sw 1u
+IQ hb sw 0.3m
+* high-side gate drive
+SH hb g_hi_ref hi 0 SWG
+.model SWG sw(vt=0.5 vh=0.05 ron=2.5 roff=1e8)
+SL g_hi_ref sw 0 hi SWGN
+.model SWGN sw(vt=-0.5 vh=0.05 ron=1.6 roff=1e8)
+CG g_hi_ref sw 7n
+* motor phase: R-L to mid-bus, 30 A average
+L1 sw ph 250u IC=30
+R1 ph mid 0.1
+VMID mid 0 27
+.control
+set noaskquit
+tran 20n 4m uic
+meas tran vboot_min min v(hb,sw) from=2m to=4m
+meas tran vgate_min min v(g_hi_ref,sw) from=2m to=4m when v(hi)>0.5
+meas tran vboot_avg avg v(hb,sw) from=2m to=4m
+echo "RESULT boot vboot_min" $&vboot_min
+echo "RESULT boot vboot_avg" $&vboot_avg
+quit
+.endc
+.end

@@ -73,7 +73,7 @@ c(S, "D", "Device:D_Zener", "SMCJ58A", "Diode_SMD:D_SMC", {"1": "+BATT", "2": "G
 for _ in range(4):
     c(S, "C", "Device:C_Polarized", "220uF 100V", "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
       {"1": "+BATT", "2": "GND"}, mpn="EEU-FR2A221", mfr="Panasonic",
-      note="Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü", group="bulk")
+      note="Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin. VERIFY", group="bulk")
 C(S, "100nF 100V", "+BATT", "GND", fp=C0805, mpn="GRM21BR72A104KAC4L", group="bulk")
 
 # LM5164 100 V senkron buck: +BATT -> +12V (gate sürücü beslemesi)
@@ -180,7 +180,7 @@ for ph in "ABC":
     C(S, "1nF", f"IS{ph}_P", f"IS{ph}_N", note="Fark filtresi ~80 kHz", group=g)
     C(S, "22pF", f"IS{ph}_N", f"IS{ph}_OUT", group=g)
 g = "vref"
-R(S, "2.2k", "+3.3VA", "VREF_IS", group=g)
+R(S, "1.65k", "+3.3VA", "VREF_IS", note="1.65k/2.2k: 3 kuvvetlendiricinin ~7k yükü altında 1.66 V (SPICE)", group=g)
 R(S, "2.2k", "VREF_IS", "GND", group=g)
 C(S, "1uF", "VREF_IS", "GND", group=g)
 g = "vbus"

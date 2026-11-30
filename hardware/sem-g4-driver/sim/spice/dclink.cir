@@ -1,0 +1,80 @@
+* SEM-G4 DC link under worst-case continuous load: 30 A RMS phase current (42 A peak), 20 kHz SVPWM.
+* Battery 13S (50.4 V, 0.12 ohm, 1 uH cable) -> 4x 220 uF electrolytic -> PCB -> 10x 2.2 uF MLCC -> bridge
+.param fe=200 vamp=25 phi=0 emf=20
+VBAT batt 0 50.4
+RB batt b1 0.12
+LB b1 bus_e 1u
+* electrolytic bank: 4 x (220 uF, 40 mOhm, 15 nH)
+CE bus_e e1 880u IC=50
+RE e1 e2 0.010
+LE e2 0 3.75n
+* PCB between bank and bridge
+LP bus_e bus_m 5n
+* MLCC bank: 10 x (2.2 uF @ ~45 V bias -> ~1.1 uF effective, 5 mOhm, 0.5 nH)
+CM bus_m m1 11u IC=50
+RM m1 m2 0.0005
+LM m2 0 0.05n
+VSENSE_E e3 0 0
+* carrier 20 kHz triangle 0..1
+VTRI tri 0 PULSE(0 1 0 25u 25u 0 50u)
+* phase voltage references (q-axis voltage leads EMF by atan(wL I / (E + R I)))
+B_va va 0 V = {vamp}*sin(2*pi*fe*time + {phi})
+B_vb vb 0 V = {vamp}*sin(2*pi*fe*time + {phi} - 2*pi/3)
+B_vc vc 0 V = {vamp}*sin(2*pi*fe*time + {phi} + 2*pi/3)
+B_off off 0 V = 0.5*(max(max(v(va),v(vb)),v(vc)) + min(min(v(va),v(vb)),v(vc)))
+B_da da 0 V = 0.5 + (v(va) - v(off))/50
+B_db db 0 V = 0.5 + (v(vb) - v(off))/50
+B_dc dc 0 V = 0.5 + (v(vc) - v(off))/50
+B_ca ca 0 V = v(da) - v(tri)
+B_cb cb 0 V = v(db) - v(tri)
+B_cc cc 0 V = v(dc) - v(tri)
+B_na na 0 V = -v(ca)
+B_nb nb 0 V = -v(cb)
+B_nc nc 0 V = -v(cc)
+.model SW sw(vt=0 vh=0.001 ron=0.0045 roff=1e6)
+DAH pa bus_m DB
+DAL 0 pa DB
+DBH pb bus_m DB
+DBL 0 pb DB
+DCH pc bus_m DB
+DCL 0 pc DB
+.model DB D(IS=1e-9 RS=0.005 N=1.2)
+SAH bus_m pa ca 0 SW
+SAL pa 0 na 0 SW
+SBH bus_m pb cb 0 SW
+SBL pb 0 nb 0 SW
+SCH bus_m pc cc 0 SW
+SCL pc 0 nc 0 SW
+* motor modelled as sinusoidal phase currents (amplitude ipk, power factor 0.9 -> 25.8 deg lag)
+.param ipk=42.4 lag=25.8
+VIA pa pas 0
+IA pas n SIN(0 {ipk} {fe} 0 0 {57.2958*phi - lag})
+IB pb n SIN(0 {ipk} {fe} 0 0 {57.2958*phi - lag - 120})
+IC pc n SIN(0 {ipk} {fe} 0 0 {57.2958*phi - lag + 120})
+RN n 0 1e6
+.control
+set noaskquit
+tran 50n 25m 0 50n uic
+* steady state window: last 4 electrical periods (5 ms ... 25 ms)
+meas tran ia_rms rms i(VIA) from=5m to=25m
+meas tran ia_pk max i(VIA) from=5m to=25m
+meas tran vbus_max max v(bus_m) from=5m to=25m
+meas tran vbus_min min v(bus_m) from=5m to=25m
+meas tran ie_rms rms i(LE) from=5m to=25m
+meas tran im_rms rms i(LM) from=5m to=25m
+meas tran ibat_avg avg i(VBAT) from=5m to=25m
+meas tran ibat_rms rms i(VBAT) from=5m to=25m
+let ripple_pp = vbus_max - vbus_min
+let ie_per_cap = ie_rms / 4
+let im_per_cap = im_rms / 10
+let ibat_ac = sqrt(ibat_rms^2 - ibat_avg^2)
+echo "RESULT dclink phase_rms_A" $&ia_rms
+echo "RESULT dclink phase_pk_A" $&ia_pk
+echo "RESULT dclink vbus_ripple_pp_V" $&ripple_pp
+echo "RESULT dclink elec_rms_per_cap_A" $&ie_per_cap
+echo "RESULT dclink mlcc_rms_per_cap_A" $&im_per_cap
+echo "RESULT dclink batt_avg_A" $&ibat_avg
+echo "RESULT dclink batt_ripple_rms_A" $&ibat_ac
+quit
+.endc
+.end

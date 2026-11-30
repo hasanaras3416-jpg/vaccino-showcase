@@ -20,6 +20,7 @@ Bobin,L1,1,47uH 1.5A,L_Bourns_SRR1260,Bourns,SRR1260-470M,Evet,,
 Ferrit,FB1,1,600R@100MHz,L_0805_2012Metric,Murata,BLM21PG601SN1D,Evet,,Analog besleme filtresi
 Kristal,Y1,1,8MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-8.000MHZ-B2-T,Evet,,CL=18 pF -> 2x 27 pF (stray ~4.5 pF)
 Sigorta,F1,1,500mA,Fuse_1206_3216Metric,Bel Fuse,0ZCJ0050AF2E,Evet,,Harici 5 V çıkış koruması
+Direnç,R44,1,1.65k,R_0603_1608Metric,,,Evet,,1.65k/2.2k: 3 kuvvetlendiricinin ~7k yükü altında 1.66 V (SPICE)
 Direnç,R77 R78,2,100R,R_0603_1608Metric,,,Evet,,
 Direnç,R3,1,100k,R_0603_1608Metric,,,Evet,,100k -> 300 kHz (datasheet örneği ile aynı)
 Direnç,R46 R48 R50 R52,4,100k,R_0805_2012Metric,,,Evet,,
@@ -30,7 +31,7 @@ Direnç,R1 R83,2,1M,R_0603_1608Metric,,,Evet,,UVLO açılış 1.5 V x (1M+110k)/
 Direnç,R58 R59 R61 R63 R65 R67 R71 R73,8,1k,R_0603_1608Metric,,,Evet,,
 Direnç,R32 R34 R36 R38 R40 R42,6,1k 0.1%,R_0603_1608Metric,,,Evet,,
 Direnç,R14 R22 R30,3,1mR 3W,R_2512_6332Metric,,WSLP25121L000FEA,Evet,Datasheet kontrolü,Akım şöntü
-Direnç,R7 R44 R45,3,2.2k,R_0603_1608Metric,,,Evet,,
+Direnç,R7 R45,2,2.2k,R_0603_1608Metric,,,Evet,,
 Direnç,R69,1,20k,R_0603_1608Metric,,,Evet,,
 Direnç,R33 R35 R37 R39 R41 R43,6,20k 0.1%,R_0603_1608Metric,,,Evet,,
 Direnç,R10 R11 R18 R19 R26 R27,6,4.7R,R_0603_1608Metric,,,Evet,,"Gate direnci, EMI/hız ayarı"
@@ -50,7 +51,7 @@ Kapasitör,C16 C17 C18 C47 C59 C61,6,1uF,C_0603_1608Metric,,,Evet,,VDDA
 Kapasitör,C20 C22 C27 C29 C34 C36,6,1uF 25V,C_0805_2012Metric,,,Evet,,Bootstrap kapasitörü
 Kapasitör,C7,1,2.2nF,C_0603_1608Metric,,,Evet,,BST kapasitörü
 Kapasitör,C6 C23 C24 C25 C30 C31 C32 C37 C38 C39,10,2.2uF 100V,C_1210_3225Metric,,GRM32ER72A225KA35L,Evet,,Köprüye en yakın dekuplaj
-Kapasitör,C1 C2 C3 C4,4,220uF 100V,CP_Radial_D12.5mm_P5.00mm,Panasonic,EEU-FR2A221,Evet,Datasheet kontrolü,"Low-ESR DC link, ripple >=1.5 A. stok/ölçü"
+Kapasitör,C1 C2 C3 C4,4,220uF 100V,CP_Radial_D12.5mm_P5.00mm,Panasonic,EEU-FR2A221,Evet,Datasheet kontrolü,Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin
 Kapasitör,C42 C44 C46,3,22pF,C_0603_1608Metric,,,Evet,,
 Kapasitör,C14 C15,2,22uF 10V,C_0805_2012Metric,,GRM21BR61A226ME44L,Evet,,
 Kapasitör,C10 C11,2,22uF 25V,C_1210_3225Metric,,GRM32ER71E226KE15L,Evet,,

@@ -1,0 +1,25 @@
+* SEM-G4 ESTOP input: ESTOP_IN -10k- ESTOP_OK -47k- GND, 100 nF, BAT54S clamp to +3V3
+VIN in 0 PWL(0 0 1m 0 1.001m 5 20m 5 20.001m 0 40m 0)
+V33 v33 0 3.3
+R1 in ok 10k
+R2 ok 0 47k
+C1 ok 0 100n
+D1 0 ok BAT54
+D2 ok v33 BAT54
+.model BAT54 D(IS=2u RS=1 N=1.0 CJO=10p BV=30 TT=5n)
+.control
+set noaskquit
+dc VIN 0 6 0.01
+meas dc v_at_3v3 find v(ok) at=3.3
+meas dc v_at_5v find v(ok) at=5.0
+meas dc v_at_6v find v(ok) at=6.0
+tran 1u 40m
+meas tran t_off when v(ok)=0.8 fall=1
+let delay_ms = (t_off - 20m) * 1000
+echo "RESULT estop v_at_3v3" $&v_at_3v3
+echo "RESULT estop v_at_5v" $&v_at_5v
+echo "RESULT estop v_at_6v" $&v_at_6v
+echo "RESULT estop off_delay_ms" $&delay_ms
+quit
+.endc
+.end

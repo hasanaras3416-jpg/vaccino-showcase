@@ -2075,7 +2075,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+    (property "Note" "Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin. VERIFY"
       (at 71.12 50.8 0)
       (effects
         (font
@@ -2215,7 +2215,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+    (property "Note" "Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin. VERIFY"
       (at 71.12 86.36 0)
       (effects
         (font
@@ -2355,7 +2355,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+    (property "Note" "Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin. VERIFY"
       (at 71.12 121.92 0)
       (effects
         (font
@@ -2495,7 +2495,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "Low-ESR DC link, ripple >=1.5 A. VERIFY stok/ölçü"
+    (property "Note" "Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin. VERIFY"
       (at 106.68 50.8 0)
       (effects
         (font

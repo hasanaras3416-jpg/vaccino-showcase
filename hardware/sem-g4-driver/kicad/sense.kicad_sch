@@ -594,28 +594,28 @@
       (justify left bottom))
     (uuid "b7a086da-993a-5fea-a7de-d3cdb2a7e768"))
   (text "[vbus]"
-    (at 255.27 31.75 0)
+    (at 257.81 31.75 0)
     (effects
       (font
         (size 1.5 1.5))
       (justify left bottom))
     (uuid "5529fa91-5b23-508a-b399-c30af517b930"))
   (text "[vA]"
-    (at 304.8 31.75 0)
+    (at 307.34 31.75 0)
     (effects
       (font
         (size 1.5 1.5))
       (justify left bottom))
     (uuid "fe620cc9-7be2-5c4f-afc8-fbd510cf80fe"))
   (text "[vB]"
-    (at 334.01 31.75 0)
+    (at 336.55 31.75 0)
     (effects
       (font
         (size 1.5 1.5))
       (justify left bottom))
     (uuid "04205208-fb42-520e-bdf4-383c2da9711f"))
   (text "[vC]"
-    (at 363.22 31.75 0)
+    (at 365.76 31.75 0)
     (effects
       (font
         (size 1.5 1.5))
@@ -2133,7 +2133,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "2.2k"
+    (property "Value" "1.65k"
       (at 232.41 52.07 0)
       (effects
         (font
@@ -2145,6 +2145,11 @@
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
+      (at 228.6 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "1.65k/2.2k: 3 kuvvetlendiricinin ~7k yükü altında 1.66 V (SPICE)"
       (at 228.6 50.8 0)
       (effects
         (font
@@ -2415,31 +2420,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 259.08 50.8 0)
+    (at 261.62 50.8 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "a62a0efc-b6e6-5d29-a4fb-729bcc34ad73")
     (property "Reference" "R46"
-      (at 262.89 49.53 0)
+      (at 265.43 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "100k"
-      (at 262.89 52.07 0)
+      (at 265.43 52.07 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 259.08 50.8 0)
+      (at 261.62 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 259.08 50.8 0)
+      (at 261.62 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2454,37 +2459,37 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 46.99)
-      (xy 259.08 41.91))
+      (xy 261.62 46.99)
+      (xy 261.62 41.91))
     (stroke
       (width 0)
       (type default))
     (uuid "25b201e8-7eb4-50e2-9901-e0a9f83fe0fe"))
   (symbol
     (lib_id "power:+BATT")
-    (at 259.08 41.91 0)
+    (at 261.62 41.91 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "c9c07429-9a89-5774-8dd6-10e769cc7845")
     (property "Reference" "#PWR4004"
-      (at 259.08 41.91 0)
+      (at 261.62 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+BATT"
-      (at 259.08 36.83 0)
+      (at 261.62 36.83 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 259.08 41.91 0)
+      (at 261.62 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 259.08 41.91 0)
+      (at 261.62 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2497,15 +2502,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 54.61)
-      (xy 259.08 59.69))
+      (xy 261.62 54.61)
+      (xy 261.62 59.69))
     (stroke
       (width 0)
       (type default))
     (uuid "7fe39e3c-f9ba-57bd-ad44-366d28bbd3dd"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
-    (at 259.08 59.69 270)
+    (at 261.62 59.69 270)
     (fields_autoplaced)
     (effects
       (font
@@ -2513,37 +2518,37 @@
       (justify right))
     (uuid "7a18f79e-6e87-589a-ad49-90b5ea35a967")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 259.08 59.69 0)
+      (at 261.62 59.69 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:R")
-    (at 259.08 101.6 0)
+    (at 261.62 101.6 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8861004d-d8a0-5261-8ef9-5add99bfa39e")
     (property "Reference" "R47"
-      (at 262.89 100.33 0)
+      (at 265.43 100.33 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "5.1k"
-      (at 262.89 102.87 0)
+      (at 265.43 102.87 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 259.08 101.6 0)
+      (at 261.62 101.6 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 259.08 101.6 0)
+      (at 261.62 101.6 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2558,15 +2563,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 97.79)
-      (xy 259.08 92.71))
+      (xy 261.62 97.79)
+      (xy 261.62 92.71))
     (stroke
       (width 0)
       (type default))
     (uuid "7e53318d-d743-57db-abea-29da3f880e00"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
-    (at 259.08 92.71 90)
+    (at 261.62 92.71 90)
     (fields_autoplaced)
     (effects
       (font
@@ -2574,43 +2579,43 @@
       (justify left))
     (uuid "32707f9e-6211-570d-aa2e-5727415f1401")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 259.08 92.71 0)
+      (at 261.62 92.71 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 259.08 105.41)
-      (xy 259.08 110.49))
+      (xy 261.62 105.41)
+      (xy 261.62 110.49))
     (stroke
       (width 0)
       (type default))
     (uuid "9c784ff7-d15d-5a49-a2c7-e25bc73e6a8f"))
   (symbol
     (lib_id "power:GND")
-    (at 259.08 110.49 0)
+    (at 261.62 110.49 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "4e7ce099-68c9-5cdc-be43-f10afb92c5fc")
     (property "Reference" "#PWR4005"
-      (at 259.08 110.49 0)
+      (at 261.62 110.49 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 259.08 115.57 0)
+      (at 261.62 115.57 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 259.08 110.49 0)
+      (at 261.62 110.49 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 259.08 110.49 0)
+      (at 261.62 110.49 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2623,31 +2628,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 279.4 55.88 0)
+    (at 281.94 55.88 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "56fa0aab-49c2-5d3a-aa6c-226f723d69f9")
     (property "Reference" "C48"
-      (at 283.21 54.61 0)
+      (at 285.75 54.61 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "10nF"
-      (at 283.21 57.15 0)
+      (at 285.75 57.15 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 279.4 55.88 0)
+      (at 281.94 55.88 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 279.4 55.88 0)
+      (at 281.94 55.88 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2662,15 +2667,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 279.4 52.07)
-      (xy 279.4 46.99))
+      (xy 281.94 52.07)
+      (xy 281.94 46.99))
     (stroke
       (width 0)
       (type default))
     (uuid "b5211b7e-3cb2-5ece-b2f6-ad9e4d05c56a"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
-    (at 279.4 46.99 90)
+    (at 281.94 46.99 90)
     (fields_autoplaced)
     (effects
       (font
@@ -2678,43 +2683,43 @@
       (justify left))
     (uuid "3fa55f58-2e0e-5160-9d2b-8ccdffaae97a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 279.4 46.99 0)
+      (at 281.94 46.99 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 279.4 59.69)
-      (xy 279.4 64.77))
+      (xy 281.94 59.69)
+      (xy 281.94 64.77))
     (stroke
       (width 0)
       (type default))
     (uuid "9ccf4f30-d85f-55f2-a289-1b623a592a77"))
   (symbol
     (lib_id "power:GND")
-    (at 279.4 64.77 0)
+    (at 281.94 64.77 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "2dc04f69-6f7b-5db1-81c5-efb7c4748a93")
     (property "Reference" "#PWR4006"
-      (at 279.4 64.77 0)
+      (at 281.94 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 279.4 69.85 0)
+      (at 281.94 69.85 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 279.4 64.77 0)
+      (at 281.94 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 279.4 64.77 0)
+      (at 281.94 64.77 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3018,31 +3023,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 337.82 50.8 0)
+    (at 340.36 50.8 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8cdd4536-27b5-5a19-9cda-ad4223df41ca")
     (property "Reference" "R50"
-      (at 341.63 49.53 0)
+      (at 344.17 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "100k"
-      (at 341.63 52.07 0)
+      (at 344.17 52.07 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 337.82 50.8 0)
+      (at 340.36 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 337.82 50.8 0)
+      (at 340.36 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3057,15 +3062,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 337.82 46.99)
-      (xy 337.82 41.91))
+      (xy 340.36 46.99)
+      (xy 340.36 41.91))
     (stroke
       (width 0)
       (type default))
     (uuid "83dc9cee-3b62-5fbb-a6e2-fde09ea877cb"))
   (global_label "SW_B"
     (shape bidirectional)
-    (at 337.82 41.91 90)
+    (at 340.36 41.91 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3073,21 +3078,21 @@
       (justify left))
     (uuid "2a3ed41b-b17a-563b-9cf3-d00594408775")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 337.82 41.91 0)
+      (at 340.36 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 337.82 54.61)
-      (xy 337.82 59.69))
+      (xy 340.36 54.61)
+      (xy 340.36 59.69))
     (stroke
       (width 0)
       (type default))
     (uuid "cccfa15e-8c0e-502f-8745-bbe4098e2670"))
   (global_label "VB_SENSE"
     (shape bidirectional)
-    (at 337.82 59.69 270)
+    (at 340.36 59.69 270)
     (fields_autoplaced)
     (effects
       (font
@@ -3095,37 +3100,37 @@
       (justify right))
     (uuid "7f569f2f-c9aa-5341-af39-2eaee879cc61")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 337.82 59.69 0)
+      (at 340.36 59.69 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:R")
-    (at 337.82 99.06 0)
+    (at 340.36 99.06 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "7670d244-3887-5932-81e2-556ff20be84d")
     (property "Reference" "R51"
-      (at 341.63 97.79 0)
+      (at 344.17 97.79 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "5.1k"
-      (at 341.63 100.33 0)
+      (at 344.17 100.33 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 337.82 99.06 0)
+      (at 340.36 99.06 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 337.82 99.06 0)
+      (at 340.36 99.06 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3140,15 +3145,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 337.82 95.25)
-      (xy 337.82 90.17))
+      (xy 340.36 95.25)
+      (xy 340.36 90.17))
     (stroke
       (width 0)
       (type default))
     (uuid "43e2195c-9bf6-55a9-b283-66d3e8743e01"))
   (global_label "VB_SENSE"
     (shape bidirectional)
-    (at 337.82 90.17 90)
+    (at 340.36 90.17 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3156,43 +3161,43 @@
       (justify left))
     (uuid "8292ff12-f73b-5237-971f-f136d6368db6")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 337.82 90.17 0)
+      (at 340.36 90.17 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 337.82 102.87)
-      (xy 337.82 107.95))
+      (xy 340.36 102.87)
+      (xy 340.36 107.95))
     (stroke
       (width 0)
       (type default))
     (uuid "526731bb-252c-5b15-ab55-244a7a882605"))
   (symbol
     (lib_id "power:GND")
-    (at 337.82 107.95 0)
+    (at 340.36 107.95 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "daff0dcd-10a4-549b-b75e-93bcde7025a7")
     (property "Reference" "#PWR4009"
-      (at 337.82 107.95 0)
+      (at 340.36 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 337.82 113.03 0)
+      (at 340.36 113.03 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 337.82 107.95 0)
+      (at 340.36 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 337.82 107.95 0)
+      (at 340.36 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3205,31 +3210,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 337.82 142.24 0)
+    (at 340.36 142.24 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "b754d701-0575-5abf-aae6-f5090e6582f4")
     (property "Reference" "C50"
-      (at 341.63 140.97 0)
+      (at 344.17 140.97 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1nF"
-      (at 341.63 143.51 0)
+      (at 344.17 143.51 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 337.82 142.24 0)
+      (at 340.36 142.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 337.82 142.24 0)
+      (at 340.36 142.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3244,15 +3249,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 337.82 138.43)
-      (xy 337.82 133.35))
+      (xy 340.36 138.43)
+      (xy 340.36 133.35))
     (stroke
       (width 0)
       (type default))
     (uuid "b239193a-2843-5e89-b351-99e1b8617303"))
   (global_label "VB_SENSE"
     (shape bidirectional)
-    (at 337.82 133.35 90)
+    (at 340.36 133.35 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3260,43 +3265,43 @@
       (justify left))
     (uuid "0e28443f-f659-5efb-ab74-64b3bc48b060")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 337.82 133.35 0)
+      (at 340.36 133.35 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 337.82 146.05)
-      (xy 337.82 151.13))
+      (xy 340.36 146.05)
+      (xy 340.36 151.13))
     (stroke
       (width 0)
       (type default))
     (uuid "47660b9f-889e-5af8-b65f-81e76f061081"))
   (symbol
     (lib_id "power:GND")
-    (at 337.82 151.13 0)
+    (at 340.36 151.13 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "b3534266-4c2f-55d1-b838-d6dd1f13405a")
     (property "Reference" "#PWR4010"
-      (at 337.82 151.13 0)
+      (at 340.36 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 337.82 156.21 0)
+      (at 340.36 156.21 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 337.82 151.13 0)
+      (at 340.36 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 337.82 151.13 0)
+      (at 340.36 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3309,31 +3314,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
-    (at 365.76 50.8 0)
+    (at 368.3 50.8 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "3d4b07ed-e135-5f3f-bfd2-8e321d117f3b")
     (property "Reference" "R52"
-      (at 369.57 49.53 0)
+      (at 372.11 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "100k"
-      (at 369.57 52.07 0)
+      (at 372.11 52.07 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 365.76 50.8 0)
+      (at 368.3 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 365.76 50.8 0)
+      (at 368.3 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3348,15 +3353,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 365.76 46.99)
-      (xy 365.76 41.91))
+      (xy 368.3 46.99)
+      (xy 368.3 41.91))
     (stroke
       (width 0)
       (type default))
     (uuid "70cfa9fe-ee10-511e-8f54-277c68bb724c"))
   (global_label "SW_C"
     (shape bidirectional)
-    (at 365.76 41.91 90)
+    (at 368.3 41.91 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3364,21 +3369,21 @@
       (justify left))
     (uuid "9db348d9-9b08-54d6-94d5-4f101bcaf964")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 365.76 41.91 0)
+      (at 368.3 41.91 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 365.76 54.61)
-      (xy 365.76 59.69))
+      (xy 368.3 54.61)
+      (xy 368.3 59.69))
     (stroke
       (width 0)
       (type default))
     (uuid "acd08ee5-08e3-5caf-a5bf-1e6e3f95eaa8"))
   (global_label "VC_SENSE"
     (shape bidirectional)
-    (at 365.76 59.69 270)
+    (at 368.3 59.69 270)
     (fields_autoplaced)
     (effects
       (font
@@ -3386,37 +3391,37 @@
       (justify right))
     (uuid "26f0ae18-2d4e-581b-b046-4da6c1798758")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 365.76 59.69 0)
+      (at 368.3 59.69 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Device:R")
-    (at 365.76 99.06 0)
+    (at 368.3 99.06 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "48f16692-3c6b-5361-a9a9-35687b09be40")
     (property "Reference" "R53"
-      (at 369.57 97.79 0)
+      (at 372.11 97.79 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "5.1k"
-      (at 369.57 100.33 0)
+      (at 372.11 100.33 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 365.76 99.06 0)
+      (at 368.3 99.06 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 365.76 99.06 0)
+      (at 368.3 99.06 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3431,15 +3436,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 365.76 95.25)
-      (xy 365.76 90.17))
+      (xy 368.3 95.25)
+      (xy 368.3 90.17))
     (stroke
       (width 0)
       (type default))
     (uuid "e5d11693-09af-577c-b97a-83c4535eebe3"))
   (global_label "VC_SENSE"
     (shape bidirectional)
-    (at 365.76 90.17 90)
+    (at 368.3 90.17 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3447,43 +3452,43 @@
       (justify left))
     (uuid "3d34867d-cc6a-596e-8c52-858026a20203")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 365.76 90.17 0)
+      (at 368.3 90.17 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 365.76 102.87)
-      (xy 365.76 107.95))
+      (xy 368.3 102.87)
+      (xy 368.3 107.95))
     (stroke
       (width 0)
       (type default))
     (uuid "6493be58-a76e-5a82-987d-ac966d198b53"))
   (symbol
     (lib_id "power:GND")
-    (at 365.76 107.95 0)
+    (at 368.3 107.95 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "7703a069-42ef-5247-b551-026ce63a454b")
     (property "Reference" "#PWR4011"
-      (at 365.76 107.95 0)
+      (at 368.3 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 365.76 113.03 0)
+      (at 368.3 113.03 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 365.76 107.95 0)
+      (at 368.3 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 365.76 107.95 0)
+      (at 368.3 107.95 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3496,31 +3501,31 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
-    (at 365.76 142.24 0)
+    (at 368.3 142.24 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "39c03676-da3c-52c8-a8f5-202ec273f2a1")
     (property "Reference" "C51"
-      (at 369.57 140.97 0)
+      (at 372.11 140.97 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "1nF"
-      (at 369.57 143.51 0)
+      (at 372.11 143.51 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 365.76 142.24 0)
+      (at 368.3 142.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 365.76 142.24 0)
+      (at 368.3 142.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -3535,15 +3540,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 365.76 138.43)
-      (xy 365.76 133.35))
+      (xy 368.3 138.43)
+      (xy 368.3 133.35))
     (stroke
       (width 0)
       (type default))
     (uuid "54ef1ef1-60a9-5c29-93e9-b89a14a895b3"))
   (global_label "VC_SENSE"
     (shape bidirectional)
-    (at 365.76 133.35 90)
+    (at 368.3 133.35 90)
     (fields_autoplaced)
     (effects
       (font
@@ -3551,43 +3556,43 @@
       (justify left))
     (uuid "f646c661-c9b9-51a8-aec1-c010bb0c47b1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 365.76 133.35 0)
+      (at 368.3 133.35 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 365.76 146.05)
-      (xy 365.76 151.13))
+      (xy 368.3 146.05)
+      (xy 368.3 151.13))
     (stroke
       (width 0)
       (type default))
     (uuid "80f9505f-31c0-5f42-89f2-9181f0aa2367"))
   (symbol
     (lib_id "power:GND")
-    (at 365.76 151.13 0)
+    (at 368.3 151.13 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "2c529735-319a-5949-a5de-309adab13cf0")
     (property "Reference" "#PWR4012"
-      (at 365.76 151.13 0)
+      (at 368.3 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 365.76 156.21 0)
+      (at 368.3 156.21 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 365.76 151.13 0)
+      (at 368.3 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 365.76 151.13 0)
+      (at 368.3 151.13 0)
       (effects
         (font
           (size 1.27 1.27)) hide))

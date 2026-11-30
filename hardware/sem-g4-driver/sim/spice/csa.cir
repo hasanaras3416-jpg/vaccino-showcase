@@ -1,0 +1,95 @@
+* SEM-G4 current-sense amplifiers: 3x G4 OPAMP (standalone) + 1k/20k difference network,
+* shared VREF_IS divider (2.2k/2.2k, 1uF) from +3.3VA.  Shunt 1 mOhm, low side.
+* V(SRC_x) = -I_x * 1m  (current into the motor positive)
+.param ia=0
+.param ib=0
+.param ic=0
+VDD vdda 0 3.3
+RV1 vdda vref 1.65k
+RV2 vref 0 2.2k
+CV vref 0 1u
+* shunt voltages (Kelvin: SHx_N = GND)
+VSA sha 0 {-ia*0.001}
+VSB shb 0 {-ib*0.001}
+VSC shc 0 {-ic*0.001}
+.subckt AMP shp shn ref out
+R1 shp inp 1k
+R2 inp ref 20k
+R3 shn inm 1k
+R4 inm out 20k
+C1 inp inm 1n
+C2 inm out 22p
+* G4 OPAMP: ~ 13 MHz GBW, rail-to-rail 0.01..3.29 V
+Gm 0 x inp inm 1
+Rx x 0 1e5
+Cx x 0 1.22e-9
+Bout out 0 V = max(0.01, min(3.29, v(x)))
+.ends
+XA sha 0 vref outa AMP
+XB shb 0 vref outb AMP
+XC shc 0 vref outc AMP
+.control
+set noaskquit
+op
+let off0 = v(outa)
+print off0
+* gain and linearity: sweep phase A current, B = C = -A/2 (sum zero, as at the PWM top)
+let i = -80
+let worst_lin = 0
+let points = 0
+dowhile i <= 80
+  alterparam ia = $&i
+  alterparam ib = -$&i/2
+  alterparam ic = -$&i/2
+  reset
+  op
+  let est = (off0 - v(outa)) / 0.020
+  let err = abs(est - i)
+  if abs(i) <= 75
+    if err > worst_lin
+      let worst_lin = err
+    end
+  end
+  let i = i + 10
+end
+print worst_lin
+* crosstalk: A = 60 A, B and C = 0 (worst case, not at PWM top)
+alterparam ia = 60
+alterparam ib = 0
+alterparam ic = 0
+reset
+op
+let xtalk_A = abs((off0 - v(outb)) / 0.020)
+print xtalk_A
+* gain at small signal
+alterparam ia = 10
+alterparam ib = -5
+alterparam ic = -5
+reset
+op
+let g1 = v(outa)
+alterparam ia = -10
+alterparam ib = 5
+alterparam ic = 5
+reset
+op
+let g2 = v(outa)
+let gain_V_per_A = (g2 - g1) / 20
+print gain_V_per_A
+* bandwidth
+alterparam ia = 0
+alterparam ib = 0
+alterparam ic = 0
+reset
+alter VSA ac = 1m
+ac dec 50 100 10Meg
+let mag = abs(v(outa)) / 1e-3
+meas ac f3db when mag = 14.14 fall=1
+echo "RESULT csa off0" $&off0
+echo "RESULT csa worst_lin_A" $&worst_lin
+echo "RESULT csa xtalk_A" $&xtalk_A
+echo "RESULT csa gain_V_per_A" $&gain_V_per_A
+echo "RESULT csa f3db_Hz" $&f3db
+quit
+.endc
+.end
