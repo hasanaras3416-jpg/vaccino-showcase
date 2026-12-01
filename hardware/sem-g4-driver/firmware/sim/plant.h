@@ -31,6 +31,8 @@ typedef struct {
     double extra_load_Nm;    /* external torque on the wheel side (e.g. stuck brake) */
     int phase_short;         /* phase A shorted to GND: huge current */
     double ia, ib, ic;       /* phase currents (A), into motor */
+    double dyno_omega;       /* >0: dynamometer mode, motor shaft held at this speed (rad/s) */
+    double te;               /* electromagnetic torque (Nm), for reports */
 } plant_state_t;
 
 void plant_default(plant_param_t *p);

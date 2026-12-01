@@ -73,6 +73,11 @@ $(BUILD)/sem_vehicle_f103.elf: $(F1_SRC) $(F1_ASM) vehicle/stm32f103c8.ld $(HDRS
 $(BUILD)/sem_vehicle_f103.bin: $(BUILD)/sem_vehicle_f103.elf
 	$(OBJCOPY) -O binary $< $@
 
+capability: $(BUILD)/capability
+	./$(BUILD)/capability
+$(BUILD)/capability: sim/capability.c sim/plant.c driver/core/mc.c common/sem_proto.c $(HDRS) | $(BUILD)
+	$(CC_HOST) $(HOST_CFLAGS) -o $@ $(filter %.c,$^) -lm
+
 all: test driver vehicle
 
 $(BUILD):
@@ -81,4 +86,4 @@ $(BUILD):
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: test driver vehicle all clean
+.PHONY: test driver vehicle all clean capability

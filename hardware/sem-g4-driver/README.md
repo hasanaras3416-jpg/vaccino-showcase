@@ -16,6 +16,7 @@ Yazılım (sürücü + araç STM32F + PC aracı) ve sanal testler (protokol 612/
 
 - Şema PDF: [docs/schematic.pdf](docs/schematic.pdf)
 - PCB: [docs/pcb_routed.png](docs/pcb_routed.png) · DRC: [docs/drc_report.txt](docs/drc_report.txt) · Üretim dosyaları: `fab/`
+- Üretim rehberi (fabrika siparişi, DFM, montaj): [docs/MANUFACTURING.md](docs/MANUFACTURING.md)
 - BOM: [bom/BOM.csv](bom/BOM.csv) · Maliyet (Excel, tahmini fiyatlar): [bom/SEM-G4_Maliyet.xlsx](bom/SEM-G4_Maliyet.xlsx)
 
 Açmak için: KiCad 7 veya daha yeni bir sürümle `kicad/sem-g4-driver.kicad_pro` dosyasını açın.

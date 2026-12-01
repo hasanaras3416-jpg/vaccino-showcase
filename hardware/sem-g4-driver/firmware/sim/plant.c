@@ -87,9 +87,14 @@ void plant_step(plant_state_t *s, const plant_param_t *p, const double duty[3], 
     }
 
     double te = 1.5 * p->pole_pairs * p->flux * s->iq;
-    double tl = road_torque_motor(s, p);
-    s->omega_m += (te - tl) / j_eq(p) * dt;
-    if (fabs(s->omega_m) < 1e-4 && fabs(te) < fabs(tl)) s->omega_m = 0;  /* static friction */
+    s->te = te;
+    if (s->dyno_omega > 0) {
+        s->omega_m = s->dyno_omega;            /* dynamometer holds the speed */
+    } else {
+        double tl = road_torque_motor(s, p);
+        s->omega_m += (te - tl) / j_eq(p) * dt;
+        if (fabs(s->omega_m) < 1e-4 && fabs(te) < fabs(tl)) s->omega_m = 0;  /* static friction */
+    }
     s->theta_m += s->omega_m * dt;
 
     /* power flows */

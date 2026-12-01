@@ -18,7 +18,7 @@
 | PWM | 20–30 kHz, merkez hizalı | |
 | Verim hedefi | ≥ %98 (güç katı, tipik yük) | Shell Eco-marathon'da asıl metrik |
 | Haberleşme | CAN, USB-C, UART (Nextion/telemetri), I2C | |
-| Kart | 140 × 100 mm, 4 katman, dış katmanlar 2 oz | |
+| Kart | 140 × 100 mm, 4 katman, 1 oz dış / 1 oz iç bakır, ENIG | 2 oz dış bakırda JLCPCB en az 0.2 mm yol/aralık ister, MCU çevresi buna uymaz ([MANUFACTURING.md](MANUFACTURING.md)) |
 | Motor | 48 V, 1000 W, 450 dev/dk, 20 A nominal, 3 faz BLDC, diferansiyelle birleşik | 5 telli hall: +5 V, GND, HA, HB, HC |
 | Otonom kontrol | CAN (FDCAN2, 2 paralel konnektör) + donanım enable / acil durdurma girişi | UART yedek kanal |
 
@@ -149,7 +149,7 @@ Genel pasifler (0603 direnç ve kapasitör) herhangi bir X7R / %1 parça olabili
 | **F0** Karar | Motor seçimi kesinleşir (hub / merkezi, Kv, hall var mı?), yarışma kuralları gözden geçirilir | Motor parametreleri, gerilim sınırı | 1 hafta |
 | **F1** Şema incelemesi | Bölüm 7'deki doğrulama listesi kapatılır, CubeMX `.ioc` dosyası oluşturulur, takım şemayı sayfa sayfa inceler | rev 0.2 şema | 1–2 hafta |
 | **F2** Layout | Güç katı elle yerleştirilir ve çizilir (Bölüm 9), ardından sinyal yolları, DRC sıfırlanır | Gerber + pozisyon dosyası | 2–3 hafta |
-| **F3** Üretim | JLCPCB 4 katman, 2 oz dış katman. SMD montaj veya kendi lehimleme. İlk sipariş 5 kart | Kartlar | 2 hafta |
+| **F3** Üretim | JLCPCB 4 katman, 1 oz bakır, ENIG, SMD montaj. İlk sipariş 5 kart ([MANUFACTURING.md](MANUFACTURING.md)) | Kartlar | 2 hafta |
 | **F4** Bring-up | Bölüm 8'deki prosedür: besleme rayları → MCU → gate sinyalleri → düşük gerilimde köprü | Çalışan donanım | 1 hafta |
 | **F5** Firmware | ST MC SDK (Motor Control Workbench) ile FOC. Motor profili çıkarılır, hall + sensörsüz modlar denenir | Dönen motor | 2–4 hafta |
 | **F6** Verim testi | Dinamometre veya tezgâh yükü ile verim haritası, ısıl test, PWM frekansı ve dead-time optimizasyonu | Verim raporu | 2 hafta |
@@ -186,7 +186,7 @@ Genel pasifler (0603 direnç ve kapasitör) herhangi bir X7R / %1 parça olabili
 
 1. **Komütasyon döngüsü:** Her fazda MLCC (+BATT→GND) → QH drain → QL source → şönt → GND döngüsünü 1 cm² altında tutun. Mevcut floorplan bu düzene göre yapıldı (MLCC'ler köprünün solunda).
 2. **Katmanlar:** L1 güç poligonları (+BATT, SW_x), L2 kesintisiz GND, L3 GND + sinyal, L4 güç poligonları ve ısı. +BATT ve SW_x için yüzeyde geniş poligon kullanın, L4'te paralelleyin, aralarında yoğun via dizisi olsun.
-3. **Akım taşıma:** 30 A için 2 oz bakırda dış katmanda ≥ 10 mm genişlik veya poligon. Pabuç pedlerinden köprüye giden yolu kısa tutun.
+3. **Akım taşıma:** 1 oz bakırda faz poligonları ön ve arka yüzde paralel (~8 mm), +BATT iç düzlemde. 30 A'de faz başına ≈0.3 W ısınma. Pabuç pedlerinden köprüye giden yolu kısa tutun.
 4. **Kelvin ölçüm:** SHx_P ve SHx_N yollarını şönt pedlerinden (net-tie noktasından) diferansiyel çift olarak, birbirine paralel ve yakın çizip MCU'ya taşıyın. Güç akımı bu yollardan geçmemeli.
 5. **Gate döngüsü:** HO–gate ve HS–source yollarını yan yana çizin. LO yolu ile GND dönüşü de yan yana olmalı.
 6. **Isıl tasarım:** Her MOSFET drain pedinin altına 0.3 mm'lik via dizisi koyun, alt yüzde açık bakır alanı bırakın (ısı pedi ve alüminyum plaka için). NTC (TH1) faz B köprüsünün yanında. Layout'ta alçak taraf MOSFET'e daha da yaklaştırın.

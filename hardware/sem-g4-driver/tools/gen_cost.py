@@ -182,7 +182,7 @@ def main(bom_csv, out):
     p = wb.create_sheet("PCB ve Montaj")
     header(p, 1, ["Kalem", "Açıklama", "Birim (USD)", "Adet", "Tutar (USD)"])
     pcb_lines = [
-        ("PCB üretimi", "JLCPCB 4 katman, 130×100 mm, 1.6 mm, dış katman 2 oz, ENIG — 5 adet", 75.0, 1, "parti"),
+        ("PCB üretimi", "JLCPCB 4 katman, 140×100 mm, 1.6 mm, 1 oz dış / 1 oz iç, ENIG — 5 adet", 70.0, 1, "parti"),
         ("Stencil", "Çelik stencil (montajı kendiniz yaparsanız)", 8.0, 1, "adet"),
         ("SMT montaj kurulum", "JLCPCB SMT setup + stencil ücreti", 16.0, 1, "parti"),
         ("Extended part ücreti", "Kütüphane dışı parça başı ~3 USD (≈20 çeşit)", 3.0, 20, "çeşit"),

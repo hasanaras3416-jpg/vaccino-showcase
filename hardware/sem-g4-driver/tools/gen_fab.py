@@ -39,7 +39,7 @@ def main(board, out):
         n = 0
         for r in csv.DictReader(f):
             ref = r["Ref"]
-            if ref.startswith(("NT", "TP", "H")) or comps.get(ref, {}).get("dnp"):
+            if ref.startswith(("NT", "TP", "H", "FID")) or comps.get(ref, {}).get("dnp"):
                 continue
             w.writerow([ref, r["PosX"] + "mm", r["PosY"] + "mm", "Top" if r["Side"] == "top" else "Bottom",
                         r["Rot"]])
