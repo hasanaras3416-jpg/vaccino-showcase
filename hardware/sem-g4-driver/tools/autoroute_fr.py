@@ -30,7 +30,19 @@ b.Save(board_path)
 b = pcbnew.LoadBoard(board_path)
 if not pcbnew.ExportSpecctraDSN(b, dsn):
     sys.exit("DSN export failed")
-print("DSN: %s (%d locked items)" % (dsn, n))
+# In1 (GND) and In2 (+BATT/GND) are planes: keep the autorouter off them, otherwise it routes
+# signals there and splits the GND reference plane into islands.
+txt = open(dsn, encoding="utf-8").read()
+for lay in ("In1.Cu", "In2.Cu"):
+    txt = txt.replace("(layer %s\n      (type signal)" % lay, "(layer %s\n      (type power)" % lay)
+# Freerouting checks copper clearance but not drill-to-drill spacing (JLC: 0.5 mm).  Routing
+# with 0.65 mm via pads makes 0.65 + 0.15 clearance = 0.8 mm pitch -> 0.5 mm between 0.3 mm holes.
+txt = txt.replace("Via[0-3]_600:300_um", "Via[0-3]_650:300_um")
+i = txt.index('(padstack "Via[0-3]_650:300_um"')
+j = txt.index("(attach", i)
+txt = txt[:i] + txt[i:j].replace(" 600)", " 650)") + txt[j:]
+open(dsn, "w", encoding="utf-8").write(txt)
+print("DSN: %s (%d locked items, inner layers = planes)" % (dsn, n))
 
 cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes]
 print("running:", " ".join(cmd), flush=True)
@@ -41,9 +53,11 @@ if r.returncode != 0 or not os.path.exists(ses):
 if not os.path.exists(ses):
     sys.exit("Freerouting produced no session file")
 
+# KiCad 7's ImportSpecctraSES() needs the GUI editor, so use our own reader
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ses_import
+ses_import.main(board_path, ses)
 b = pcbnew.LoadBoard(board_path)
-if not pcbnew.ImportSpecctraSES(b, ses):
-    sys.exit("SES import failed")
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 b.Save(board_path)
 b = pcbnew.LoadBoard(board_path)
