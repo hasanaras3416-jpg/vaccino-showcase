@@ -20,6 +20,7 @@
 | Haberleşme | CAN, USB-C, UART (Nextion/telemetri), I2C | |
 | Kart | 140 × 100 mm, 4 katman, 1 oz dış / 1 oz iç bakır, ENIG | 2 oz dış bakırda JLCPCB en az 0.2 mm yol/aralık ister, MCU çevresi buna uymaz ([MANUFACTURING.md](MANUFACTURING.md)) |
 | Motor | 48 V, 1000 W, 450 dev/dk, 20 A nominal, 3 faz BLDC, diferansiyelle birleşik | 5 telli hall: +5 V, GND, HA, HB, HC |
+| Motor ölçümü (2026-12-01, hazır sürücüyle) | Boşta (aks bağlı değil) 1.5 A, fren diski %50 sıkılı 7 A, tam sıkılı en fazla 20 A | Takımın tahmini: yarışta nominal ~6 A. Kesin enerji haritası mekanik veriler (araç kütlesi, tekerlek, aktarma oranı) gelince çıkarılacak |
 | Otonom kontrol | CAN (FDCAN2, 2 paralel konnektör) + donanım enable / acil durdurma girişi | UART yedek kanal |
 
 ## 2. Mimari

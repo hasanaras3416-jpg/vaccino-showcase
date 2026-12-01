@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -jar /home/user/ext/freerouting/freerouting-2.6.0-executable.jar:*)",
+      "Bash(./build.sh --pcb --force --fr)",
+      "Bash(./build.sh --fab)",
+      "Bash(python3 autoroute_fr.py:*)"
+    ]
+  }
+}
