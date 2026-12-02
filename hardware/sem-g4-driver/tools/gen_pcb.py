@@ -67,16 +67,15 @@ REGIONS = {
     "mcu":   (81, 48, 20, 20), "dec": (81, 68, 20, 8), "deca": (101, 68, 9, 8),
     "clk":   (101, 48, 9, 9), "rst": (101, 57, 9, 11),
     "swd":   (81, 76, 11, 9), "led": (92, 76, 9, 9),
-    "usb":   (80, 85, 17, 14), "i2c": (97, 86, 13, 10),
+    "i2c": (97, 86, 13, 10),
     "safety": (71, 30.5, 19, 16),
     "f":     (110.5, 47, 8, 6), "estop": (119, 46, 17, 10),
     "hall":  (110.5, 56, 28, 10), "thr": (110.5, 66, 28, 10),
     "can":   (110.5, 76, 28, 12), "uart": (110.5, 88, 14, 10),
 }
 HOLES = [(4, 36), (136, 34), (4, 96), (136, 96)]
-# hand fixes applied after packing (ref -> dx, dy in mm).  USB-C: shell face on the board edge
-# so a cable plug seats fully; its CC/VBUS parts move up into the freed space.
-NUDGE = {"J14": (0, 5.3), "R82": (0, -7.0), "R83": (0, -7.0), "C83": (0, -7.0), "U16": (1.0, 0)}
+# hand fixes applied after packing (ref -> dx, dy in mm)
+NUDGE = {}
 
 
 def read_netlist(path):
@@ -113,14 +112,12 @@ def write_project(path):
     pro["net_settings"] = {
         "classes": [netclass("Default", 0.15, 0.25),
                     netclass("HV", 0.6, 0.5, 0.8, 0.4),        # 48-60 V nets, IPC-2221 B2 external
-                    netclass("Power", 0.15, 1.0, 0.8, 0.4),    # high-current low-voltage
-                    netclass("USB", 0.15, 0.3)],
+                    netclass("Power", 0.15, 1.0, 0.8, 0.4)],   # high-current low-voltage
         "meta": {"version": 3},
         "netclass_patterns": [{"netclass": "HV", "pattern": p} for p in
                               ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "SNB_*", "BUCK12_SW", "BUCK12_BST",
                                "BUCK12_EN", "BUCK12_RR"]] +
-                             [{"netclass": "Power", "pattern": p} for p in ["GND", "SRC_*", "+12V", "+5V"]] +
-                             [{"netclass": "USB", "pattern": p} for p in ["USB_DP", "USB_DM"]],
+                             [{"netclass": "Power", "pattern": p} for p in ["GND", "SRC_*", "+12V", "+5V"]],
     }
     pro["board"] = {"design_settings": {"rules": {
         "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.5,

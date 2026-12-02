@@ -224,7 +224,7 @@ mcu = {
     "38": "HALL1", "39": "HALL2", "40": "HALL3",          # PC6..PC8 TIM3_CH1..3
     "41": "BRAKE",          # PC9
     "42": "PWM_AH_M", "43": "PWM_BH_M", "44": "PWM_CH_M", # PA8..PA10 TIM1_CH1..3
-    "45": "USB_DM", "46": "USB_DP",
+    "45": "NC", "46": "NC",                               # PA11/PA12 (rev0.2: USB kaldırıldı)
     "47": "GND", "48": "+3V3",
     "49": "SWDIO", "50": "SWCLK",
     "51": "I2C_SCL",        # PA15 I2C1_SCL
@@ -257,10 +257,7 @@ C(S, "27pF", "OSC_OUT", "GND", group="clk")
 C(S, "100nF", "NRST", "GND", group="rst")
 c(S, "SW", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_B3U-1000P", {"1": "NRST", "2": "GND"},
   mpn="B3U-1000P", mfr="Omron", group="rst")
-R(S, "10k", "BOOT0", "GND", group="rst")
-c(S, "SW", "Switch:SW_Push", "BOOT (USB DFU)", "Button_Switch_SMD:SW_SPST_B3U-1000P",
-  {"1": "+3V3", "2": "BOOT0"}, mpn="B3U-1000P", mfr="Omron",
-  note="BOOT basılıyken RESET -> USB DFU ile ST-Link'siz yükleme", group="rst")
+R(S, "10k", "BOOT0", "GND", note="BOOT0 = 0: her zaman flash'tan açılır (yükleme SWD ile)", group="rst")
 c(S, "J", "Connector:Conn_ARM_JTAG_SWD_10", "SWD", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical",
   {"1": "+3V3", "2": "SWDIO", "3": "GND", "4": "SWCLK", "5": "GND", "6": "SWO", "7": "NC",
    "8": "NC", "9": "GND", "10": "NRST"}, note="ST-Link V2/V3, 10 pin Cortex Debug", group="swd")
@@ -352,18 +349,6 @@ c(S, "J", "Connector_Generic:Conn_01x04", "I2C", "Connector_JST:JST_PH_B4B-PH-K_
   note="IMU / ek sensör", group="i2c")
 R(S, "4.7k", "+3V3", "I2C_SCL", group="i2c")
 R(S, "4.7k", "+3V3", "I2C_SDA", group="i2c")
-
-c(S, "J", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
-  {"VBUS": "USB_VBUS", "CC1": "USB_CC1", "CC2": "USB_CC2", "D+": "USB_DP", "D-": "USB_DM",
-   "GND": "GND", "SHIELD": "USB_SHLD", "SBU1": "NC", "SBU2": "NC"},
-  mpn="TYPE-C-31-M-12", mfr="Korean Hroparts", note="VESC benzeri konfigürasyon / DFU", group="usb")
-R(S, "5.1k", "USB_CC1", "GND", group="usb")
-R(S, "5.1k", "USB_CC2", "GND", group="usb")
-R(S, "1M", "USB_SHLD", "GND", group="usb")
-C(S, "4.7nF", "USB_SHLD", "GND", group="usb")
-c(S, "U", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6",
-  {"1": "USB_DM", "6": "USB_DM", "3": "USB_DP", "4": "USB_DP", "5": "USB_VBUS", "2": "GND"},
-  mpn="USBLC6-2SC6", mfr="STMicroelectronics", group="usb")
 
 for _ in range(4):
     c(S, "H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, group="mech")

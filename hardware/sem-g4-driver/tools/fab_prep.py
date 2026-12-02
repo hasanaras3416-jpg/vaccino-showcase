@@ -284,6 +284,10 @@ def main(path):
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS:
             d.SetTextThickness(MM(max(TXT_T, pcbnew.ToMM(d.GetTextThickness()))))
     build_occupancy()
+    # logo areas are drawn later; keep labels out of them
+    for side, size, cx, cy in (("F", 10.0, 44.5, 88.5), ("F", 10.0, 56.0, 88.5),
+                               ("B", 20.0, 13.0, 78.0), ("B", 20.0, 51.0, 84.0)):
+        reserve(side, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2)
 
     # 2. fiducials first (they need copper-free space), then labels
     fids = fiducials()

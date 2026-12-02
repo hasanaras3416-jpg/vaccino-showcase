@@ -213,7 +213,11 @@ def main(path):
         swp = [(0.8, 3.0), (10.8, 3.0), (10.8, 12.0), (17.2, 12.0), (17.2, 14.3), (19.3, 14.3),
                (19.3, 19.5), (12.4, 19.5), (12.4, 14.8), (0.8, 14.8)]
         srcp = [(11.4, 20.2), (17.2, 20.2), (17.2, 23.0), (15.0, 23.0), (15.0, 28.0), (11.4, 28.0)]
-        gndp = rect(17.6, 24.4, 22.4, 28.4)
+        # shunt GND return pour: as large as the neighbours allow (phase B has the NTC divider
+        # to its right), filled with a 0.8/0.4 via grid so the full low-side current reaches In1
+        gx = 23.3 if ph == "B" else 25.7
+        gndp = [(17.6, 24.4), (23.6 if gx > 24 else gx, 24.4), (23.6 if gx > 24 else gx, 25.5),
+                (gx, 25.5), (gx, 28.6), (17.6, 28.6)]
         for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
             zone("+BATT", layer, T(bat), priority=3, clearance=HV_CLEAR)
             zone(sw, layer, T(swp), priority=4, clearance=HV_CLEAR)
@@ -228,7 +232,7 @@ def main(path):
         # SRC: F/B stitching
         via_grid(src, X + 12.0, 22.0, X + 14.4, 27.6, pitch=1.2)
         # GND return of the shunt -> In1 plane
-        via_grid("GND", X + 20.2, 25.0, X + 22.0, 28.0, pitch=1.2)
+        via_grid("GND", X + 20.2, 25.0, X + gx - 0.6, 28.0, pitch=1.2)
         # Kelvin taps (exact geometry; tracks enter the net-tie pads from their outer side only)
         tie = {}
         for fp in board.GetFootprints():

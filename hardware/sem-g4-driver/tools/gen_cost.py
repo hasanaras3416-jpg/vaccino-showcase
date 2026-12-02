@@ -77,7 +77,7 @@ def main(bom_csv, out):
     # ---------------- Özet ----------------
     s = wb.active
     s.title = "Özet"
-    s["A1"] = "SEM-G4 48 V / 1 kW Motor Sürücü — Maliyet Özeti (rev 0.1)"
+    s["A1"] = "SEM-G4 48 V / 1 kW Motor Sürücü — Maliyet Özeti (rev 0.2)"
     s["A1"].font = Font(name=ARIAL, bold=True, size=14)
     s["A2"] = "Sarı hücreler girdi: kart adedi, yedek oranı, döviz kuru. Diğer hücreler formül."
     s["A2"].font = Font(name=ARIAL, italic=True, color="555555")

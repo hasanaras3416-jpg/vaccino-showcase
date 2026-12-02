@@ -1,4 +1,4 @@
-# SEM-G4 — 48 V / 1 kW Motor Sürücü (rev 0.1 taslak)
+# SEM-G4 — 48 V / 1 kW Motor Sürücü (rev 0.2)
 
 Shell Eco-marathon aracı için STM32G474 tabanlı, üç fazlı FOC motor sürücü.
 
