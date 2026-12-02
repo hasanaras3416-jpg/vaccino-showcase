@@ -238,7 +238,7 @@ Rev 0.2'de eklenen araçlar: `route_power.py` (güç bakırı ve via'lar), `rout
 
 | Kontrol | Durum |
 |---|---|
-| Şema bağlantı doğrulaması (`verify.py`) | ✅ Geçti (235 bileşen, 131 net) |
+| Şema bağlantı doğrulaması (`verify.py`) | ✅ Geçti (228 bileşen, 125 net) |
 | MCU pin haritası (ST açık pin verisi) | ✅ 35/35 fonksiyon doğrulandı |
 | Kritik datasheet değerleri | ✅ LM5164, LM5109B, AP63205 (Bölüm 7) |
 | Courtyard çakışması | ✅ 0 |

@@ -43,7 +43,7 @@ Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabiliti
 |---|---|
 | `SEM-G4_gerber.zip` | PCB siparişi: 11 Gerber katmanı + PTH/NPTH delik dosyaları |
 | `SEM-G4_BOM_JLC.csv` | SMT montaj: Comment, Designator, Footprint, MPN. "LCSC Part #" sütununu JLC'nin parça eşleştiricisinde doldurun |
-| `SEM-G4_CPL.csv` | SMT montaj: parça konumları ve açıları (194 SMD parça) |
+| `SEM-G4_CPL.csv` | SMT montaj: parça konumları ve açıları (188 SMD parça) |
 
 Hepsi tek komutla yeniden üretilir: `tools/build.sh --fab`
 

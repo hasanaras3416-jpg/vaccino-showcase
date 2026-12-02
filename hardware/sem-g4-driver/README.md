@@ -11,7 +11,7 @@ Shell Eco-marathon aracı için STM32G474 tabanlı, üç fazlı FOC motor sürü
 | Kart | 140 × 100 mm, 4 katman |
 | Otonom kontrol | CAN (2 konnektör) + donanım enable / acil durdurma girişi |
 
-**Durum:** rev 0.2. Şema doğrulandı (235 bileşen). PCB tamamen yönlendirildi: DRC 0 hata, 0 eksik bağlantı, üretim dosyaları hazır → [docs/PLAN.md](docs/PLAN.md) Bölüm 13.
+**Durum:** rev 0.2. Şema doğrulandı (228 bileşen). PCB tamamen yönlendirildi: DRC 0 hata, 0 eksik bağlantı, üretim dosyaları hazır → [docs/PLAN.md](docs/PLAN.md) Bölüm 13.
 Yazılım (sürücü + araç STM32F + PC aracı) ve sanal testler (protokol 612/612, SIL 41/41, SPICE 20/22) → [docs/FIRMWARE.md](docs/FIRMWARE.md)
 
 - Şema PDF: [docs/schematic.pdf](docs/schematic.pdf)
