@@ -74,6 +74,9 @@ REGIONS = {
     "can":   (110.5, 76, 28, 12), "uart": (110.5, 88, 14, 10),
 }
 HOLES = [(4, 36), (136, 34), (4, 96), (136, 96)]
+# hand fixes applied after packing (ref -> dx, dy in mm).  USB-C: shell face on the board edge
+# so a cable plug seats fully; its CC/VBUS parts move up into the freed space.
+NUDGE = {"J14": (0, 5.3), "R82": (0, -7.0), "R83": (0, -7.0), "C83": (0, -7.0), "U16": (1.0, 0)}
 
 
 def read_netlist(path):
@@ -234,6 +237,13 @@ def main(netfile, out):
             fp.SetPosition(pcbnew.VECTOR2I(MM(OX + cx + w / 2 - offx), MM(OY + cy + h / 2 - offy)))
             cx += w
             shelf = max(shelf, h)
+
+    for fps in placed.values():
+        for fp in fps:
+            if fp.GetReference() in NUDGE:
+                dx, dy = NUDGE[fp.GetReference()]
+                p = fp.GetPosition()
+                fp.SetPosition(pcbnew.VECTOR2I(p.x + MM(dx), p.y + MM(dy)))
 
     # outline
     pts = [(0, 0), (BOARD_W, 0), (BOARD_W, BOARD_H), (0, BOARD_H)]

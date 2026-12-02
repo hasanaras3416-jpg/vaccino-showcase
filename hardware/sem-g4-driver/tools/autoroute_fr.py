@@ -63,10 +63,18 @@ pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 # left with a free end: remove them so no sense-line antenna remains.
 b.BuildConnectivity()
 conn = b.GetConnectivity()
+base = conn.GetUnconnectedCount(True)
 dangling = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and conn.TestTrackEndpointDangling(t, False)]
-for t in dangling:
+removed = 0
+for t in dangling:          # keep a stub if removing it would open a connection
     b.Remove(t)
-print("removed %d dangling stubs" % len(dangling))
+    b.BuildConnectivity()
+    if b.GetConnectivity().GetUnconnectedCount(True) > base:
+        b.Add(t)
+        b.BuildConnectivity()
+    else:
+        removed += 1
+print("removed %d of %d dangling stubs" % (removed, len(dangling)))
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 b.Save(board_path)
 b = pcbnew.LoadBoard(board_path)

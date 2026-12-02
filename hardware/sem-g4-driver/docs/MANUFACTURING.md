@@ -36,6 +36,7 @@ Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabiliti
 | DRC | — | 0 ihlal | ✅ |
 | Bağlanmamış | 0 olmalı | 0 | ✅ |
 | İç katmanlar | — | Sinyal yok, In1 GND tek parça | ✅ |
+| USB-C konumu | Ağız kart kenarında | Kenarda (fiş tam oturur) | ✅ |
 
 ## 3. Dosyalar (`fab/` klasörü)
 
