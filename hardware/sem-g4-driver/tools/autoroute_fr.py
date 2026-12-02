@@ -59,6 +59,15 @@ import ses_import
 ses_import.main(board_path, ses)
 b = pcbnew.LoadBoard(board_path)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+# Kelvin tap stubs from route_power.py that Freerouting bypassed (it joined at the pad) are
+# left with a free end: remove them so no sense-line antenna remains.
+b.BuildConnectivity()
+conn = b.GetConnectivity()
+dangling = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and conn.TestTrackEndpointDangling(t, False)]
+for t in dangling:
+    b.Remove(t)
+print("removed %d dangling stubs" % len(dangling))
+pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 b.Save(board_path)
 b = pcbnew.LoadBoard(board_path)
 b.BuildConnectivity()

@@ -246,14 +246,14 @@ Rev 0.2'de eklenen araçlar: `route_power.py` (güç bakırı ve via'lar), `rout
 | DRC: aralık / kısa devre / delik | ✅ 0 hata ([drc_report.txt](drc_report.txt)) |
 | DRC: boşta yol / via | ✅ 0 |
 | Güç katı bakırı (faz, +BATT, şönt, Kelvin) | ✅ Tamam |
-| Sinyal yolları | ⚠️ Otomatik router ile çizildi. **18 bağlantı eksik** (aşağıda) |
-| Silkscreen | ⚠️ 148 kozmetik uyarı (referans yazıları üst üste). Üretimi engellemez, toparlanması önerilir |
-| Gerber / delik / CPL / JLC BOM | ✅ `fab/` klasöründe üretiliyor. **Eksik bağlantılar tamamlanmadan sipariş verilmemeli** |
+| Sinyal yolları | ✅ Freerouting ile çizildi: **0 bağlantı eksik**. İç katmanlar (GND / +BATT) sinyalsiz, tek parça düzlem |
+| Silkscreen | ✅ 0 uyarı. Referanslar F.Fab katmanında, logolar ve etiketler silkscreen'de |
+| Gerber / delik / CPL / JLC BOM | ✅ `fab/` klasöründe, siparişe hazır ([MANUFACTURING.md](MANUFACTURING.md)) |
 
-**Eksik 18 bağlantı:** AUX_IN, BOOT0, CAN_RX, ESTOP_OK, ISC_P, ISC_N, LED_STATUS, PWM_BL, PWM_CH_M, PWM_CL_M, TEMP_MOTOR, USB_DP, USB_DM, VA_SENSE, VB_SENSE, VBUS_SENSE ve GND/+BATT düzlemine inen birkaç ped. KiCad'de *Route → Interactive Router* (push-and-shove) ile ratsnest çizgilerini takip ederek tamamlanabilir, yaklaşık 1 saatlik iş. Sonrasında DRC'de 0 bağlantı eksik kalmalı.
+**Yönlendirme (2026-12-02):** Freerouting 2.6.0. 1552 yol parçası (F.Cu 1061, B.Cu 491), 420 via. Sinyal via'ları 0.65/0.3 mm, böylece delikler arası ≥ 0.5 mm (JLC kuralı). DRC: 0 ihlal, 0 eksik bağlantı.
 
 **Bilinen sınırlamalar:**
-- Sinyal yolları otomatik router ile çizildi. Analog ölçüm hatlarında (VA/VB/VC/VBUS_SENSE, ISx) yer yer uzun ve çapraz yollar var. Son sürümde bu hatların MCU'ya kısa yoldan ve kesintisiz GND düzlemi üzerinden gitmesi için elle iyileştirme önerilir.
+- Sinyal yolları otomatik router ile çizildi (Freerouting). Analog ölçüm hatlarında (VA/VB/VC/VBUS_SENSE, ISx) yer yer uzun ve çapraz yollar var. Son sürümde bu hatların MCU'ya kısa yoldan ve kesintisiz GND düzlemi üzerinden gitmesi için elle iyileştirme önerilir.
 - JLCPCB montajında bazı footprint'lerin döndürme açıları farklı yorumlanabilir. Siparişte JLC'nin önizleme ekranında kontrol edilmeli.
 - Layout bundan sonra KiCad'de elle düzenlenecekse `build.sh --pcb` **çalıştırılmamalı**, aksi halde kart baştan üretilir. Şema değişiklikleri F8 ile aktarılmalı.
 

@@ -270,7 +270,6 @@ def main(netfile, out):
         t.SetTextThickness(MM(size * 0.15))
         t.SetPosition(pcbnew.VECTOR2I(MM(OX + x), MM(OY + y)))
         board.Add(t)
-    text("SEM-G4 48V 1kW  rev0.1", 70, BOARD_H + 3, 2.0)
     for g, x in PHASE_X.items():
         text("PHASE " + g[-1], x + 6, 13.5, 1.2)
 

@@ -1,6 +1,6 @@
 # SEM-G4 Üretim Rehberi (PCB fabrikası + SMT montaj)
 
-**Durum (2026-12-01):** Kart, DRC'de 0 ihlal veriyor ve üretim dosyaları üretiliyor. **18 sinyal bağlantısı henüz çizilmedi.** Freerouting çalıştırılıp DRC'de "0 unconnected" görülene kadar sipariş verilmemeli (Bölüm 6).
+**Durum (2026-12-02):** Kart tamamen yönlendirildi. DRC: **0 ihlal, 0 eksik bağlantı**. `fab/` klasöründeki dosyalar siparişe hazır. Siparişten önce Bölüm 4'teki montaj açısı kontrolü yapılmalı.
 
 ## 1. Sipariş parametreleri (JLCPCB örneği, PCBWay'de karşılıkları aynı)
 
@@ -25,7 +25,8 @@ Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabiliti
 | Kural | JLCPCB sınırı | Kartta | Durum |
 |---|---|---|---|
 | En ince yol / aralık (1 oz) | 0.09 / 0.09 mm | 0.15 / 0.15 mm (MCU), 0.6 mm (48 V netleri) | ✅ |
-| Via delik / çap | 0.2 / 0.45 mm | 0.3 / 0.6 mm, güç via'ları 0.4 / 0.8 mm | ✅ |
+| Via delik / çap | 0.2 / 0.45 mm | 0.3 / 0.6 mm (güç), 0.3 / 0.65 mm (sinyal), 0.4 / 0.8 mm | ✅ |
+| Delik–delik aralığı | 0.5 mm | ≥ 0.5 mm | ✅ |
 | Halka (annular ring) | 0.13 mm (1 oz) | 0.15 mm | ✅ |
 | Bakır–kenar | 0.3 mm | 0.5 mm | ✅ |
 | Silkscreen yazı / çizgi | 1.0 mm / 0.15 mm | 1.0–2.0 mm / 0.18 mm | ✅ |
@@ -33,7 +34,8 @@ Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabiliti
 | Fiducial (montaj) | önerilir | 3 adet, 1 mm bakır, 2 mm maske açıklığı | ✅ |
 | Courtyard çakışması | — | 0 | ✅ |
 | DRC | — | 0 ihlal | ✅ |
-| Bağlanmamış | 0 olmalı | **18** | ❌ Freerouting ile kapatılacak |
+| Bağlanmamış | 0 olmalı | 0 | ✅ |
+| İç katmanlar | — | Sinyal yok, In1 GND tek parça | ✅ |
 
 ## 3. Dosyalar (`fab/` klasörü)
 
@@ -72,9 +74,9 @@ JLC montajında dikkat edilecekler:
 4. **`FIRMWARE.md` Bölüm 7:** Firmware yükleme, motor parametreleri, hall öğrenme.
 5. Termal kamera veya termokupl ile 10 A sürekli yükte MOSFET ve şönt sıcaklığı.
 
-## 6. Kalan son adım: Freerouting
+## 6. Kartı yeniden yönlendirmek (Freerouting)
 
-Freerouting (açık kaynak autorouter) bu oturumda indirildi ve Maven Central SHA1'iyle doğrulandı (`b3623cb0…fee`). Çalıştırılması ise oturumun izin kuralı yüzünden yapılamadı. Kural eklendikten sonra:
+Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister) Maven Central'dan indirilip SHA1 ile doğrulanır (`b3623cb0…fee`). Yerleşim veya şema değişirse:
 
 ```bash
 cd hardware/sem-g4-driver/tools
@@ -82,6 +84,8 @@ cd hardware/sem-g4-driver/tools
 ```
 
 Bu komut kartı baştan üretir. Güç bakırı (faz poligonları, Kelvin bağlantıları, via'lar) kilitlenir, sinyallerin hepsini Freerouting çizer. Sonunda `docs/drc_report.txt` dosyasında "0 DRC violations" ve "0 unconnected pads" görülmeli.
+
+Akıştaki ayarlar (`autoroute_fr.py`): iç katmanlar "power" işaretlenir (Freerouting GND düzlemine sinyal çizmez), sinyal via'ları 0.65 mm ile çizilir (delik aralığı), oturum `ses_import.py` ile içeri alınır (KiCad 7 arayüzsüz içe aktaramıyor), kullanılmayan Kelvin uçları silinir. Freerouting tek yönlendirmede ~20 dakika sürer ve 0 eksik bağlantıya ulaşana kadar kendi içinde yeniden dener.
 
 ## 7. Yasal / kurumsal not
 
