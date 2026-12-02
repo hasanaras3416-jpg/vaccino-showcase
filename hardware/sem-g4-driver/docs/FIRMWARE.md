@@ -131,7 +131,7 @@ python3 ../sim/spice/run_spice.py   # SPICE testleri (ngspice)
 ```
 
 Yükleme yöntemleri:
-- **Sürücü:** ST-Link ile SWD konnektöründen, veya BOOT butonu basılıyken RESET'e basıp USB-C üzerinden DFU (`dfu-util -a 0 -s 0x08000000 -D build/sem_g4_driver.bin`).
+- **Sürücü:** ST-Link (V2/V3) ile 10 pinli SWD konnektöründen (`st-flash write build/sem_g4_driver.bin 0x08000000` veya STM32CubeProgrammer). rev 0.2'de USB yok; STM32'nin dahili bootloader'ı kartın UART pinlerini (PB10/PB11) desteklemediği için yükleme yalnızca SWD ile yapılır.
 - **Araç kartı:** ST-Link.
 
 ## 7. İlk çalıştırma (donanım geldiğinde)

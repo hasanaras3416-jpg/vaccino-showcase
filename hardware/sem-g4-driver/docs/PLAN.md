@@ -17,7 +17,7 @@
 | Kontrol | FOC (sensörlü: hall, sensörsüz: gözlemci) | ST MC SDK veya özel firmware |
 | PWM | 20–30 kHz, merkez hizalı | |
 | Verim hedefi | ≥ %98 (güç katı, tipik yük) | Shell Eco-marathon'da asıl metrik |
-| Haberleşme | CAN, USB-C, UART (Nextion/telemetri), I2C | |
+| Haberleşme | CAN, UART (araç STM32F / telemetri), I2C. Yükleme: SWD | rev 0.2'de USB kaldırıldı (maliyet, montaj) |
 | Kart | 140 × 100 mm, 4 katman, 1 oz dış / 1 oz iç bakır, ENIG | 2 oz dış bakırda JLCPCB en az 0.2 mm yol/aralık ister, MCU çevresi buna uymaz ([MANUFACTURING.md](MANUFACTURING.md)) |
 | Motor | 48 V, 1000 W, 450 dev/dk, 20 A nominal, 3 faz BLDC, diferansiyelle birleşik | 5 telli hall: +5 V, GND, HA, HB, HC |
 | Motor ölçümü (2026-12-01, hazır sürücüyle) | Boşta (aks bağlı değil) 1.5 A, fren diski %50 sıkılı 7 A, tam sıkılı en fazla 20 A | Takımın tahmini: yarışta nominal ~6 A. Kesin enerji haritası mekanik veriler (araç kütlesi, tekerlek, aktarma oranı) gelince çıkarılacak |
@@ -42,7 +42,7 @@ flowchart LR
   ES[ESTOP girişi<br/>fail-safe] --> AND
   AND --> DRV
   MOT -->|Hall + NTC| MCU
-  MCU --- IO[CAN · USB-C · UART · I2C · gaz/fren]
+  MCU --- IO[CAN · UART · I2C · gaz/fren]
 ```
 
 ### Neden bu parçalar?
@@ -116,10 +116,10 @@ flowchart LR
 | CAN RX / TX | PB5 / PB6 | FDCAN2 |
 | UART TX / RX | PB10 / PB11 | USART3 |
 | I2C SCL / SDA | PA15 / PB7 | I2C1 |
-| USB D– / D+ | PA11 / PA12 | USB FS |
+| (boş) | PA11 / PA12 | rev 0.2: USB kaldırıldı, bağlantısız |
 | SWD | PA13, PA14, PB3 (SWO), NRST | |
 | HSE 8 MHz | PF0 / PF1 | |
-| BOOT0 | PB8 | 10 k pull-down + DFU butonu |
+| BOOT0 | PB8 | 10 k pull-down (her zaman flash'tan açılır) |
 
 **Doğrulandı (rev 0.2):** Tablodaki 35 fonksiyonun hepsi ST'nin resmi [STM32_open_pin_data](https://github.com/STMicroelectronics/STM32_open_pin_data) verisinde (`STM32G474R(B-C-E)Tx.xml`) ilgili pinde mevcut. Firmware başlarken CubeMX `.ioc` dosyası yine de oluşturulmalı (saat ağacı ve DMA için).
 
@@ -167,7 +167,6 @@ Genel pasifler (0603 direnç ve kapasitör) herhangi bir X7R / %1 parça olabili
 - [x] BSC035N10NS5: KiCad resmi kütüphanesinin sembol ve footprint'i (TDSON-8-1) kullanıldı
 - [ ] WSLP2512 1 mΩ şönt: tedarik sırasında eşdeğeri seçilebilir (2512, 1 mΩ, ≥ 2 W)
 - [ ] EEU-FR2A221: stok ve ölçü (12.5 mm çap, 5 mm adım footprint). Eşdeğer 100 V / 220 µF low-ESR olabilir
-- [ ] USB-C HRO TYPE-C-31-M-12: sipariş edilen parçanın footprint ile eşleştiği kontrol edilmeli
 - [ ] Yarışma kitabı: gerilim sınırı, acil stop kontaktörü, sigorta ve joulemetre gereksinimleri
 
 ## 8. İlk enerji verme (bring-up) prosedürü
@@ -176,7 +175,7 @@ Genel pasifler (0603 direnç ve kapasitör) herhangi bir X7R / %1 parça olabili
 
 1. **Görsel kontrol:** Lehim köprüsü var mı, MOSFET'ler ve diyotların yönü doğru mu? +BATT ile GND arasında direnç ölçümü yapın (kısa devre olmamalı).
 2. **Yalnızca besleme zinciri:** Köprüdeki MOSFET'ler takılmadan veya gate dirençleri sökülmüşken 15 V verin, akım sınırı 100 mA. Kontrol edin: +12 V (TP), +5 V, +3V3. Ardından 24 V ve 48 V'ta aynı ölçümler.
-3. **MCU:** SWD veya USB DFU ile LED yakıp söndüren bir program yükleyin. USB enumerate oluyor mu? CAN loopback çalışıyor mu?
+3. **MCU:** SWD (ST-Link) ile LED yakıp söndüren bir program yükleyin. CAN loopback ve UART yankı (echo) çalışıyor mu?
 4. **Gate sinyalleri:** MOSFET'ler takılı değilken PWM çıkışlarını osiloskopla ölçün: dead-time doğru mu, HO–HS arasında 12 V var mı?
 5. **Köprü, düşük gerilim:** MOSFET'ler takılı, 12 V, akım sınırı 0.5 A, motor bağlı değil. Sabit duty cycle ile SW_x düğümlerini ölçün, çınlama ve sıçramayı kontrol edin.
 6. **Akım ölçümü kalibrasyonu:** Sıfır akımda ofseti okuyun. Bilinen bir yükle (güç direnci) kazancı doğrulayın.

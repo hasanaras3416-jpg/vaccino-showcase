@@ -10,7 +10,7 @@ Değerler `kicad/sem-g4-driver.kicad_pcb` dosyasından ölçüldü. Bileşen yü
 | `SEM-G4_envelope.stl` | Basitleştirilmiş montajlı kart zarfı: her bileşen gerçek konumunda kutu/silindir, M4 cıvata boşlukları dahil. Şase yerleşimi ve çakışma kontrolü için |
 | `SEM-G4_outline.dxf` | Kart dış hattı, delikler ve bileşen courtyard'ları (2B, 1:1 mm) |
 
-STL'nin orijini kartın sol alt köşesidir (aşağıdaki çizimde "alt kenar" USB tarafı). X sağa, Y güç kenarına doğru, Z yukarı. Z=0 PCB'nin alt yüzüdür. Yeniden üretmek için: `python3 tools/gen_envelope.py kicad/sem-g4-driver.kicad_pcb mech/SEM-G4_envelope.stl`
+STL'nin orijini kartın sol alt köşesidir (güç kenarının karşısındaki kenar). X sağa, Y güç kenarına doğru, Z yukarı. Z=0 PCB'nin alt yüzüdür. Yeniden üretmek için: `python3 tools/gen_envelope.py kicad/sem-g4-driver.kicad_pcb mech/SEM-G4_envelope.stl`
 
 ## 2. Boyutlar
 
@@ -25,7 +25,7 @@ STL'nin orijini kartın sol alt köşesidir (aşağıdaki çizimde "alt kenar" U
 
 ## 3. Montaj delikleri ve konnektör konumları
 
-Koordinatlar kartın **sol üst köşesinden** (güç kenarı üstte, USB altta), X sağa, Y aşağı, mm.
+Koordinatlar kartın **sol üst köşesinden** (güç kenarı üstte), X sağa, Y aşağı, mm.
 
 | Öğe | Konum (X, Y) | Not |
 |---|---|---|
@@ -36,8 +36,7 @@ Koordinatlar kartın **sol üst köşesinden** (güç kenarı üstte, USB altta)
 | BAT+ / BAT− (M4 pabuç) | (8, 13) / (8, 25) | Sol üst köşe, 4 mm² kablo |
 | PHASE A / B / C (M4 pabuç) | (27.5, 9) / (63.5, 9) / (99.5, 9) | Üst kenar boyunca, 4 mm² kablo |
 | Sinyal konnektörleri (JST-PH, dikey) | X 110–135, Y 46–92 | ESTOP, HALL, GAZ/FREN, CAN×2, UART, I2C. Kablolar yukarı çıkar |
-| USB-C | (85.5, 95.8), alt kenarda | Kutuda bu kenarda ~13 × 7 mm açıklık bırakın |
-| SWD (programlama) | (82.8, 77.4) | Kapak açılınca erişilebilir olmalı |
+| SWD (programlama, tek yükleme yolu) | (82.8, 77.4) | Kapak açılınca ST-Link kablosu takılabilmeli |
 | LED'ler PWR / RUN / FAULT | (36, 72) / (97.2, 77) / (97.2, 79) | Kapakta pencere veya ışık borusu önerilir |
 
 **Kablo payı:** Faz ve batarya kabloları üst kenardan çıkar. Pabuç ve kablo bükümü için üst kenarın önünde **en az 30 mm** boşluk bırakın. Faz kabloları ile hall/sinyal kabloları ayrı güzergâhtan gitmeli.
@@ -77,7 +76,6 @@ Elektrikli aracımızın şasesine bir motor sürücü kartı yerleştireceğiz.
    X sağa, Y aşağı): (4,36), (136,34), (4,96), (136,96). H2 bilerek 2 mm yukarıda.
 2. Açıklıklar: üst kenarda 5 adet M4 kablo pabucu (4 mm² kablo) için kablo çıkışı:
    BAT+ (8,13), BAT- (8,25), PHASE A/B/C (27.5,9), (63.5,9), (99.5,9).
-   Alt kenarda USB-C için 13 x 7 mm açıklık, merkez X=85.5.
    Sağ tarafta (X 110-135, Y 46-92) dikey JST-PH konnektörlerden kablolar yukarı çıkıyor:
    kapakta bu bölge için kablo geçişi.
 3. Üst kapakta MOSFET sırasının üzerinde (Y 0-30 bölgesi) havalandırma yarıkları ve

@@ -16,7 +16,7 @@
 | Silkscreen | Beyaz | Logolar ve etiketler 1.0 mm üstü yazı, 0.15 mm üstü çizgi |
 | Via | Kapalı (tented) | Kart ayarlarında açık |
 | Kenar | Düz kesim, panel gerekmez | 140×100 mm SMT montaj için yeterince büyük |
-| Empedans kontrolü | Gerekmez | USB 2.0 FS (12 Mbit/s) kısa iz |
+| Empedans kontrolü | Gerekmez | Yüksek hızlı hat yok (en hızlısı CAN 1 Mbit/s, UART 230 kbit/s) |
 
 Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabilities), [JLCPCB bakır kalınlığı](https://jlcpcb.com/help/article/jlcpcb-copper-weight), [silkscreen kuralları](https://jlcpcb.com/blog/pcb-silkscreen).
 
@@ -36,7 +36,6 @@ Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabiliti
 | DRC | — | 0 ihlal | ✅ |
 | Bağlanmamış | 0 olmalı | 0 | ✅ |
 | İç katmanlar | — | Sinyal yok, In1 GND tek parça | ✅ |
-| USB-C konumu | Ağız kart kenarında | Kenarda (fiş tam oturur) | ✅ |
 
 ## 3. Dosyalar (`fab/` klasörü)
 
@@ -50,12 +49,12 @@ Hepsi tek komutla yeniden üretilir: `tools/build.sh --fab`
 
 ## 4. Montaj stratejisi
 
-**SMT, fabrikada:** 194 SMD parça (MCU, sürücüler, MOSFET'ler, şöntler, pasifler, JST konnektörler hariç).
+**SMT, fabrikada (tek yüz):** 188 SMD parça (MCU, sürücüler, MOSFET'ler, şöntler, pasifler, JST konnektörler hariç).
 
 **Elle lehimlenecek (THT):** 4× 220 µF elektrolitik, JST-PH konnektörleri (JLC'de THT montaj da seçilebilir), SWD header, M4 cıvatalı pabuçlar (lehim yok, cıvata + somun).
 
 JLC montajında dikkat edilecekler:
-1. **Dönüş açıları:** JLC'nin kütüphanesi bazı footprint'leri KiCad'den farklı açıyla tanımlar. Sipariş ekranındaki 3B önizlemede özellikle şunları kontrol edin: SOT-23 / SOT-23-5 / SOT-23-6, SOIC-8 (LM5109, TJA1051), TDSON-8 (MOSFET), HSOP-8 (LM5164), LQFP-64, USB-C ve LED'ler. Pin-1 işareti ile footprint'in pin-1'i eşleşmeli. Yanlışsa CPL'de açıyı 90/180° düzeltin.
+1. **Dönüş açıları:** JLC'nin kütüphanesi bazı footprint'leri KiCad'den farklı açıyla tanımlar. Sipariş ekranındaki 3B önizlemede özellikle şunları kontrol edin: SOT-23 / SOT-23-5 / SOT-23-6, SOIC-8 (LM5109, TJA1051), TDSON-8 (MOSFET), HSOP-8 (LM5164), LQFP-64 ve LED'ler. Pin-1 işareti ile footprint'in pin-1'i eşleşmeli. Yanlışsa CPL'de açıyı 90/180° düzeltin.
 2. **Basic / Extended parçalar:** 0603 dirençler ve kondansatörler "basic" seçilirse kurulum ücreti düşer. MCU, sürücüler ve MOSFET'ler "extended" olacak.
 3. **Stok:** BSC035N10NS5, LM5109B, LM5164 ve STM32G474RET6 stokta değilse eşdeğerleri:
 
