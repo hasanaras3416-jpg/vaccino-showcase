@@ -617,10 +617,11 @@ try{
  }
  registerMaterials();
  const cadUrl=new URL('../assets/vehicle/vaccino_v31.glb',import.meta.url);cadUrl.search=new URL(import.meta.url).search;
+ vehicleRoot.visible=false;   // eski temsili araç hiç görünmesin: CAD yüklenene (ya da yüklenemeyene) kadar sahne boş bekler
  loadCadVehicle(T,{url:cadUrl.href,frame,wheels,rollers,partGroups:{...partGroups,diff:diffGroup},keep:[hubMotor]}).then(()=>{
   vehicleRoot.updateMatrixWorld(true);fitBounds();renderWidth=0;registerMaterials();updateHighlight();
-  document.body.dataset.vehicleModel='cad';draw=true;
- }).catch(error=>{console.warn('Vaccino CAD modeli yüklenemedi, temsili model gösteriliyor.',error);});
+  vehicleRoot.visible=true;document.body.dataset.vehicleModel='cad';draw=true;
+ }).catch(error=>{vehicleRoot.visible=true;draw=true;console.warn('Vaccino CAD modeli yüklenemedi, temsili model gösteriliyor.',error);});
  let focusContext=null,focusIds=new Set(),isolation=true;
  function owner(mesh,variant){
   for(let node=mesh;node;node=node.parent){
