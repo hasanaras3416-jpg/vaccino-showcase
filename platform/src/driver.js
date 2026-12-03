@@ -1,7 +1,7 @@
 const equipment = {
-  helmet: { node: 'FocusHelmet', radius: .19, azimuth: -.18, copy: 'Tam yüz yarış kaskı ve koyu vizör.' },
-  suit: { node: 'FocusSuit', radius: .34, azimuth: .12, copy: 'Mat siyah kumaş, antrasit paneller ve göğüste Vaccino V.' },
-  glove: { node: 'FocusGlove', radius: .16, azimuth: .72, copy: 'Sol yarış eldiveninin manşeti ve parmak yapısı.' }
+  helmet: { node: 'FocusHelmet', radius: .19, azimuth: -.42, copy: 'Tam yüz yarış kaskı, füme vizör ve şampanya şerit.' },
+  suit: { node: 'FocusSuit', radius: .42, azimuth: .78, copy: 'Mat siyah tulum, antrasit paneller, göğüste Vaccino V ve 5 noktalı kemer.' },
+  glove: { node: 'FocusGlove', radius: .2, azimuth: .95, copy: 'Simitteki sol yarış eldiveni.' }
 };
 
 function addStudio(T, renderer, scene) {
@@ -90,8 +90,8 @@ export function initializeDriver() {
     return {
       target: bounds.getCenter(new T.Vector3()),
       distance: Math.max(verticalDistance, safeDistance(orbitClearance)),
-      azimuth: -.26,
-      elevation: .085
+      azimuth: .78,   // 3/4 yan: simit yüzü ve göğsü kapatmaz
+      elevation: .14
     };
   }
 

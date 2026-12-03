@@ -15,7 +15,7 @@ const {mechanical, electrical} = record.presentation.systems;
 const systems = {mechanical, electrical};
 const software = record.presentation.software;
 const drivetrainData=record.presentation.drivetrain;
-if(!drivetrainData?.variants?.central||!drivetrainData?.variants?.hub){
+if(!drivetrainData?.variants?.central){
   throw new Error('Vaccino veri sürümü uyuşmuyor: aktarma mimarileri bulunamadı. Sayfayı yenileyin.');
 }
 // All route data must come from the same revision as the JavaScript modules.
@@ -173,7 +173,7 @@ function drivetrainBrief(variant){
 function syncDrivetrainPanel(){
   const variant=activeDrivetrain();
   const pending=vehicleApi?.drivetrainTransitioning()??false;
-  $('drivetrain-selector').hidden=!variant;
+  $('drivetrain-selector').hidden=!variant||Object.keys(drivetrainData.variants).length<2;   // tek mimari: seçici gizli
   $('drivetrain-options').querySelectorAll('input').forEach(input=>{
     input.checked=input.value===state.drivetrain;
     input.disabled=!inspectPart;
