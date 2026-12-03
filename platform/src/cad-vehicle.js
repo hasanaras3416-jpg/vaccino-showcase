@@ -38,24 +38,29 @@ function pick(M, group, name){
 
 // GLB boyutu için normaller dosyada yok: 32°'den keskin kenarları koruyan yumuşatılmış normaller burada hesaplanır.
 function creased(T, geometry, angle=32){
-  const g=geometry.index?geometry.toNonIndexed():geometry;
-  const pos=g.attributes.position, n=pos.count, cos=Math.cos(angle*Math.PI/180);
-  const face=new Float32Array(n*3), a=new T.Vector3(), b=new T.Vector3(), c=new T.Vector3();
-  for(let i=0;i<n;i+=3){
-    a.fromBufferAttribute(pos,i);b.fromBufferAttribute(pos,i+1);c.fromBufferAttribute(pos,i+2);
-    c.sub(b);a.sub(b);c.cross(a).normalize();
-    for(let k=0;k<3;k++){face[(i+k)*3]=c.x;face[(i+k)*3+1]=c.y;face[(i+k)*3+2]=c.z;}
+  // İndeksli geometride köşe başına komşu yüz listesi (CSR) kurulur; her üçgen köşesine, normali o üçgeninkiyle
+  // açı eşiğinin altında kalan komşu yüzlerin ortalaması yazılır. Dizgi anahtar yok: telefonda da hızlı.
+  if(!geometry.index){geometry.computeVertexNormals();return geometry;}
+  const idx=geometry.index.array, pos=geometry.attributes.position, nv=pos.count, nt=idx.length/3, cos=Math.cos(angle*Math.PI/180);
+  const P=new Float32Array(nv*3);for(let i=0;i<nv;i++){P[i*3]=pos.getX(i);P[i*3+1]=pos.getY(i);P[i*3+2]=pos.getZ(i);}
+  const F=new Float32Array(nt*3);
+  for(let t=0;t<nt;t++){
+    const a=idx[t*3]*3,b=idx[t*3+1]*3,c=idx[t*3+2]*3;
+    const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+    let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1;F[t*3]=x/l;F[t*3+1]=y/l;F[t*3+2]=z/l;
   }
-  const key=i=>`${pos.getX(i).toFixed(5)},${pos.getY(i).toFixed(5)},${pos.getZ(i).toFixed(5)}`;
-  const buckets=new Map();
-  for(let i=0;i<n;i++){const k=key(i);let l=buckets.get(k);if(!l)buckets.set(k,l=[]);l.push(i);}
-  const out=new Float32Array(n*3);
-  for(const list of buckets.values())for(const i of list){
-    let x=0,y=0,z=0;
-    for(const j of list){const d=face[i*3]*face[j*3]+face[i*3+1]*face[j*3+1]+face[i*3+2]*face[j*3+2];if(d>=cos){x+=face[j*3];y+=face[j*3+1];z+=face[j*3+2];}}
-    const l=Math.hypot(x,y,z)||1;out[i*3]=x/l;out[i*3+1]=y/l;out[i*3+2]=z/l;
+  const deg=new Uint32Array(nv+1);for(let k=0;k<idx.length;k++)deg[idx[k]+1]++;
+  for(let i=0;i<nv;i++)deg[i+1]+=deg[i];
+  const fill=deg.slice(0,nv), inc=new Uint32Array(idx.length);for(let k=0;k<idx.length;k++)inc[fill[idx[k]]++]=(k/3)|0;
+  const N=new Float32Array(idx.length*3), O=new Float32Array(idx.length*3);
+  for(let k=0;k<idx.length;k++){
+    const v=idx[k], t=(k/3)|0, fx=F[t*3], fy=F[t*3+1], fz=F[t*3+2];let x=0,y=0,z=0;
+    for(let j=deg[v];j<deg[v+1];j++){const s=inc[j]*3;if(fx*F[s]+fy*F[s+1]+fz*F[s+2]>=cos){x+=F[s];y+=F[s+1];z+=F[s+2];}}
+    const l=Math.hypot(x,y,z)||1;N[k*3]=x/l;N[k*3+1]=y/l;N[k*3+2]=z/l;
+    O[k*3]=P[v*3];O[k*3+1]=P[v*3+1];O[k*3+2]=P[v*3+2];
   }
-  g.setAttribute('normal',new T.BufferAttribute(out,3));
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(O,3));g.setAttribute('normal',new T.BufferAttribute(N,3));
   return g;
 }
 
