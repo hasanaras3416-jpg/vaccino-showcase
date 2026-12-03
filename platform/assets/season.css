@@ -1,0 +1,76 @@
+/* Vaccino 2027 sezon paketi ve yarışma kartları (season-cards.js). Tek cesur öğe: holografik folyo kenar. */
+.season{--foil:conic-gradient(from 210deg at 30% 40%,#cbb98b,#e8dcc0 14%,#bcd4dc 30%,#cbbfe6 46%,#f1e7cf 60%,#9fb7c4 76%,#cbb98b);
+  --card:#15181b;--ink:#f5f2ed;--soft:rgba(245,242,237,.62);--gold:#cbb98b;
+  display:grid;justify-items:center;gap:18px;padding:96px 16px 56px;margin:0 0 40px;border-radius:18px;
+  background:radial-gradient(120% 80% at 50% 0%,#20242a 0%,#0f1113 62%)}
+.season-stage{position:relative;width:min(360px,86vw);aspect-ratio:3/4.3;display:grid;place-items:center;touch-action:pan-y}
+.season-count{position:absolute;top:-10px;left:50%;transform:translate(-50%,-100%);margin:0;font-size:clamp(2.4rem,6vw,3.4rem);font-weight:300;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.season-count.is-final{font-size:1.05rem;font-weight:500;letter-spacing:.02em}
+.season-help{margin:0;color:var(--soft);font-size:.92rem;text-align:center}
+.season-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.season-btn{font:inherit;font-size:.9rem;padding:10px 18px;border-radius:999px;border:1px solid rgba(245,242,237,.22);background:transparent;color:var(--ink);cursor:pointer}
+.season-btn:hover{border-color:var(--gold)}
+.season-primary{background:var(--gold);color:#121416;border-color:var(--gold);font-weight:600}
+.season-btn:focus-visible,.season-pack:focus-visible,.season-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* paket */
+.season-pack{position:absolute;inset:0;border-radius:20px;background:var(--foil);box-shadow:0 30px 60px rgba(0,0,0,.45);cursor:grab;overflow:hidden;user-select:none}
+.season-pack::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 18px,rgba(255,255,255,.16) 18px 20px);mix-blend-mode:overlay}
+.season-pack-strip{position:absolute;left:0;right:0;top:0;height:13%;background:linear-gradient(#ffffff55,#ffffff11);border-bottom:2px dashed rgba(20,22,25,.35);z-index:2;transition:transform .7s cubic-bezier(.6,-.1,.3,1),opacity .7s}
+.season-pack-face{position:absolute;inset:13% 0 0;display:grid;align-content:end;gap:6px;padding:26px;color:#15181b;z-index:1}
+.season-pack-year{font-size:clamp(4rem,13vw,5.6rem);font-weight:800;letter-spacing:-.06em;line-height:.85}
+.season-pack-title{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+.season-pack-team{font-size:.9rem}
+.season-pack-count{position:absolute;right:22px;bottom:24px;font-size:.85rem;font-weight:600}
+.season-pack.is-open .season-pack-strip{transform:translate(110%,-40%) rotate(14deg);opacity:0}
+.season-pack.is-open .season-pack-face{animation:sc-pack-out .7s .25s forwards}
+@keyframes sc-pack-out{to{transform:translateY(18%) scale(.96);opacity:0}}
+
+/* deste */
+.season-deck{position:absolute;inset:0;perspective:1400px}
+.season-card{position:absolute;inset:0;border-radius:20px;transform-origin:50% 90%;
+  transform:translate(calc(var(--d,0)*16px),calc(var(--d,0)*-10px)) scale(calc(1 - var(--d,0)*.045)) rotate(calc(var(--d,0)*2.5deg));
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s;cursor:pointer;outline:none}
+.season-card.is-gone{transform:translate(-125%,6%) rotate(-14deg);opacity:0;pointer-events:none}
+.season-card:not(.is-active){pointer-events:none}
+.sc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.season-card.is-flipped .sc-inner{transform:rotateY(180deg)}
+.sc-face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;overflow:hidden;background:var(--card);color:var(--ink);
+  box-shadow:0 28px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(245,242,237,.08)}
+.sc-front{display:grid;grid-template-columns:1fr 46px}
+.sc-spine{background:var(--foil);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:16px 0;color:#15181b;writing-mode:vertical-rl}
+.sc-spine-brand{font-weight:800;letter-spacing:.08em;font-size:.82rem}
+.sc-spine-no{font-weight:600;font-size:.8rem}
+.sc-body{display:flex;flex-direction:column;padding:26px 22px 20px;min-width:0}
+.sc-logo{height:34px;width:auto;align-self:flex-start;object-fit:contain;filter:grayscale(.15)}
+.sc-mark{font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1}
+.sc-title{margin:auto 0 4px;font-size:clamp(2rem,7.4vw,2.6rem);line-height:.98;letter-spacing:-.045em;font-weight:700;overflow-wrap:anywhere}
+.sc-sub{margin:0 0 18px;color:var(--soft);font-size:.92rem}
+.sc-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:0;padding-top:14px;border-top:1px solid rgba(245,242,237,.14)}
+.sc-stats dt{font-size:.72rem;color:var(--soft)}
+.sc-stats dd{margin:2px 0 0;font-size:1.15rem;font-weight:650;letter-spacing:-.02em}
+.sc-hint{margin:16px 0 0;font-size:.76rem;color:var(--soft)}
+.sc-back{transform:rotateY(180deg);padding:24px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;
+  background:linear-gradient(160deg,#1a1e22,#121518);border:1px solid transparent;background-clip:padding-box}
+.sc-back-title{margin:0;font-size:1.35rem;letter-spacing:-.03em}
+.sc-facts{margin:0;display:grid;gap:4px}
+.sc-facts dt{font-size:.74rem;color:var(--gold);margin-top:8px}
+.sc-facts dd{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.sc-link{margin-top:auto;align-self:flex-start;color:var(--gold);font-size:.9rem;text-decoration:none;border-bottom:1px solid rgba(203,185,139,.5)}
+.sc-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* sezon kartı: folyo yüz + parıltı */
+.season-card.is-final .sc-front{grid-template-columns:1fr 46px}
+.season-card.is-final .sc-body{background:linear-gradient(155deg,rgba(203,185,139,.18),transparent 55%),var(--card)}
+.season-card.is-final .sc-stats{grid-template-columns:1fr 1fr}
+.sc-sparkles{position:absolute;inset:-18px;pointer-events:none}
+.sc-sparkles i{position:absolute;width:18px;height:18px;opacity:0;background:radial-gradient(circle,#fff 0 18%,transparent 19%),conic-gradient(from 45deg,transparent 0 20%,#fff8e6 22% 28%,transparent 30% 45%,#fff8e6 47% 53%,transparent 55% 70%,#fff8e6 72% 78%,transparent 80%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.season-card.is-final.is-active .sc-sparkles i{animation:sc-spark 2.6s ease-in-out infinite}
+.sc-sparkles i:nth-child(1){left:-2%;top:12%}.sc-sparkles i:nth-child(2){right:4%;top:-1%;animation-delay:.4s!important;transform:scale(1.4)}
+.sc-sparkles i:nth-child(3){right:-3%;top:46%;animation-delay:.9s!important}.sc-sparkles i:nth-child(4){left:8%;bottom:-2%;animation-delay:1.3s!important;transform:scale(1.3)}
+.sc-sparkles i:nth-child(5){right:18%;bottom:6%;animation-delay:1.8s!important}.sc-sparkles i:nth-child(6){left:40%;top:-3%;animation-delay:2.1s!important;transform:scale(.8)}
+.sc-sparkles i:nth-child(7){left:-4%;top:64%;animation-delay:.6s!important;transform:scale(.9)}
+@keyframes sc-spark{0%,100%{opacity:0;scale:.4}45%{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){
+  .season-card,.sc-inner,.season-pack-strip{transition:none}.season-pack.is-open .season-pack-face{animation:none}
+  .season-card.is-final.is-active .sc-sparkles i{animation:none;opacity:.8}}
+@media (max-width:600px){.season{padding:52px 12px 40px;border-radius:12px}}

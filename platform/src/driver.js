@@ -1,7 +1,7 @@
 const equipment = {
-  helmet: { node: 'FocusHelmet', radius: .19, azimuth: -.42, copy: 'Tam yüz yarış kaskı, füme vizör ve şampanya şerit.' },
-  suit: { node: 'FocusSuit', radius: .42, azimuth: .78, copy: 'Mat siyah tulum, antrasit paneller, göğüste Vaccino V ve 5 noktalı kemer.' },
-  glove: { node: 'FocusGlove', radius: .2, azimuth: .95, copy: 'Simitteki sol yarış eldiveni.' }
+  helmet: { node: 'FocusHelmet', radius: .19, azimuth: -.42, copy: 'Tam yüz yarış kaskı, füme vizör ve şampanya şerit.', urun: {ad: 'Sparco Air Pro RF-5W', std: 'Snell SA2020 · FIA 8859-2015', link: 'https://www.sparcousa.com/air-pro-rf-5w-2'} },
+  suit: { node: 'FocusSuit', radius: .42, azimuth: .78, copy: 'Mat siyah tulum, antrasit paneller, göğüste Vaccino V ve 5 noktalı kemer.', urun: {ad: 'OMP One-S (siyah)', std: 'FIA 8856-2018', link: 'https://en.oreca-store.com/omp-one-s-fia-8856-2018-suit-black.html'} },
+  glove: { node: 'FocusGlove', radius: .2, azimuth: .95, copy: 'Simitteki sol yarış eldiveni.', urun: {ad: 'Sparco Arrow+', std: 'FIA 8856-2018', link: 'https://www.sparcousa.com/arrow-2'} }
 };
 
 function addStudio(T, renderer, scene) {
@@ -59,6 +59,19 @@ export function initializeDriver() {
   const status = document.getElementById('driver-render-status');
   const controls = document.getElementById('driver-view-controls');
   const note = document.getElementById('driver-item-text');
+  // Önerilen ürün kartı: Shell Eco-marathon 2027 Bölüm I, Madde 21–22 ve Ek 2'deki 'önerilen' standartlara uyan ürünler
+  const urunKart = document.createElement('div'); urunKart.className = 'driver-product'; urunKart.hidden = true;
+  note.after(urunKart);
+  function urunGoster(id) {
+    const u = id && equipment[id].urun;
+    urunKart.hidden = !u; urunKart.replaceChildren();
+    if (!u) return;
+    const e = document.createElement('span'); e.className = 'driver-product-eyebrow'; e.textContent = 'ÖNERİLEN ÜRÜN';
+    const ad = document.createElement('strong'); ad.textContent = u.ad;
+    const std = document.createElement('span'); std.className = 'driver-product-std'; std.textContent = u.std + ' · Ek 2 önerilen standart';
+    const a = document.createElement('a'); a.href = u.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ürün sayfası ↗';
+    urunKart.append(e, ad, std, a);
+  }
   const buttons = [...document.querySelectorAll('[data-driver-focus]')];
   const zoomButtons = [...controls.querySelectorAll('[data-driver-zoom]')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -145,6 +158,7 @@ export function initializeDriver() {
     selected = id;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.driverFocus === id));
     note.textContent = id ? equipment[id].copy : 'Yakından incelemek için bir ekipman seçin.';
+    urunGoster(id);
     if (!pose) return;
     const goal = equipmentView(id);
     if (animate && !reduceMotion.matches) {

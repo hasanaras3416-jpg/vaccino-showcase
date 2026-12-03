@@ -42,6 +42,13 @@ The team captain approved publishing the real CAD as a **simplified visual GLB**
 - Frame: metres, forward −X, up +Y, right −Z, ground y=0; axles x=−1.0/+1.0, half track 0.505, tyre radius 0.279.
 - Normals are computed in the browser with a 32° crease angle; brake lines carry front (blue) / rear (copper) circuit colours.
 
+## Motion, flows and season cards (2026-12-03)
+- `vehicle-kinematics.js` + `assets/vehicle/kinematik.json` (from `araclar/site_kinematik.py`): suspension travel and steering on Canlandır, using the CAD solver's per-corner transforms (bilinear in travel × rack). Shown on 3B Model and Mekanik › Süspansiyon.
+- `flow-lines.js` + `assets/vehicle/hatlar.json` (from `araclar/site_hatlar.py`): brake flow follows the real CAD brake lines (rear trunk under the cabin floor, Rev D); electrical harness (pre-design) and flow toggle on Elektrik.
+- `electrical-schematic.js`: animated 2D power/data schematic below the Elektrik viewer.
+- `season-cards.js` + `assets/season.css`: competition card pack on Takım › Yarışma hedefleri (tear the pack, countdown stack, flip for details).
+- Driver Studio product suggestions follow Bölüm I Madde 21–22 and Ek 2 'recommended' standards; links are retailer/manufacturer pages and must be re-checked before purchase.
+
 ## Technical factual boundaries
 - **Decided:** 48 V 1000 W motor with integrated reduction and differential, two jointed half shafts. No belt, no clutch. The hub-motor option was removed from the site and part library on 2026-12-03 (the drivetrain selector hides itself with a single variant).
 - Historical concept A: one hub motor within the **right rear wheel**, with the left rear wheel free. The visualization uses a translucent right wheel and an illustrative battery reserve near the former differential. The hub, mount compatibility, battery clearance, weight distribution, wiring and service access await engineering verification.

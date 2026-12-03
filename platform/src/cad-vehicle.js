@@ -77,6 +77,7 @@ export async function loadCadVehicle(T, {url, frame, wheels, rollers, partGroups
   root.traverse(o=>{if(o.name&&(partGroups[o.name]||CORNERS[o.name])&&!groups.has(o.name))groups.set(o.name,o);});
   const added=[];
   for(const [id,node] of groups){
+    node.traverse(o=>{if(o!==node&&o.name)o.userData.cadNode=true;});
     node.traverse(o=>{
       if(!o.isMesh)return;
       let name='';for(let p=o;p&&p!==node;p=p.parent)if(p.name){name=p.name;break;}
