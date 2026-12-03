@@ -90,7 +90,9 @@ export async function loadCadVehicle(T, {url, frame, wheels, rollers, partGroups
       const roller=rollers.find(r=>r.rear===c.rear&&r.right===c.right);
       if(!roller)continue;
       roller.wheel.position.set(c.rear?cadLayout.rearX:cadLayout.frontX,cadLayout.centerY,(c.right?-1:1)*cadLayout.halfTrack);
-      node.position.set(0,0,0);roller.wheel.add(node);added.push(node);
+      // Düğümün kendi dönüşümü (nicemleme ölçek/öteleme) korunur: teker geometrisi teker merkezine göre yereldir.
+      node.updateWorldMatrix(true,false);const w=node.matrixWorld.clone();node.removeFromParent();
+      node.matrix.copy(w);node.matrix.decompose(node.position,node.quaternion,node.scale);roller.wheel.add(node);added.push(node);
     }else{
       const parent=partGroups[id];
       parent.updateWorldMatrix(true,false);

@@ -30,10 +30,9 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 
 ## Driver Studio asset
 
-- The base is [tevy Pit Crew Member v1, LOD0](https://tevy.dev/models/pit-crew) ([original GLB](https://tevy.dev/models/pit-crew/v1/lod0.glb)), published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). CC0 permits display, modification and redistribution of the base asset with no attribution requirement. The supplied Shell logo and the Vaccino identity have separate trademark rights. The concept artwork carries no endorsement claim.
-- The repackaged `platform/assets/driver/pilot.glb` is a self-contained static pose with 27,999 triangles. It preserves the baked normal map, adds matte black and charcoal with a champagne V and the supplied Shell mark in the suit texture, and uses an adjusted roughness map. The embedded JPEG maps are 2048 px (base color), 1024 px (normal) and 512 px (roughness). No animation, skinning, texture transcoder or network dependency is required at runtime.
-- For a replacement GLB, export a standing pilot facing +Z with +Y up and feet at ground level. Set three named empty nodes in the desired camera target positions: `FocusHelmet`, `FocusSuit`, and `FocusGlove`. Review their close-up distances and camera angles in `platform/src/driver.js`.
-- The lazy GLB loader is the MIT-licensed GLTFLoader and BufferGeometryUtils from [Three.js 0.160.1](https://github.com/mrdoob/three.js/tree/r160), bundled against the application's existing Three.js global. The loader and GLB share the app release query. Automatic pixel density follows the vehicle policy of 1× at 700 px and below, capped at 1.35× above it.
+- `platform/assets/driver/pilot.glb` is the team's own 174 cm driver model (Vaccino driver model, Mileage pose with hands on the wheel), seated in the real Vaccino seat with the 5-point harness, harness bar and steering wheel taken from the CAD assembly.
+- Built in Blender (bpy via `cad run`) by `araclar/studyo/studyo_blender.py` in the engineering repository: studio materials (matte black suit, anthracite panels, gloss white helmet with champagne stripe, smoked visor), angle-based smooth shading, and the camera nodes `FocusHelmet`, `FocusSuit`, `FocusGlove`. Frame: metres, +Y up, +Z forward, lowest point at y=0.
+- The previous CC0 pit-crew pilot was replaced on 2026-12-03.
 
 ## CAD vehicle (approved 2026-12-03)
 The team captain approved publishing the real CAD as a **simplified visual GLB** (no STEP/STL). Regenerate it from the engineering repository:
@@ -44,7 +43,7 @@ The team captain approved publishing the real CAD as a **simplified visual GLB**
 - Normals are computed in the browser with a 32° crease angle; brake lines carry front (blue) / rear (copper) circuit colours.
 
 ## Technical factual boundaries
-- **Decided:** 48 V 1000 W motor with integrated reduction and differential, two jointed half shafts. No belt, no clutch.
+- **Decided:** 48 V 1000 W motor with integrated reduction and differential, two jointed half shafts. No belt, no clutch. The hub-motor option was removed from the site and part library on 2026-12-03 (the drivetrain selector hides itself with a single variant).
 - Historical concept A: one hub motor within the **right rear wheel**, with the left rear wheel free. The visualization uses a translucent right wheel and an illustrative battery reserve near the former differential. The hub, mount compatibility, battery clearance, weight distribution, wiring and service access await engineering verification.
 - Historical concept B: central BLDC, belt/pulley, differential and axle shafts to both rear wheels. The configurator reuses this geometry, the existing battery reserve and the coupled/coasting demonstration. Both configurations and transitions illustrate architecture only. Any efficiency and dynamics differences require validation.
 - Older two-hub sketch is historical, not approved alternative A.
