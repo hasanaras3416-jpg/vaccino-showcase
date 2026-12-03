@@ -17,7 +17,7 @@
   // Relative imports resolve to these exact URLs, including transitive and dynamic imports.
   // Keep one version for the whole graph so store.js has a single module instance.
   const modules=[
-    'animation-state.js','body-shell.js','camera-motion.js','driver.js',
+    'animation-state.js','body-shell.js','cad-vehicle.js','camera-motion.js','driver.js',
     'drivetrain-configurator.js','experience-ui.js','experience-world.js',
     'interactive-upgrades.js','inventory-store.js','inventory-ui.js',
     'mechanical-details.js','presentation.js','season.js','simulation-engine.js',

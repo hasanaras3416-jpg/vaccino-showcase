@@ -1,7 +1,7 @@
 {
-  "revision": "R01",
-  "date": "2026-11-17",
-  "source": "Vaccino_ATLAS_Web_Sitesi_ve_3B_Model_Promptu.md",
+  "revision": "R02",
+  "date": "2026-12-03",
+  "source": "Vaccino v3.1 CAD (takım mekanik/elektronik depoları)",
   "inventory": [
     {
       "name": "Sensör envanteri",
@@ -377,69 +377,59 @@
   "decisions": [
     {
       "team": "Mekanik",
-      "title": "Tek motorlu aktarma",
-      "status": "Tasarım yönü",
-      "reason": "Tek şasi içi BLDC, redüksiyon, kapalı gövdeli açık diferansiyel, iki mafsallı yarım aks ve arka çift salıncak. Güncel CAD adayı.",
-      "next": "Kasnak oranı, aks boy değişimi ve mafsal açıları kontrol edilecek.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Tek motorun gücü iki arka tekerleğe aktarılacak. Mevcut araç bu tasarım yönünü gösteriyor.",
-      "nextSimple": "Parçaların ölçüleri, bağlantıları ve hareket sırasında birbirine yaklaşması kontrol edilecek."
+      "title": "Kaynaklı alüminyum boru kafes",
+      "status": "Tasarım tamamlandı",
+      "reason": "Ø30×2 6061-T6, 105 boru, dört köşe süspansiyon kulakları. FEM ile kural yükleri kontrol edildi.",
+      "next": "Kaynak yöntemi (AC TIG) ve fikstür; deneme düğümleriyle kaynakçı yeterliği."
     },
     {
       "team": "Mekanik",
-      "title": "Motor mili üzerinde ayırıcı",
-      "status": "Aday",
-      "reason": "İlk prototip için sabit bağlantı ve ayırıcı rezervi önerilir. Kayar manşon veya tek yönlü kavrama kararı açık. Görsel kayar manşon prensibini gösterir.",
-      "next": "Sıfır torkta kavrama, devir farkı ve fiziksel konum geri bildirimi tezgâhta sınanacak.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Motor ile tekerleklerin bağlantısını açabilecek bir mekanizma değerlendiriliyor. İlk araçta bu özelliğin kullanılıp kullanılmayacağı henüz açık.",
-      "nextSimple": "Bağlantının açılması ve yeniden birleşmesi kontrollü tezgâh koşullarında sınanacak."
+      "title": "Diferansiyelli motor + iki mafsallı aks",
+      "status": "Karar verildi",
+      "reason": "Kayışsız, simetrik çekiş; motor yaylanmayan kütleye eklenmez.",
+      "next": "Süzülme kaybının ölçülmesi; ayırıcı ihtiyacının yeniden değerlendirilmesi."
+    },
+    {
+      "team": "Mekanik",
+      "title": "Dört köşe çift salıncak",
+      "status": "Tasarım tamamlandı",
+      "reason": "Kamber ve bump steer kontrolü, ortak parça kullanımı.",
+      "next": "Fiziksel hareket ve boşluk kontrolü."
+    },
+    {
+      "team": "Mekanik",
+      "title": "İki devreli fren + motorlu ikinci ana merkez",
+      "status": "Tasarım tamamlandı",
+      "reason": "Pedal rijit bağlı kalır, otonom fren ayrı ana merkezle; mekik valflerle birleşir.",
+      "next": "Mekik valf düzeni için organizatörden yazılı onay."
     },
     {
       "team": "Elektrik",
-      "title": "48 V BLDC motor",
-      "status": "Aday",
-      "reason": "800 W ve 1000 W adayları; 1000 W ilk inceleme adayı. Nihai model seçilmedi.",
-      "next": "Tork-devir, redüksiyon, faz akımı ve sıcaklık sınırları ölçülecek.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Motor seçimi kesinleşmedi. Adaylar aracın ihtiyacına ve test sonuçlarına göre karşılaştırılacak.",
-      "nextSimple": "Güç ihtiyacı, ısınma ve uygun aktarım düzeni ölçülerek kontrol edilecek."
+      "title": "15s3p LFP batarya",
+      "status": "Tasarım tamamlandı",
+      "reason": "48 V nominal, 864 Wh; kural 57 sınırlarının içinde.",
+      "next": "Hücre datasheet'i ve BMS seçimi."
     },
     {
       "team": "Elektrik",
-      "title": "{{battery.series}}S{{battery.parallel}}P LiFePO₄ batarya",
-      "status": "Tasarım yönü",
-      "reason": "{{battery.nominalV}} V nominal, {{battery.capacityAh}} Ah hedef; {{battery.cellCount}} hücre varsayımı. Hücre başına {{battery.cellFullV}} V ile tam dolu {{battery.fullV}} V hesaplanır. Tepe akım hücre/BMS/süre ile doğrulanmadı.",
-      "next": "Hücre, BMS, süre, paket taşıyıcısı ve koruma tasarımı doğrulanacak.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Araca enerji sağlayacak paketin yerleşimi ve korumaları tasarlanıyor. Hücreler ve koruma elektroniği henüz seçilmedi.",
-      "nextSimple": "Paket, korumalar ve bağlantılar seçildikten sonra kontrollü ölçümler yapılacak."
+      "title": "SEM-G4 motor sürücü",
+      "status": "Üretime hazır",
+      "reason": "Verim ölçümü ve otonom bilgisayara doğrudan bağlantı için takım tasarımı.",
+      "next": "5 prototip, akım sınırlı tezgâh testi."
     },
     {
       "team": "Elektrik",
-      "title": "Motor sürücüsü ve araç kontrolü",
-      "status": "Test bekliyor",
-      "reason": "Üç yarım köprü, altı MOSFET; STM32G4 ve DRV8353RS aday. İkinci STM32G4 için araç kontrolü ve CAN görevi öneriliyor. SEM PCB maskesi kaydı: güncel resmî kural maddesi/sürümü bekliyor.",
-      "next": "Donanımsal PWM kesme; faz akımı, bara ve sıcaklık için akım sınırlı tezgâh testi.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Motoru yönetecek elektronik kart ve araçla haberleşmesi için bir mimari öneriliyor. Bileşenler tezgâh testi bekliyor.",
-      "nextSimple": "Kartın gücü güvenli biçimde kesmesi ve aşırı ısınma gibi durumları algılaması sınanacak."
+      "title": "7\" Nextion gösterge",
+      "status": "Taslak",
+      "reason": "Sürücü tek ekrandan hız, enerji ve sistem durumunu izler.",
+      "next": "Ekran modeli ve araç kartı yazılımı."
     },
     {
       "team": "Yazılım",
-      "title": "CARLA → gerçek araç hattı",
+      "title": "Jetson AGX Orin + ZED 2i + Hesai JT128",
       "status": "Tasarım yönü",
-      "reason": "Önce mevcut RGB şerit takibi demosu, ardından dur çizgisi, engel ve araç arayüzleri. ZED 2i ilk tedarik önceliği.",
-      "next": "Demoyu yeniden çalıştır, zaman damgası ve veri kesintisi senaryolarını kaydet.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Önce kamerayla yolu takip eden mevcut demo yeniden çalıştırılacak. Ardından durma ve engel algılama geliştirilecek.",
-      "nextSimple": "Yol takibi, çizgiden önce durma ve farklı engelleri görme kontrollü olarak denenecek."
+      "reason": "Bölüm IV otonom görevleri için algılama ve planlama.",
+      "next": "ROS 2 paketi ile simülasyondan araca geçiş."
     },
     {
       "team": "Takım",
@@ -451,45 +441,55 @@
       "source": "Ana gereksinim belgesi · karar kaydı",
       "simple": "Farklı yarış hedefleri aynı araç üzerinde değerlendiriliyor. Katılım ve teknik uygunluk henüz doğrulanmış değil.",
       "nextSimple": "Güncel yarış kuralları ve başvuru durumu resmî kaynaklarla kontrol edilecek."
-    },
-    {
-      "team": "Tarihçe",
-      "title": "Önceki aktarma seçenekleri",
-      "status": "Tarihçe",
-      "reason": "Çift hub motor ve tek arka tekeri kayışla sürme önceki kıyas seçenekleridir. Güncel model tek şasi içi motor kullanır.",
-      "next": "Gerekirse kıyas gerekçelerini tarihli karar belgesiyle tamamla.",
-      "date": "2026-11-17",
-      "source": "Ana gereksinim belgesi · karar kaydı",
-      "simple": "Önceki motor yerleşimleri karşılaştırma için tutuluyor. Güncel araç tek şasi içi motorla gösteriliyor.",
-      "nextSimple": "Eski seçeneklerin gerekçeleri tarihli karar kayıtlarıyla tamamlanacak."
     }
   ],
   "tests": [
     {
-      "team": "Aktarma",
-      "title": "25 → 15 km/sa süzülme",
-      "method": "Aynı zeminde bağlı/ayrık kıyas. Tekrar adedi, süre, yön, rüzgâr, lastik basıncı ve zemin kaydedilecek.",
-      "status": "Planlandı",
-      "result": "Ölçüm bekliyor"
+      "team": "Şase",
+      "title": "Kiriş modeli FEM (kural yükleri)",
+      "method": "1g, 3g, fren, viraj, burulma, Madde 26d 700 N, çekme kancası.",
+      "status": "Hesap tamamlandı",
+      "result": "Burulma 591 N·m/°, 700 N en düşük SF 1.29"
     },
     {
-      "team": "Mekanik",
-      "title": "Tam süspansiyon hareketi",
-      "method": "Aks boy değişimi, mafsal açısı, lastik/kaliper boşluğu ve bağlantılar ölçülecek. Çakışma ve dayanım analizi yapılmadı.",
+      "team": "Göbek",
+      "title": "Göbek ve porya FEA",
+      "method": "Sonlu eleman, fren + viraj yükleri.",
+      "status": "Hesap tamamlandı",
+      "result": "Bütün parçalarda SF ≥ 2"
+    },
+    {
+      "team": "Süspansiyon",
+      "title": "Kinematik ve çarpışma taraması",
+      "method": "±25 mm hareket, tam direksiyon kilidi, 303 parça çakışma kontrolü.",
+      "status": "Hesap tamamlandı",
+      "result": "Bump steer 0,0006°, en küçük boşluk 32,9 mm"
+    },
+    {
+      "team": "Elektrik",
+      "title": "SEM-G4 sanal sürüş",
+      "method": "Firmware + motor/araç modeli, 16 senaryo.",
+      "status": "Simülasyon geçti",
+      "result": "41/41 kontrol"
+    },
+    {
+      "team": "Aktarma",
+      "title": "25 → 15 km/sa süzülme",
+      "method": "Aynı zeminde tekrarlı ölçüm; SEM-G4 enerji kaydı.",
       "status": "Planlandı",
       "result": "Ölçüm bekliyor"
     },
     {
       "team": "Elektrik",
-      "title": "Akım sınırlı tezgâh",
-      "method": "Faz akımı, DC bara gerilimi, donanımsal PWM kesme ve sıcaklık kaydedilecek.",
+      "title": "Akım sınırlı tezgâh testi",
+      "method": "Teker havada, 25 A sınır, adım adım enerji verme.",
       "status": "Planlandı",
-      "result": "Ölçüm bekliyor"
+      "result": "Prototip bekleniyor"
     },
     {
       "team": "Yazılım",
       "title": "Algılama ve tam duruş",
-      "method": "Şerit takibi, çizgiden önce tam duruş; alçak/koyu engelde ilk kararlı algılama mesafesi ölçülecek.",
+      "method": "Kontrollü parkurda engel ve dur çizgisi.",
       "status": "Planlandı",
       "result": "Ölçüm bekliyor"
     }
@@ -498,7 +498,7 @@
     {
       "id": "hub-motor",
       "label": "Sağ arka hub motor",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "TARİHÇE · ÖNCEKİ ADAY",
       "simple": "Tek hub motor sağ arka tekerleğin içinde gösteriliyor.",
       "desc": "Yarı saydam tekerlek, motorun tekerlek içindeki konumunu görünür kılar.",
       "facts": [
@@ -509,7 +509,7 @@
     {
       "id": "hub-battery",
       "label": "Alternatif batarya konumu",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "TARİHÇE · ÖNCEKİ ADAY",
       "point": [
         1.02,
         0.51,
@@ -525,7 +525,7 @@
     {
       "id": "free-wheel",
       "label": "Sol arka serbest tekerlek",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "TARİHÇE · ÖNCEKİ ADAY",
       "simple": "Sol arka tekerleğe motor torku aktarılmaz.",
       "desc": "Dönüş animasyonu serbest yuvarlanmayı görselleştirir. Araç dinamiği veya yol kuvveti hesaplanmaz.",
       "facts": [
@@ -536,286 +536,277 @@
     {
       "id": "belt",
       "label": "Kayış ve kasnaklar",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "TARİHÇE · KALDIRILDI",
       "point": [
         0.68,
         0.34,
         0.255
       ],
-      "simple": "Kayış iki kasnak arasında hareketi aktarır.",
-      "desc": "Görsel aktarım oranı {{transmission.ratio}}. Nihai oran seçilmedi.",
+      "simple": "Önceki merkezi aktarma konseptinde kayış-kasnak vardı.",
+      "desc": "Diferansiyelli motor seçimiyle kayış ve kasnaklar kaldırıldı.",
       "facts": [
-        "Kasnak hizalaması, kayış gerginliği ve muhafaza açıklığı mühendislik doğrulaması gerektirir."
+        "Görsel karşılaştırma için tutuluyor; güncel araçta yoktur."
       ],
       "scope": "drivetrain"
     },
     {
       "id": "right-axle",
       "label": "Sağ tahrik aksı",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "İKİ MAFSALLI ARA MİL",
       "point": [
-        0.87,
-        0.32,
-        0.47
+        0.0,
+        0.27,
+        -0.002
       ],
       "simple": "Sağ yarım aks, diferansiyeli sağ arka tekerleğe bağlar.",
-      "desc": "Mafsal ve körükler temsili olarak yerleştirilmiştir.",
+      "desc": "Diferansiyel çıkışından göbeğe: iç mafsal, ara mil ve kayar kovan, dış mafsal, Ø28 kamalı göbek mili.",
       "facts": [
-        "Sağ aks mafsal açıları ve hareket zarfı üretim geometrisiyle doğrulanacak."
+        "Süspansiyon hareketinde aks boyu ve mafsal açıları animasyonla kontrol edildi."
       ],
       "scope": "drivetrain"
     },
     {
       "id": "left-axle",
       "label": "Sol tahrik aksı",
-      "status": "DEĞERLENDİRME AŞAMASINDA",
+      "status": "İKİ MAFSALLI ARA MİL",
       "point": [
-        0.87,
-        0.32,
-        -0.45
+        0.0,
+        0.27,
+        0.002
       ],
       "simple": "Sol yarım aks, diferansiyeli sol arka tekerleğe bağlar.",
-      "desc": "Mafsal ve körükler temsili olarak yerleştirilmiştir.",
+      "desc": "Diferansiyel çıkışından göbeğe: iç mafsal, ara mil ve kayar kovan, dış mafsal, Ø28 kamalı göbek mili.",
       "facts": [
-        "Sol aks mafsal açıları ve hareket zarfı üretim geometrisiyle doğrulanacak."
+        "Süspansiyon hareketinde aks boyu ve mafsal açıları animasyonla kontrol edildi."
       ],
       "scope": "drivetrain"
     },
     {
       "id": "frame",
-      "label": "Şasi",
-      "status": "V2 GEOMETRİSİ",
+      "label": "Şase",
+      "status": "V3.1 · KAYNAKLI AL BORU KAFES",
       "point": [
-        -0.3,
-        0.78,
-        -0.36
+        -0.1,
+        0.884,
+        0.3
       ],
-      "desc": "Yeni araç için tek sürücülü, dört tekerli hafif alüminyum şasi hedefleniyor.",
+      "desc": "Ø30×2 mm EN AW-6061-T6 borulardan TIG kaynaklı uzay kafes. Ön ve ana halka, çatı X takviyesi, kemer borusu ve dört köşe süspansiyon kulakları şaseyle birlikte tasarlandı.",
       "facts": [
-        "Prototipte belirtilen V2 şasi: yaklaşık {{chassis.lengthMm}} × {{chassis.widthMm}} × {{chassis.heightMm}} mm. Ayrı STEP sağlanmadığı için ölçüler bağımsız doğrulanmadı.",
-        "Ø40 × 2 mm boru ve R50/R60 büküm yarıçapları CAD varsayımları. Malzeme ve bağlantılar seçilecek.",
-        "Ön tarafta çift salıncak yaklaşımı var. Arka süspansiyon geometrisi açık.",
-        "16 inç jant önceki tasarım hedefiydi. Jant, porya, disk ve kaliper kesiti birlikte kontrol edilecek.",
-        "v1.2 bağlantı plakaları ve kaynak izleri görsel detaydır; üretim çizimi veya kaynak yöntemi doğrulaması değildir."
+        "Dingil açıklığı 2000 mm, iz ön/arka 1010 mm, 16\" teker. Şase boruları yaklaşık 25.1 kg (54,7 m boru, 105 parça).",
+        "Kiriş modeli FEM (hesap): burulma rijitliği 591 N·m/°, 3g çukur yükünde en düşük güvenlik katsayısı 1.26 (kaynak bölgesi akması 103 MPa ile).",
+        "Madde 26d 700 N devrilme yüklerinde en düşük güvenlik katsayısı 1.29 (çatı yan rayı ortası); çekme kancası yükünde 5.56.",
+        "Değerler bilgisayar hesabıdır; kaynaklı şasede fiziksel test henüz yapılmadı."
       ],
-      "simple": "Aracın tüm parçalarını bir arada tutan hafif taşıyıcı yapı. V2 yerleşimi bu çalışmanın temelini oluşturuyor."
+      "simple": "Aracın bütün parçalarını taşıyan, 105 borudan kaynaklı alüminyum kafes."
     },
     {
       "id": "motor",
-      "label": "Tek motor ve redüksiyon",
-      "status": "800 / 1.000 W ADAY",
+      "label": "Diferansiyelli motor",
+      "status": "48 V · 1000 W · TEK GÖVDE",
       "point": [
-        0.49,
-        0.34,
-        0.01
+        0.966,
+        0.362,
+        -0.032
       ],
-      "desc": "Enine yerleşimli şasi içi BLDC motor, triger kasnakları üzerinden diferansiyelin taşıyıcısını döndürür.",
+      "desc": "48 V, 1000 W fırçasız diferansiyelli motor. Dişli kutusu ve diferansiyel motor gövdesiyle birleşik; iki asma plakayla şaseye bağlanır.",
       "facts": [
-        "Motor modeli ve çalışma devri açık. Toplam oran motorun verim haritasına ve yüklü teker çevresine göre seçilecek.",
-        "Çizimdeki kasnaklar yerleşimi gösterir. Gerekli toplam oran için ikinci kademe gerekebilir.",
-        "Kayış ve kasnak koruması araçta kapalı olacak."
+        "Motor ölçüleri satıcı çiziminden (a/b/c/e/f) alındı; iç dişli ayrıntısı temsilidir.",
+        "Boşta 1,5 A, frenli yükte en fazla 20 A ölçüldü (hazır sürücüyle, takım ölçümü).",
+        "Önceki kayış-kasnak ve ayırıcı konsepti bu seçimle kaldırıldı."
       ],
-      "simple": "Tek motor, kayış ve kasnaklar üzerinden arka tekerleklere güç gönderir."
+      "simple": "Motor, redüksiyon ve diferansiyel tek gövdede; iki arka tekerleği birlikte çevirir."
     },
     {
       "id": "clutch",
       "label": "Ayırıcı",
-      "status": "İSTEĞE BAĞLI KAVRAMA KONSEPTİ",
+      "status": "TARİHÇE · KALDIRILDI",
       "point": [
         0.48,
         0.27,
         0.17
       ],
-      "desc": "Kumandalı ayırıcı motor çıkışı ile küçük kasnak arasındadır. Açıldığında tekerlekler motor rotorunu çevirmeden süzülür.",
+      "desc": "Güncel araçta ayırıcı yok; süzülmede motor diferansiyelle birlikte döner. Süzülme kaybı SEM-G4 ile ölçülecek.",
       "facts": [
-        "Bu yerleşimde kayış, kasnaklar, diferansiyel ve akslar tekerlekle dönmeye devam eder.",
-        "Yeniden bağlama sıfır tork ve düşük devir farkıyla denenmeli. Ayrık durumda motor freni ve rejenerasyon yok.",
-        "Kayar manşon hareketi temsili. Kavrama tipi, aktüatör ve konum geri bildirimi seçilmedi."
+        "Ayırıcı ihtiyacı süzülme testinden sonra yeniden değerlendirilecek."
       ],
-      "simple": "Motor ile tekerlekler arasındaki bağlantıyı açmayı amaçlayan tasarım adayı. Ayrıldığında tekerlekler dönmeye devam edebilir."
+      "simple": "Önceki konseptte motor ile kasnak arasında ayırıcı düşünülmüştü."
     },
     {
       "id": "diff",
-      "label": "Diferansiyel ve yarım akslar",
-      "status": "ANA CAD ADAYI",
+      "label": "Yarım akslar",
+      "status": "İKİ MAFSALLI · BOY TELAFİLİ",
       "point": [
-        0.87,
-        0.31,
-        0.01
+        1.0,
+        0.3,
+        0.0
       ],
-      "desc": "Şasiye bağlı, kapalı gövdeli açık diferansiyel iki arka tekerin virajda farklı hızlarla dönmesine izin verir.",
+      "desc": "Her yanda iç ve dış mafsallı ara mil, kayar kovanla boy telafisi, körükler ve Ø28 kamalı göbek bağlantısı.",
       "facts": [
-        "İki yarım aks, içte boy değişimi yapabilen mafsal ve dışta CV mafsalı ile poryalara uzanır.",
-        "Körükler, çıkış flanşları, gövde cıvataları ve arka frenler şematik 3B parçalarla gösteriliyor.",
-        "Gerçek aks boyu, mafsal açıları, taşıma noktaları ve kaliper boşluğu henüz doğrulanmadı.",
-        "Sağ iç CV körüğü görsel kasnak hacminden uzağa taşındı. Kasnaklar ve giriş boynu delikli modellenir. Bu, sınırlı statik hacim incelemesidir; imalat veya süspansiyon hareketi doğrulaması değildir."
+        "Süspansiyon hareketinde mafsal açıları ve aks boyu animasyonla kontrol edildi (en büyük sapma 0,29 mm).",
+        "Mil, kovan ve göbek parçaları için üretim çizimleri hazır."
       ],
-      "simple": "Gücü iki arka tekerleğe dağıtır. Virajda tekerleklerin farklı hızlarda dönmesine izin verir."
+      "simple": "Diferansiyelden çıkan iki aks, mafsallarla arka tekerleklere uzanır."
     },
     {
       "id": "battery",
       "label": "Batarya",
-      "status": "TASARIM HEDEFİ",
+      "status": "15S3P LFP · 864 Wh",
       "point": [
-        1.03,
-        0.31,
-        0.02
+        1.21,
+        0.283,
+        0.0
       ],
-      "desc": "Hedef {{battery.nominalV}} V sınıfında, {{battery.capacityAh}} Ah, {{battery.series}}S{{battery.parallel}}P paket. Batarya aktarmayı görünür bırakacak şekilde arka tarafta yükseltilmiş taslak taşıyıcıya alındı.",
+      "desc": "15 seri × 3 paralel, 32700 LiFePO₄ hücre (3,2 V, 6 Ah): 48 V nominal, 54,75 V tam dolu, 18 Ah, 864 Wh. BMS paketin içinde, ana sigorta artı kutbuna 300 mm'den yakın.",
       "facts": [
-        "{{battery.series}}S{{battery.parallel}}P düzeni {{battery.cellCount}} hücre kullanır. {{battery.capacityAh}} Ah hedefi için hücre kapasitesi paket seçimiyle doğrulanacak.",
-        "BMS, hücre modeli, şarj cihazı ve son kutu ölçüsü kesinleşecek.",
-        "Önceki PC-2 bataryası 48 V 100 Ah LiFePO4 ve yaklaşık 52 kg."
+        "Kural 57: ≤60 V, ≤1000 Wh, tek pakette tek (+) ve (−), BMS içerde, saydam kutu ve çelik tepsi.",
+        "Paket yaklaşık 9,8 kg (tepsi dahil). Hücre datasheet'i tedarikçiden teyit edilecek."
       ],
-      "simple": "Motoru ve elektronik sistemleri beslemek için düşünülen enerji paketi. Paket ve koruma tasarımı henüz tamamlanmadı."
+      "simple": "45 LFP hücreden oluşan, saydam kutulu ve çelik tepsili 48 V paket."
     },
     {
       "id": "drive",
-      "label": "Motor sürücüsü",
-      "status": "TEK MOTOR · KART TASLAĞI",
+      "label": "Motor sürücüsü SEM-G4",
+      "status": "TAKIM TASARIMI · ÜRETİME HAZIR",
       "point": [
-        0.86,
-        0.31,
-        -0.33
+        0.714,
+        0.389,
+        -0.07
       ],
-      "desc": "Bir üç fazlı köprü için altı MOSFET. STM32G4 PWM üretir, DRV8353RS MOSFET kapılarını sürer.",
+      "desc": "STM32G474 ile hall destekli FOC, 20 kHz PWM, 6× 100 V MOSFET, donanım acil durdurma zinciri. Araç kartıyla UART (COBS + CRC16) ve CAN.",
       "facts": [
-        "İkinci STM32G4 için araç kontrolü ve CAN öngörülüyor. Görev dağılımı taslak.",
-        "Faz akımı, bara gerilimi ve sıcaklık ölçümü boyutlandırılacak.",
-        "Mileage kart tasarımında SEM PCB maskesi şartı dikkate alınacak."
+        "Simülasyonda 16 sürüş senaryosu ve 41 kontrol geçti; pulse-and-glide 2 km'de 7,15 Wh/km (170 kg varsayımıyla).",
+        "140 × 100 mm, 4 katman kart; bölme sacının arkasında 150 × 110 × 40 mm kutuda.",
+        "Kart henüz fiziksel olarak üretilmedi; bütün testler simülasyon."
       ],
-      "simple": "Motorun ne zaman ve ne kadar güç alacağını yöneten elektronik sistem. Kart tasarımı test bekliyor."
+      "simple": "Takımın kendi tasarladığı 48 V / 1 kW üç fazlı motor sürücü kartı."
     },
     {
       "id": "pc",
-      "label": "Araç bilgisayarı",
-      "status": "YERLEŞİM ADAYI",
+      "label": "Otonom bilgisayar",
+      "status": "JETSON AGX ORIN 64 GB",
       "point": [
-        0.19,
-        0.36,
-        -0.43
+        0.785,
+        0.454,
+        0.12
       ],
-      "desc": "Araç bilgisayarı kameradan gelen görüntüyü işler ve aracın izleyeceği yolu belirler.",
+      "desc": "NVIDIA Jetson AGX Orin 64 GB (alternatif: RTX 5060 + i7). Araç kartına HOST_CMD ile gaz, fren ve direksiyon isteği gönderir; sürücü pedalı her zaman önceliklidir.",
       "facts": [
-        "V2’de PC koltuğun yanında. Koltuk arkası alternatif konum.",
-        "İşlemci, besleme ve soğutma henüz seçilecek.",
-        "Kontrol kartıyla haberleşme için CAN değerlendiriliyor."
+        "Konum ve soğutma kutusu temsilidir; kesin yerleşim elektronik raporla belirlenecek."
       ],
-      "simple": "Kameradan gelen bilgiyi işleyerek sürüş kararlarının hazırlanmasına yardımcı olan bilgisayar."
+      "simple": "Kamera ve LiDAR verisini işleyip sürüş komutu üreten bilgisayar."
     },
     {
       "id": "camera",
-      "label": "Kamera ve sensörler",
-      "status": "ÖN KAMERA REZERVİ",
+      "label": "Kamera ve LiDAR",
+      "status": "ZED 2i + HESAI JT128",
       "point": [
-        -1.25,
-        0.49,
-        0
+        -0.175,
+        1.204,
+        0.0
       ],
-      "desc": "Burundaki kamera şerit, tabela ve engel algılama için görüntü sağlar.",
+      "desc": "ZED 2i stereo kamera ve Hesai JT128 LiDAR çatı bölgesinde. Organizatör kutusu ve uzaktan acil durdurma Bölüm IV'e göre bağlanır.",
       "facts": [
-        "Öncelik geniş açılı polarizeli ZED 2i. Mid-360S ve JT128 3B LiDAR adayları. Ekipte modeli teyit edilecek GPS var.",
-        "Kamera yüksekliği ve görüş açısı dış kabukla birlikte kontrol edilecek.",
-        "IMU ve tekerlek ölçümü, aracın hareketini anlamak için değerlendiriliyor."
+        "Görüş alanı dış kabukla birlikte kontrol edilecek; montaj braketleri taslak."
       ],
-      "simple": "Aracın önünü görmesini sağlar. Burada yalnızca ön kamera için temsili bir yerleşim gösteriliyor."
+      "simple": "Aracın çevresini gören stereo kamera ve 3B LiDAR."
     },
     {
       "id": "steering",
       "label": "Direksiyon",
-      "status": "YERLEŞİM TASLAĞI",
+      "status": "KREMAYER · OTONOM STEP MOTOR",
       "point": [
-        -0.57,
-        0.49,
-        0
+        -0.64,
+        0.554,
+        0.0
       ],
-      "desc": "Önde bir step motor, direksiyon miline aktarım üzerinden hareket verecek.",
+      "desc": "Tek kardan mafsallı kolon, çabuk sökme göbeği, kolon yatağı ve iki kelepçeli kremayer ayağı. Otonom modda step motor bir kavrama üzerinden kolonu döndürür.",
       "facts": [
-        "PC-2’den NEMA43 olarak anılan motor ve DM860H benzeri sürücü yeniden kullanım adayı.",
-        "Etiket, mil bağlantısı ve hareket aralığı doğrulanacak."
+        "Ackermann geometrisi ve kremayer hareketi kinematik olarak kontrol edildi.",
+        "Elektrikli direksiyon arızada güvenli tarafa geçmeli (Madde 32d); kavrama ayrımı bu nedenle."
       ],
-      "simple": "Tekerlekleri yönlendirir. Motorlu kumanda ve hareket sınırları araç üzerinde doğrulanacak."
+      "simple": "Sürücü simidi kremayeri çevirir; otonom modda bir step motor aynı hattı sürer."
     },
     {
       "id": "brake",
       "label": "Fren",
-      "status": "TEMSİLİ HİDROLİK YERLEŞİM",
+      "status": "4 DİSK · İKİ DEVRE · MOTORLU İKİNCİ MERKEZ",
       "point": [
-        -0.57,
-        0.3,
-        0.04
+        -0.189,
+        0.326,
+        0.0
       ],
-      "desc": "Pedal ve pivot, tandem ana merkezi kumanda eder. Ön ve arka çıkışlar iki bağımsız devreyi besler. Şasi üzerindeki hatlar tekerlek bölgelerinde esnek hortumlara geçer.",
+      "desc": "Pedal 4:1 oranla birinci ana merkezi, elektrik motoru ikinci ana merkezi iter. Mekik valfler hangisi yüksekse onu ön ve arka devreye geçirir. Dört Ø160 disk (≥3 mm) ve park freni.",
       "facts": [
-        "Dört fren diski ve dört sabit kaliper. Ön ve arka devreler ayrı renkte gösterilir.",
-        "Gerçek fren hareketi ve güvenli duruş kontrollü testlerle doğrulanacak."
+        "0,8 g duruş için ön 53 bar / arka 36 bar; pedal kuvveti yaklaşık 260 N (hesap).",
+        "Fren kumandası pedala rijit bağlı kalır (Madde 51); motorlu merkez otonom mod içindir.",
+        "Mekik valf düzeni organizatöre yazılı olarak sorulacak."
       ],
-      "simple": "Aracı yavaşlatan ve durduran sistem. Otomatik kumanda ve güvenli duruş kontrollü test bekliyor."
+      "simple": "Pedal ve otonom fren motoru, mekik valflerle birleşen iki hidrolik devreyle dört diski sıkar."
     },
     {
       "id": "hmi",
-      "label": "Nextion konsolu",
-      "status": "EKRAN ADAYI",
+      "label": "Gösterge paneli",
+      "status": "1× 7\" NEXTION · SİMİT ÜSTÜ GÖRÜŞ",
       "point": [
-        -0.33,
-        0.625,
-        0.252
+        -0.338,
+        0.765,
+        0.0
       ],
-      "desc": "Konsolda Nextion ekran düşünülüyor. Sürüş modu ve sistem durumu gibi bilgiler burada gösterilebilir.",
+      "desc": "7\" Nextion ekran (800×480) güneşlikli muhafazada, ön halka dikmelerine kelepçeli Ø20 kirişte. Yan kanatlarda korna, sayfa ve mod butonları.",
       "facts": [
-        "Ekran boyutu ve bağlantıları henüz seçilmedi.",
-        "Konsolun görüş, direksiyon ve pedal alanlarıyla birlikte kontrolü yapılacak."
+        "Ekranın aktif alanı simidin üst açıklığından %100 görünüyor (geometrik görüş hesabı).",
+        "Sayfalar: Sürüş, Enerji, Sistem, Otonom. Veriler araç kartından UART ile; ekran içerikleri taslaktır."
       ],
-      "simple": "Sürücüye aracın durumu hakkında bilgi vermesi düşünülen ekran."
+      "simple": "Sürücü hızı, enerjiyi ve sistem durumunu simidin üst açıklığından görür."
     },
     {
       "id": "seat",
-      "label": "Sürücü koltuğu",
-      "status": "KOKPİT KONSEPTİ",
+      "label": "Koltuk ve 5 noktalı kemer",
+      "status": "YARIŞ KOLTUĞU · FIA 8853",
       "point": [
-        0.17,
-        0.64,
-        0.035
+        0.289,
+        0.498,
+        0.0
       ],
-      "desc": "Tek sürücü için yan destekli oturak, sırtlık, başlık ve koltuk kızakları gösteriliyor.",
+      "desc": "Sırtı yatık kabuk koltuk, köpük dolgu, 2\" kayışlı 5 noktalı kemer ve şaseye kaynaklı kemer kulakları.",
       "facts": [
-        "Oturma noktası, pedal erişimi ve emniyet kemeri bağlantıları araç üzerinde belirlenecek."
+        "Kemer bağlantıları Madde 29'a göre konumlandırıldı; omuz kayışları kemer borusundan döner.",
+        "Kemer kulaklarının mukavemet el hesabı açık iş olarak duruyor."
       ],
-      "simple": "Sürücünün oturma alanı. Rahatlık, erişim ve bağlantılar gerçek araçta kontrol edilecek."
+      "simple": "Sürücüyü tutan kabuk koltuk ve beş noktadan bağlanan kemer."
     },
     {
       "id": "suspension",
       "label": "Süspansiyon",
-      "status": "GÖRSEL MEKANİK KONSEPT",
+      "status": "DÖRT KÖŞE ÇİFT SALINCAK",
       "point": [
-        -0.96,
-        0.35,
-        0.5
+        0.0,
+        0.4,
+        0.36
       ],
-      "desc": "Ön çift salıncak düzeninde üst ve alt kollar, porya taşıyıcısı, yaylı amortisör ve direksiyon rotu görülüyor.",
+      "desc": "Ön ve arkada eşit olmayan boylu çift salıncak, DNM coilover (190×51 mm), ön rot ve arka toe kolu. Salıncaklar E355 dikişsiz çelik borudan, şase kulakları 6061 levhadan.",
       "facts": [
-        "Tekerlekleri gizleyerek salıncakları inceleyebilirsin.",
-        "Arka salıncaklar yerleşim fikrini gösteriyor. Bağlantı noktaları ve süspansiyon hareketi henüz doğrulanmadı.",
-        "Burç, pul, pim ve kaliper bağlantıları temsili görsel detaydır. Tam hareket ve yük analizi yapılmadı."
+        "Ön: kaster 4°, KPI 7,15°, scrub 6,2 mm. Yay oranları ön 250 / arka 350 lb/in.",
+        "±25 mm teker hareketinde kamber değişimi −0,87…+0,75°, bump steer en fazla 0,0006° (kinematik hesap).",
+        "Direksiyon tam kilitte en küçük boşluk 32,9 mm (çarpışma taraması). Fiziksel hareket testi bekliyor."
       ],
-      "simple": "Tekerlekleri şasiye bağlar, yol hareketlerini karşılar. Kollar ve yaylı amortisörler yerleşim fikrini gösteriyor."
+      "simple": "Dört tekerleğin her biri iki salıncak ve bir yaylı amortisörle şaseye bağlanır."
     },
     {
       "id": "power",
-      "label": "Yardımcı sistemler",
-      "status": "V2 YERLEŞİMİ",
+      "label": "Güç dağıtımı ve güvenlik",
+      "status": "BMS · SİGORTA · KONTAKTÖR · JOULEMETRE",
       "point": [
-        0.58,
-        0.31,
-        0
+        1.085,
+        0.544,
+        0.007
       ],
-      "desc": "Koltuk arkasında yangın tüpü ve arka yanda DC-DC dönüştürücü için alan ayrıldı.",
+      "desc": "Ana sigorta, mantıksız kontaktör devresi (Madde 37e), acil durdurma, joulemetre ve 48→12 V DC-DC. Ek yardımcı batarya yok (Madde 57b-ii).",
       "facts": [
-        "DC-DC, yardımcı sistemlerin ihtiyaç duyduğu besleme gerilimini sağlar.",
-        "Kontrol kutusu için kabin yanında yer ayrıldı. Araç kontrol kartında ESP32 ve STM32 seçenekleri açık.",
-        "Güç dağıtımı ve güvenli duruş zinciri ayrı teknik tasarım gerektiriyor."
+        "Bütün enerji joulemetreden geçer (Madde 56d).",
+        "Kablo demeti ve sigorta tablosu elektronik raporda."
       ],
-      "simple": "Ana enerji kaynağından yardımcı sistemlere besleme sağlayan parçalar ve güvenlik donanımı için ayrılan alan."
+      "simple": "Bataryadan motora ve yardımcı sistemlere giden enerjiyi koruyan ve ölçen bileşenler."
     },
     {
       "id": "software",
@@ -835,7 +826,7 @@
       "status": "GÖRSEL KONSEPT",
       "desc": "Eğrisel kesitlerden üretilen simetrik BufferGeometry gövde, tek kişilik saydam kokpit ve ön/arka davlumbaz rezervleri. CAD/CFD ve hareket zarfı doğrulanmadı.",
       "facts": [
-        "V2 geometri ve tekerlek merkezleri değiştirilmedi. Gövde ayrı bir konsept katmanıdır.",
+        "Dış kabuk tasarımı henüz yapılmadı; bu katman eski bir görsel konsepttir ve gerçek şase ölçüleriyle uyumlandırılmadı.",
         "Gövde yüzeyleri, davlumbazlar ve servis kapağı üretici CAD’i değildir.",
         "Direksiyon/süspansiyon hareketi, teker boşluğu, kapak mafsalı, görüş ve aerodinamik analiz bekliyor."
       ],
@@ -845,9 +836,9 @@
   "uiVersion": "1.3",
   "parameters": {
     "chassis": {
-      "lengthMm": 2675,
-      "widthMm": 1183,
-      "heightMm": 694
+      "lengthMm": 2880,
+      "widthMm": 1242,
+      "heightMm": 1129
     },
     "battery": {
       "nominalV": 48,
@@ -947,11 +938,10 @@
       "mechanical": [
         {
           "id": "transmission",
-          "summary": "Motor torkunun ayırıcı, kayış-kasnak ve diferansiyel üzerinden arka tekerleklere iletilmesini incele.",
+          "summary": "Diferansiyelli motorun torkunu iki mafsallı yarım akslarla arka tekerleklere aktarmasını incele.",
           "label": "Aktarma",
           "parts": [
             "motor",
-            "clutch",
             "diff"
           ],
           "focus": "transmission",
@@ -960,25 +950,35 @@
           ],
           "flow": [
             "Motor",
-            "Ayırıcı",
-            "Kayış & kasnak",
+            "Birleşik redüksiyon",
             "Diferansiyel",
+            "Yarım akslar",
             "Arka tekerlekler"
           ]
         },
         {
           "id": "braking",
-          "summary": "Pedaldan dört tekerleğe uzanan bağımsız ön ve arka fren devrelerinin temsili yerleşimini incele.",
+          "summary": "Pedal ve otonom fren motorunun iki hidrolik devreyi dört diske nasıl ilettiğini incele.",
           "label": "Fren",
-          "parts": ["brake"],
+          "parts": [
+            "brake"
+          ],
           "focus": "braking",
-          "flow": ["Pedal ve pivot", "Tandem ana merkez", "Bağımsız ön ve arka devreler", "Dört disk ve kaliper"]
+          "flow": [
+            "Pedal (4:1)",
+            "Ana merkez 1 · motorlu ana merkez 2",
+            "Mekik valfler",
+            "Ön ve arka devre",
+            "Dört disk"
+          ]
         },
         {
           "id": "suspension",
           "summary": "Çift salıncak, yay ve amortisörün yol hareketini şasiye nasıl aktardığını incele.",
           "label": "Süspansiyon",
-          "parts": ["suspension"],
+          "parts": [
+            "suspension"
+          ],
           "focus": "suspension",
           "decisionTeams": [
             "Mekanik"
@@ -1005,10 +1005,10 @@
             "Mekanik"
           ],
           "flow": [
-            "Şasi",
-            "Bağlantılar",
-            "Sürücü alanı",
-            "Kontrol erişimi"
+            "Kaynaklı Al kafes",
+            "Süspansiyon kulakları",
+            "Koltuk ve kemer",
+            "Gösterge paneli"
           ]
         }
       ],
@@ -1025,15 +1025,15 @@
             "Elektrik"
           ],
           "flow": [
-            "Batarya",
-            "Koruma / BMS",
-            "Güç dağıtımı",
-            "Motor sürücüsü"
+            "15s3p LFP",
+            "BMS",
+            "Sigorta · kontaktör · joulemetre",
+            "SEM-G4 ve DC-DC"
           ]
         },
         {
           "id": "control",
-          "summary": "Motor sürücüsünün araç komutunu güç katına nasıl aktardığını incele.",
+          "summary": "SEM-G4 sürücüsünün araç kartından gelen gaz komutunu motora nasıl aktardığını incele.",
           "label": "Motor kontrolü",
           "parts": [
             "drive"
@@ -1043,9 +1043,9 @@
             "Elektrik"
           ],
           "flow": [
-            "Araç komutu",
-            "Kontrol MCU",
-            "Gate sürücü",
+            "Pedal / otonom bilgisayar",
+            "Araç kartı STM32F103",
+            "SEM-G4 (STM32G474, FOC)",
             "Güç katı",
             "Motor"
           ]
@@ -1064,10 +1064,10 @@
             "Elektrik"
           ],
           "flow": [
-            "DC-DC",
-            "Araç bilgisayarı",
-            "Sensörler",
-            "Sürücü ekranı"
+            "48→12 V DC-DC",
+            "Jetson AGX Orin",
+            "ZED 2i · JT128",
+            "7\" Nextion"
           ]
         }
       ],
@@ -1118,8 +1118,8 @@
       ]
     },
     "drivetrain": {
-      "status": "DEĞERLENDİRME AŞAMASINDA",
-      "transitionNote": "Geçiş iki yerleşimin görsel karşılaştırmasıdır. Parça hareketleri montaj sürecini temsil etmez.",
+      "status": "KARAR VERİLDİ · DİFERANSİYELLİ MOTOR",
+      "transitionNote": "Hub motor seçeneği tarihçe olarak gösterilir. Güncel araç diferansiyelli motor ve iki mafsallı yarım akslar kullanır.",
       "topics": [
         [
           "motor",
@@ -1164,13 +1164,13 @@
       ],
       "variants": {
         "hub": {
-          "label": "Hub Motor",
+          "label": "Hub motor (tarihçe)",
           "parts": [
             "hub-motor",
             "hub-battery",
             "free-wheel"
           ],
-          "summary": "Tek hub motor sağ arka tekerleği tahrik eder. Sol arka tekerlek serbest döner. Batarya için eski diferansiyel bölgesine yakın bir yerleşim inceleniyor.",
+          "summary": "Önceki aday: tek hub motor sağ arka tekerleği tahrik ediyordu. Diferansiyelli motor seçildi; bu görünüm karşılaştırma için tutuluyor.",
           "advantages": [
             "Daha az merkezi aktarma elemanı.",
             "Kayış-kasnak ve diferansiyelin kaldırılabilmesi.",
@@ -1198,41 +1198,37 @@
           }
         },
         "central": {
-          "label": "Merkezi Aktarma",
+          "label": "Diferansiyelli motor",
           "parts": [
             "motor",
-            "belt",
             "diff",
             "right-axle",
             "left-axle",
-            "battery",
-            "clutch"
+            "battery"
           ],
-          "summary": "Şasi içi BLDC motor, kayış-kasnak ve diferansiyel üzerinden iki arka tekerleği tahrik eder. Mevcut batarya konumu korunur.",
+          "summary": "48 V 1000 W diferansiyelli motor, iki mafsallı yarım akslarla iki arka tekerleği tahrik eder. Güncel CAD ve üretim çizimleri bu düzene göre.",
           "advantages": [
-            "Torkun iki arka tekerleğe aktarılabilmesi.",
-            "Motorun şasi üzerinde konumlandırılması.",
-            "Aktarma oranının mekanik olarak seçilebilmesi.",
-            "Motor, diferansiyel ve kayış erişiminin farklı düzenlenebilmesi."
+            "Tork iki arka tekerleğe diferansiyelle dağılır.",
+            "Kayış, kasnak ve gergi elemanı yok.",
+            "Motor yaylanmayan kütleye eklenmez.",
+            "Batarya arka bölmede, motorun hemen arkasında."
           ],
           "considerations": [
-            "Daha fazla mekanik bileşen.",
-            "Kayış hizalaması ve gerginliği.",
-            "Diferansiyel ve aksların ek kütlesi.",
-            "Mekanik kayıplar ve bakım ihtiyacı.",
-            "Yerleşim ve montaj karmaşıklığı."
+            "Süzülmede motor ve dişliler tekerlekle döner (ayırıcı yok); kayıp testle ölçülecek.",
+            "Mafsal açıları ve aks boyu süspansiyon hareketiyle birlikte izlenmeli.",
+            "Motor iç verim haritası satıcıdan alınamadı; SEM-G4 ölçümüyle çıkarılacak."
           ],
           "comparison": {
-            "motor": "Şasi üzerinde, merkezi BLDC motor.",
-            "wheels": "İki arka tekerlek.",
-            "method": "Kayış-kasnak, diferansiyel ve iki tahrik aksı.",
-            "differential": "Mevcut temsili yerleşimde kullanılır.",
-            "complexity": "Ayırıcı, kasnaklar, kayış, diferansiyel ve mafsallı akslar birlikte çalışır.",
-            "mass": "Şasi üzerindeki motor ve arka aktarma bileşenlerinin kütle dağılımı incelenecek.",
-            "service": "Kayış gerginliği, muhafaza ve diferansiyel erişimi doğrulanacak.",
-            "efficiency": "Motor çalışma noktası, kayış ve diferansiyel kayıpları gerçek testlerle değerlendirilecek.",
-            "dynamics": "İki arka tekerleğe tork aktarımı ve diferansiyelin tutunma davranışı incelenecek.",
-            "status": "Mevcut görsel yerleşim ve çalışma prensibi. CAD ve performans henüz doğrulanmadı."
+            "motor": "Arka aks hizasında, şaseye iki asma plakayla bağlı.",
+            "wheels": "İki arka teker.",
+            "method": "Motor + birleşik redüksiyon + açık diferansiyel + iki yarım aks.",
+            "differential": "Motor gövdesiyle birleşik.",
+            "complexity": "Kayış ve ayırıcı kaldırıldı; iki mafsallı aks var.",
+            "mass": "Motor ve batarya arka aksa yakın; yaylanmayan kütle artmaz.",
+            "service": "Motor iki plakadan sökülür; akslar göbekten kamalı.",
+            "efficiency": "Süzülme kaybı ve motor verimi SEM-G4 ile ölçülecek.",
+            "dynamics": "Simetrik çekiş; viraj içi/dışı hız farkını diferansiyel karşılar.",
+            "status": "Güncel CAD; çakışma ve hareket kontrolleri yapıldı, fiziksel test bekliyor."
           }
         }
       }
@@ -1312,7 +1308,7 @@
         "title": "Vaccino 26/27",
         "subtitle": "Bir araç. Ortak mühendislik.",
         "simple": "Mekanik, elektrik ve yazılımı aynı araç üzerinde buluşturuyoruz. Tasarımı her açıdan birlikte keşfedelim.",
-        "technical": "V2 yerleşim · {{chassis.lengthMm}} × {{chassis.widthMm}} mm şasi beyanı. Kaynak R01; bağımsız CAD ölçümü ve doğrulama bekleniyor.",
+        "technical": "V3.1 CAD · {{chassis.lengthMm}} × {{chassis.widthMm}} × {{chassis.heightMm}} mm, dingil 2000 mm, iz 1010 mm. Ölçüler takımın CAD montajından.",
         "focus": null,
         "camera": {
           "az": -0.88,
@@ -1329,8 +1325,8 @@
         "id": "chassis",
         "title": "Araç ve Şasi",
         "subtitle": "Her sistemi taşıyan temel.",
-        "simple": "Şasi, sürücüyü ve aracın tüm parçalarını bir arada tutar. Bağlantılar ve oturma alanı gerçek araç üzerinde kontrol edilecek.",
-        "technical": "Alüminyum tüp konsepti korunur. Eklenen plaka, bağlantı ve kaynak izleri temsilidir. Bağlantı yükleri ve dayanım analizi yapılmadı.",
+        "simple": "Şase, sürücüyü ve aracın bütün parçalarını taşır. 105 alüminyum borudan kaynaklı bir kafestir.",
+        "technical": "Ø30×2 6061-T6 boru kafes; FEM ile kural yükleri, çakışma ve süspansiyon kinematiği hesapla kontrol edildi. Kaynaklı şasede fiziksel test henüz yapılmadı.",
         "focus": "chassis",
         "camera": {
           "az": -0.52,
@@ -1347,8 +1343,8 @@
         "id": "suspension",
         "title": "Süspansiyon ve Direksiyon",
         "subtitle": "Yol ile şasi arasındaki bağlantı.",
-        "simple": "Kollar ve amortisörler tekerlek hareketine eşlik eder. Direksiyon bağlantısı ön tekerlekleri yönlendirir.",
-        "technical": "Çift salıncak, porya, burç/pim rezervleri ve coilover. Sabit kaliper; hareket zarfı, aks boy değişimi ve boşluk kontrolleri bekleniyor.",
+        "simple": "Dört tekerleğin her biri iki salıncak ve bir yaylı amortisörle şaseye bağlanır. Kremayer ön tekerlekleri yönlendirir.",
+        "technical": "Dört köşe çift salıncak, DNM coilover, ön rot / arka toe kolu. ±25 mm harekette bump steer 0,0006°, tam kilitte en küçük boşluk 32,9 mm (hesap).",
         "focus": "suspension",
         "camera": {
           "az": -1.05,
@@ -1365,8 +1361,8 @@
         "id": "transmission",
         "title": "Motor ve Aktarma",
         "subtitle": "Gücün tekerleklere yolculuğu.",
-        "simple": "Tek motor kayış üzerinden iki arka tekerleği besler. Bağlantı ayrıldığında tekerlekler ve kayış dönerken motor durabilir.",
-        "technical": "Motor mili → ayırıcı → kasnak/kayış → kapalı diferansiyel → CV yarım akslar. Görsel oran {{transmission.ratio}}; nihai oran değildir. Çalışma prensibi gösterimi.",
+        "simple": "Diferansiyelli motor, iki yarım aksla iki arka tekerleği birlikte çevirir.",
+        "technical": "48 V 1000 W motor + birleşik redüksiyon + açık diferansiyel → iki mafsallı yarım aks → Ø28 kamalı göbek. Kayış ve ayırıcı yok.",
         "focus": "transmission",
         "camera": {
           "az": 1.03,
@@ -1383,8 +1379,8 @@
         "id": "electrical",
         "title": "Elektrik & Elektronik",
         "subtitle": "Enerjiden kontrollü harekete.",
-        "simple": "Batarya, motor ve yardımcı sistemlere enerji sağlar. Elektronik kartlar bu enerjiyi ve güvenlik durumlarını yönetir.",
-        "technical": "{{battery.series}}S{{battery.parallel}}P / {{battery.nominalV}} V / {{battery.capacityAh}} Ah hedef. Nominal hesap {{battery.nominalWh}} Wh; ölçülmüş kullanılabilir enerji değildir. Sürücü ve koruma tezgâh testi bekliyor.",
+        "simple": "15s3p LFP batarya, takımın kendi motor sürücüsü SEM-G4 ve üç STM32 kartı enerjiyi ve güvenliği yönetir.",
+        "technical": "15S3P / 48 V / 18 Ah / 864 Wh. SEM-G4 (STM32G474, FOC) simülasyonda 41/41 kontrol geçti; kart henüz üretilmedi. Joulemetre, sigorta ve acil durdurma zinciri Madde 56–57'ye göre.",
         "focus": "battery",
         "camera": {
           "az": 1.4,
@@ -1401,8 +1397,8 @@
         "id": "autonomy",
         "title": "Otonom Sürüş",
         "subtitle": "Gör. Anla. Yolunu bul.",
-        "simple": "Ön kamera aracın çevresini görmesine yardımcı olur. Yazılım bu bilgiyi yorumlayarak yol ve hareket kararlarını hazırlar.",
-        "technical": "Ön ZED 2i rezervi ve araç bilgisayarı. Algılama → planlama → araç MCU / CAN. Diğer sensörlerin fiziksel yerleşimi modellenmedi; veri arayüzleri prototip.",
+        "simple": "Stereo kamera ve LiDAR çevreyi görür; Jetson bilgisayar yol ve hareket kararlarını hazırlar.",
+        "technical": "ZED 2i + Hesai JT128 → Jetson AGX Orin → araç kartı (HOST_CMD). Sürücü pedalı her zaman önceliklidir; uzaktan acil durdurma Bölüm IV'e göre.",
         "focus": "sensors",
         "camera": {
           "az": -1.46,
@@ -1418,9 +1414,9 @@
       {
         "id": "future",
         "title": "Genel Araç Görünümü",
-        "subtitle": "Vaccino V2",
-        "simple": "Sıradaki adım parçaları seçmek, ölçmek ve kontrollü testlerle tasarımı geliştirmek. Araç bölümünden pist demosunu ve teknik kayıtları açabilirsin.",
-        "technical": "Boyuna demo model ve yerel mühendislik envanteri eklendi. Gerçek pist, yanal dinamik, ölçülmüş araç parametreleri ve donanım doğrulaması bekleniyor.",
+        "subtitle": "Vaccino V3.1",
+        "simple": "Sıradaki adım: şaseyi kaynatmak, SEM-G4 prototiplerini üretmek ve kontrollü testlerle hesapları doğrulamak.",
+        "technical": "Üretim çizimleri, kesim listesi ve FEM hazır. Fiziksel testler: şase burulma, süzülme, akım sınırlı tezgâh, fren duruşu.",
         "focus": null,
         "camera": {
           "az": 2.36,

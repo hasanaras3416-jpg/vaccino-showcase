@@ -17,7 +17,7 @@ export function initializeExperienceUI(){
   }
   document.querySelectorAll('[data-environment]').forEach(a=>a.setAttribute('aria-current',a.dataset.environment===experienceState.environment?'page':'false'));
   $('workshop-controls').hidden=experienceState.environment!=='workshop';$('track-controls').hidden=experienceState.environment!=='track';$('simulation-panel').hidden=experienceState.environment!=='track';
-  $('experience-limit').textContent=experienceState.environment==='workshop'?'Lift ve destekler görsel konsepttir. Kaldırma noktası ve taşıma kapasitesi doğrulanmadı.':experienceState.environment==='track'?'DEMO PARKUR · gerçek pist değildir. Boyuna model tahmini; CAN veya ölçülmüş telemetri yok.':'Şasi ve bileşen yerleşimleri temsilidir. Gerçek CAD ve hareket açıklıkları doğrulanmadı.';
+  $('experience-limit').textContent=experienceState.environment==='workshop'?'Lift ve destekler görsel konsepttir. Kaldırma noktası ve taşıma kapasitesi doğrulanmadı.':experienceState.environment==='track'?'DEMO PARKUR · gerçek pist değildir. Boyuna model tahmini; CAN veya ölçülmüş telemetri yok.':'Araç takımın CAD montajından sadeleştirildi. Çakışma ve süspansiyon hareketi hesapla kontrol edildi; fiziksel test bekliyor.';
   $('lift-toggle').setAttribute('aria-pressed',String(experienceState.liftRaised));$('lift-toggle').textContent=experienceState.liftRaised?'Lifti indir':'Lifti Kaldır';
   updateView();status();
  }

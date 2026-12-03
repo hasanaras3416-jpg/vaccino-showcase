@@ -6,6 +6,7 @@ import {createStudio} from './studio.js';
 import {addMechanicalDetails} from './mechanical-details.js';
 import {createCameraMotion} from './camera-motion.js';
 import {createHubMotor,createDrivetrainTransition} from './drivetrain-configurator.js';
+import {loadCadVehicle} from './cad-vehicle.js';
 import {vehicleLayout,checkVisualEnvelopes} from './vehicle-layout.js';
 import {record, parameters, state as workspaceState, inspectionSystem, activeDrivetrain} from './store.js';
 export let vehicleApi;
@@ -551,9 +552,13 @@ try{
  const hubMotor=createHubMotor(T,rightRearWheel);
  rightRearWheel.userData.drivetrainPart='hub-motor';
  leftRearWheel.userData.drivetrainPart='free-wheel';
- const homeBounds=new T.Box3().setFromObject(frame).union(new T.Box3().setFromObject(wheels));
- const homeCorners=boxCorners(homeBounds);
+ const homeBounds=new T.Box3();
+ const homeCorners=[];
  const vehicleCorners=[];
+ function fitBounds(){
+ homeBounds.makeEmpty();homeCorners.length=0;vehicleCorners.length=0;
+ for(const root of [frame,wheels])root.traverseVisible(mesh=>{if(mesh.isMesh||mesh.isInstancedMesh)homeBounds.expandByObject(mesh);});
+ homeCorners.push(...boxCorners(homeBounds));
  for(const root of [frame,wheels]){
   root.traverseVisible(mesh=>{
    if(!mesh.isMesh)return;
@@ -563,6 +568,8 @@ try{
    for(const corner of boxCorners(source.boundingBox))vehicleCorners.push(corner.applyMatrix4(mesh.matrixWorld));
   });
  }
+ }
+ fitBounds();
  sections.filter(s=>s.point||wheelAnchors.has(s.id)).forEach(s=>{
   const b=document.createElement('button');b.className='marker';b.setAttribute('aria-controls','part-inspector');b.dataset.part=s.id;b.title=s.label;b.setAttribute('aria-label',s.label);b.onclick=()=>inspect(s.id,b);$('pins').append(b);pins.push({button:b,position:s.point?new T.Vector3(...s.point):null,id:s.id});
  });
@@ -609,6 +616,11 @@ try{
   for(const root of [frame,body,wheels])root.traverse(m=>{if(m.isMesh&&!materialState.has(m)){m.material=m.material.clone();const mat=m.material;materialState.set(m,{color:mat.color.clone(),emissive:mat.emissive?.clone(),opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite,roughness:mat.roughness});}});
  }
  registerMaterials();
+ const cadUrl=new URL('../assets/vehicle/vaccino_v31.glb',import.meta.url);cadUrl.search=new URL(import.meta.url).search;
+ loadCadVehicle(T,{url:cadUrl.href,frame,wheels,rollers,partGroups:{...partGroups,diff:diffGroup},keep:[hubMotor]}).then(()=>{
+  vehicleRoot.updateMatrixWorld(true);fitBounds();renderWidth=0;registerMaterials();updateHighlight();
+  document.body.dataset.vehicleModel='cad';draw=true;
+ }).catch(error=>{console.warn('Vaccino CAD modeli yüklenemedi, temsili model gösteriliyor.',error);});
  let focusContext=null,focusIds=new Set(),isolation=true;
  function owner(mesh,variant){
   for(let node=mesh;node;node=node.parent){

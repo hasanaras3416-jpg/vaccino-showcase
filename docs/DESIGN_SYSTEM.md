@@ -15,7 +15,7 @@ A site that looks like a **premium automotive design studio made it**, not a sch
 - No indiscriminate gradients, glowing neon borders, stacked generic cards, unnecessary spinners or random decorative icons.
 
 ## Home hero
-- Present the inherited V2 chassis and wheels in the lower front three-quarter view. The home scene has a warm key light, a cool rim light and soft fill over a graphite backdrop. Keep the draft exterior shell and its controls out of the default views until the exterior design is ready.
+- Present the Vaccino v3.1 CAD vehicle (chassis, suspension, wheels and installed systems) in the lower front three-quarter view. The home scene has a warm key light, a cool rim light and soft fill over a graphite backdrop. Keep the draft exterior shell and its controls out of the default views until the exterior design is ready.
 - Render the hero in a single viewport-wide canvas. Compose the vehicle to the right of the copy on desktop and above it at 900 px and under by shifting the camera projection and fitting the model bounds. Copy is an overlay. Only its links and the restore button capture pointer input.
 - Keep the vehicle and editorial typography as the two main elements. Use the existing Showroom and Engineering links, and reserve champagne for small accents and focus cues.
 - The lion reveal moves from a distant pose to the composed home view. Close the intro after the last camera frame and leave navigation closed. Keep vertical scrolling available on touch screens, share the inspection state across mouse, touch and keyboard, and show the static illustration when WebGL is unavailable.

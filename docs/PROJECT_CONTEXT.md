@@ -1,6 +1,6 @@
 # Vaccino 2027 — Showcase Project Context
 
-**Last synchronized:** 2026-11-21  
+**Last synchronized:** 2026-12-03  
 **Status:** design direction agreed; interactive site in active development.
 
 ## Goal
@@ -13,7 +13,7 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 
 ## Existing functional implementation
 - Public showcase repo; hash routes and static HTML/CSS/JS ES modules.
-- Three.js/WebGL vehicle scene is a **representative** design; its mechanics are not physical validation.
+- The vehicle scene loads the team's **real Vaccino v3.1 CAD assembly** as a simplified GLB (`platform/assets/vehicle/vaccino_v31.glb`, ~3.7 MB, loaded lazily by `platform/src/cad-vehicle.js`). Until it loads, or if it fails, the earlier procedural model is shown. Computed checks (FEM, kinematics, interference) exist in the engineering repository; physical tests are still pending, so never present them as test results.
 - Intro uses lion/Vaccino brand asset.
 - `#/overview`: full-viewport interactive vehicle hero, lion-triggered camera approach and editorial storytelling.
 - `#/experience/showroom`: chassis showroom. The draft exterior source remains available for future integration, while default public routes and Reset show the chassis.
@@ -35,12 +35,18 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 - For a replacement GLB, export a standing pilot facing +Z with +Y up and feet at ground level. Set three named empty nodes in the desired camera target positions: `FocusHelmet`, `FocusSuit`, and `FocusGlove`. Review their close-up distances and camera angles in `platform/src/driver.js`.
 - The lazy GLB loader is the MIT-licensed GLTFLoader and BufferGeometryUtils from [Three.js 0.160.1](https://github.com/mrdoob/three.js/tree/r160), bundled against the application's existing Three.js global. The loader and GLB share the app release query. Automatic pixel density follows the vehicle policy of 1× at 700 px and below, capped at 1.35× above it.
 
-## Known next step
-A **new chassis** may be provided by the actual CAD designer later. Until supplied and explicitly approved, **do not replace the current vehicle/chassis**; produce independent visual comparisons if requested.
+## CAD vehicle (approved 2026-12-03)
+The team captain approved publishing the real CAD as a **simplified visual GLB** (no STEP/STL). Regenerate it from the engineering repository:
+`cad run araclar/site_glb.py` → gltf-transform (dedup, weld, simplify, quantize, normals removed) → copy to `platform/assets/vehicle/`, then
+`python3 araclar/site_veri_guncelle.py <this repo>/platform/data/project.json` to refresh part texts, markers and dimensions.
+- GLB node names equal site part ids (`frame`, `suspension`, `brake`, `steering`, `motor`, `diff`, `battery`, `drive`, `seat`, `hmi`, `pc`, `camera`, `power`) plus wheel groups `wheel_fl/fr/rl/rr` in wheel-centre coordinates.
+- Frame: metres, forward −X, up +Y, right −Z, ground y=0; axles x=−1.0/+1.0, half track 0.505, tyre radius 0.279.
+- Normals are computed in the browser with a 32° crease angle; brake lines carry front (blue) / rear (copper) circuit colours.
 
 ## Technical factual boundaries
-- Transmission concept A under evaluation: one hub motor within the **right rear wheel**, with the left rear wheel free. The visualization uses a translucent right wheel and an illustrative battery reserve near the former differential. The hub, mount compatibility, battery clearance, weight distribution, wiring and service access await engineering verification.
-- Transmission concept B under evaluation: central BLDC, belt/pulley, differential and axle shafts to both rear wheels. The configurator reuses this geometry, the existing battery reserve and the coupled/coasting demonstration. Both configurations and transitions illustrate architecture only. Any efficiency and dynamics differences require validation.
+- **Decided:** 48 V 1000 W motor with integrated reduction and differential, two jointed half shafts. No belt, no clutch.
+- Historical concept A: one hub motor within the **right rear wheel**, with the left rear wheel free. The visualization uses a translucent right wheel and an illustrative battery reserve near the former differential. The hub, mount compatibility, battery clearance, weight distribution, wiring and service access await engineering verification.
+- Historical concept B: central BLDC, belt/pulley, differential and axle shafts to both rear wheels. The configurator reuses this geometry, the existing battery reserve and the coupled/coasting demonstration. Both configurations and transitions illustrate architecture only. Any efficiency and dynamics differences require validation.
 - Older two-hub sketch is historical, not approved alternative A.
 - Actual material choice, finished vehicle safety, dimensions of every part, driver clothing compliance, battery packaging and performance require verification.
 - Driver scene and Nextion screens are visual demonstrations, never specification sheets.
