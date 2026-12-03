@@ -30,25 +30,30 @@ Bu kartı üretime vermeden önce deneyimli gözlerin bakmasını istiyoruz. Bu 
 
 ## 3. Görüşünüzü özellikle almak istediğimiz konular
 
-**Güç katı ve yerleşim**
+### Güç katı ve yerleşim
+
 1. Faz hücresi yerleşimi: MOSFET'ler, sürücü ve dekuplaj kondansatörleri arasındaki akım döngüsü yeterince küçük mü? (`06_Gorseller/pcb_on_yuz.png`, faz A/B/C üstte)
 2. Şönt Kelvin bağlantıları net-tie ile pedin dış tarafından alınıyor. Bu yaklaşım ve kuvvetlendiriciye giden yollar uygun mu?
 3. Şönt GND dönüşü GND düzlemine faz başına 7/5/7 via (0.8/0.4 mm) ile iniyor. 20 A tepe için yeterli mi?
 4. Anahtarlama düğümünde snubber yeri var ama takılmıyor (DNP). İlk testte gerekir mi?
 
-**Analog ve kontrol**
+### Analog ve kontrol
+
 5. Gerilim ölçüm hatları (VA/VB/VC_SENSE) otomatik yönlendirmede uzun gidiyor; GND düzleminin üzerinde ve RC filtreli. Kabul edilebilir mi, yoksa elle kısaltılmalı mı?
 6. Akım ölçümü: G=20 fark kuvvetlendirici, 1.65 V ofset, ±75 A ölçüm aralığı, 437 kHz bant. Sizce mantıklı mı?
 
-**Güvenlik ve dayanıklılık**
+### Güvenlik ve dayanıklılık
+
 7. ESTOP zinciri: donanım AND kapıları + TIM1 break. Eksik bir hata senaryosu görüyor musunuz?
 8. DC link: 4× 220 µF / 100 V elektrolitik + 2.2 µF MLCC'ler. Motor nominali ~6 A, tepe 20 A. Yeterli mi?
 9. 48–60 V netlerinde 0.6 mm aralık (IPC-2221B B2). Araç ortamı (titreşim, nem) için ek önlem (konformal kaplama) önerir misiniz?
 
-**Üretim**
+### Üretim
+
 10. DFM: en ince yol/aralık 0.15 mm, via 0.3/0.6 mm, en yakın SMD ped kenara 2.5 mm. Çalıştığınız fabrikalar için sorun var mı?
 
-**Yazılım (isteğe bağlı)**
+### Yazılım (isteğe bağlı)
+
 11. Koruma eşikleri (`firmware/driver/core/mc_config.h`): faz akımı 40 A (ilk denemelerde 25 A önerildi), aşırı gerilim 58 V, düşük gerilim 32 V, MOSFET sıcaklık sınırı 105 °C.
 
 ## 4. Bilinen sınırlar (zaten farkındayız)
@@ -58,19 +63,25 @@ Bu kartı üretime vermeden önce deneyimli gözlerin bakmasını istiyoruz. Bu 
 - Motor ve araç parametreleri simülasyonda tahmin.
 - KiCad 7 komut satırında ERC yok; şema netlist tabanlı bir betikle doğrulandı.
 
+<div style="page-break-before: always"></div>
+
 ## 5. Geri bildirim tablosu
 
 Önem: **K** = kritik (üretimden önce düzeltilmeli) · **Ö** = önemli (ilk revizyonda) · **T** = tavsiye
 
-| # | Konu / dosya / parça | Bulgu | Önem (K/Ö/T) | Önerilen çözüm |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
-| 7 | | | | |
-| 8 | | | | |
+<table class="feedback">
+<colgroup><col style="width:4%"><col style="width:22%"><col style="width:36%"><col style="width:10%"><col style="width:28%"></colgroup>
+<tr><th>#</th><th>Konu / dosya / parça</th><th>Bulgu</th><th>Önem (K/Ö/T)</th><th>Önerilen çözüm</th></tr>
+<tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>7</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>8</td><td></td><td></td><td></td><td></td></tr>
+</table>
 
-**Değerlendiren:** ____________________  **Tarih:** ____________  **Genel görüş:** ☐ Üretime verilebilir  ☐ Düzeltmelerle verilebilir  ☐ Önce büyük değişiklik gerekli
+**Değerlendiren:** ______________________________ **Tarih:** ______________
+
+**Genel görüş:** ☐ Üretime verilebilir  ☐ Düzeltmelerle verilebilir  ☐ Önce büyük değişiklik gerekli

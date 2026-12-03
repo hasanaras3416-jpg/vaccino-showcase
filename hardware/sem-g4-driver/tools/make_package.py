@@ -41,6 +41,8 @@ blockquote { margin: 8px 0; padding: 6px 12px; border-left: 4px solid #e2b007; b
 img { max-width: 100%; display: block; margin: 8px auto; border-radius: 4px; }
 a { color: #0b5c45; }
 ul.task-list { list-style: none; padding-left: 1em; }
+table.feedback td { height: 15mm; border: 1px solid #c9d1cd; }
+table.feedback { table-layout: fixed; }
 """
 
 # (source markdown relative to ROOT, folder, pdf name, title)
