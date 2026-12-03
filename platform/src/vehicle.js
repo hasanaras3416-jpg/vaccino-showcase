@@ -7,6 +7,8 @@ import {addMechanicalDetails} from './mechanical-details.js';
 import {createCameraMotion} from './camera-motion.js';
 import {createHubMotor,createDrivetrainTransition} from './drivetrain-configurator.js';
 import {loadCadVehicle} from './cad-vehicle.js';
+import {createKinematics} from './vehicle-kinematics.js';
+import {createFlowLines} from './flow-lines.js';
 import {vehicleLayout,checkVisualEnvelopes} from './vehicle-layout.js';
 import {record, parameters, state as workspaceState, inspectionSystem, activeDrivetrain} from './store.js';
 export let vehicleApi;
@@ -152,7 +154,7 @@ try{
  const homeRim=new T.DirectionalLight(0xe2ebff,1.65);homeRim.position.set(2,3,-4);
  const homeBounce=new T.HemisphereLight(0xf4f6ff,0x353334,.65);
  homeLights.add(homeKey,homeRim,homeBounce);scene.add(homeLights);homeLights.visible=false;
- let exploded=false, batteryHidden=false, playing=false, lastNow=0, focusGoal=null;
+ let exploded=false, batteryHidden=false, playing=false, lastNow=0, focusGoal=null, kinematics=null, kinRest=true;
  const frame=new T.Group(),body=new T.Group(),wheels=new T.Group(),rollers=[];
  const vehicleRoot=new T.Group();vehicleRoot.name='vaccino-v2-vehicle';scene.add(vehicleRoot);vehicleRoot.add(frame,body,wheels);body.visible=false;
  const studio=createStudio(T,render,scene,vehicleRoot,()=>{draw=true});
@@ -361,7 +363,8 @@ try{
   marker.visible=false;
   return marker;
  });
- let brakeFlow=false;
+ let brakeFlow=false, elecFlow=false, elecGroup=null;
+ const elecLines=[], elecMarkers=[];
  // Upper and lower wishbones, uprights and spring-damper units.
  function coilover(a,b,parent){
   const v=new T.Vector3(...a),w=new T.Vector3(...b),axis=w.clone().sub(v);
@@ -621,6 +624,17 @@ try{
  loadCadVehicle(T,{url:cadUrl.href,frame,wheels,rollers,partGroups:{...partGroups,diff:diffGroup},keep:[hubMotor]}).then(()=>{
   vehicleRoot.updateMatrixWorld(true);fitBounds();renderWidth=0;registerMaterials();updateHighlight();
   vehicleRoot.visible=true;document.body.dataset.vehicleModel='cad';draw=true;
+  const kinUrl=new URL('../assets/vehicle/kinematik.json',import.meta.url);kinUrl.search=new URL(import.meta.url).search;
+  const hatUrl=new URL('../assets/vehicle/hatlar.json',import.meta.url);hatUrl.search=new URL(import.meta.url).search;
+  createFlowLines(T,{url:hatUrl.href}).then(h=>{
+   // fren akışı artık CAD hatlarını izler
+   for(const m of brakeMarkers)m.removeFromParent();brakeMarkers.length=0;brakeLines.length=0;
+   for(const f of h.fren){brakeLines.push({line:null,curve:f.curve});const m=mesh(new T.SphereGeometry(.009,10,8),new T.MeshBasicMaterial({color:f.color}),scene);m.visible=false;brakeMarkers.push(m);}
+   elecGroup=h.grup;vehicleRoot.add(elecGroup);
+   for(const e of h.elektrik){elecLines.push(e);const m=mesh(new T.SphereGeometry(e.tur==='48v'?.011:.008,10,8),new T.MeshBasicMaterial({color:e.color}),scene);m.visible=false;elecMarkers.push(m);}
+   draw=true;
+  }).catch(e=>console.warn('Hat verisi yüklenemedi',e));
+  return createKinematics(T,{url:kinUrl.href,frame,wheels,rollers}).then(k=>{kinematics=k;draw=true;});
  }).catch(error=>{vehicleRoot.visible=true;draw=true;console.warn('Vaccino CAD modeli yüklenemedi, temsili model gösteriliyor.',error);});
  let focusContext=null,focusIds=new Set(),isolation=true;
  function owner(mesh,variant){
@@ -786,6 +800,13 @@ try{
     if(!reducedMotion.matches)draw=true;
    }
   }
+  const showElec=elecFlow&&workspaceState.route==='electrical'&&!!elecGroup;
+  if(elecGroup&&elecGroup.visible!==showElec){elecGroup.visible=showElec;draw=true;}
+  for(const [index,marker] of elecMarkers.entries()){
+   if(marker.visible!==showElec)draw=true;
+   marker.visible=showElec;
+   if(showElec){const phase=reducedMotion.matches?.5:(now/(elecLines[index].tur==='veri'?900:1700)+index*.17)%1;elecLines[index].curve.getPointAt(phase,marker.position);if(!reducedMotion.matches)draw=true;}
+  }
   if(bodyShell.tick(dt,!inHome&&experienceState.hatchOpen&&!document.body.classList.contains('presentation-active')))draw=true;
   if(focusGoal){target.lerp(focusGoal,.12);if(target.distanceTo(focusGoal)<.001)focusGoal=null;draw=true;}
   const destination=exploded?1:0;
@@ -795,7 +816,7 @@ try{
   if(experienceState.active&&experienceState.environment==='track'&&!document.body.classList.contains('presentation-active')){
    const next=simulation.state.distance/.269,delta=next-wheelSpin;wheelSpin=next;for(const w of rollers)w.wheel.rotation.z=wheelSpin;largePulley.rotation.z=wheelSpin;smallPulley.rotation.z=wheelSpin*largeR/smallR;carrier.rotation.z=wheelSpin;drivenHub.rotation.z=smallPulley.rotation.z;for(const a of axleWitnesses)a.rotation.z=wheelSpin;for(const a of axleGroup.children)if(a.geometry?.type==='CylinderGeometry')a.rotateY(delta);if(engaged){rotor.rotation.z=smallPulley.rotation.z;sleeve.rotation.z=rotor.rotation.z;}if(Math.abs(delta)>.000001)draw=true;
   }else if(playing||now<demoEnd){
-   wheelSpin+=dt*2;
+   wheelSpin+=dt*2;if(kinematics){kinematics.tick(dt);kinRest=false;}
    for(const {wheel} of rollers)wheel.rotation.z=wheelSpin;
    if(driveline.visible){
     largePulley.rotation.z=wheelSpin;smallPulley.rotation.z=wheelSpin*largeR/smallR;axleGroup.rotation.z=0;
@@ -807,6 +828,7 @@ try{
    }
    draw=true;
   }else if(beltMaterial.color.getHex()!==0x292b30){beltMaterial.color.setHex(0x292b30);draw=true}
+  if(!(playing||now<demoEnd)&&kinematics&&!kinRest){kinematics.reset();kinRest=true;draw=true;}   // durunca nötr duruşa dön
   if(!draw)return;draw=false;
   for(let i=0;i<72;i++){const u=((i/72-wheelSpin*largeR/beltLength)%1+1)%1;const p=beltCurve.getPointAt(u),t=beltCurve.getTangentAt(u);scratch.position.set(p.x,p.y,pulleyZ);scratch.rotation.set(0,0,Math.atan2(t.y,t.x));scratch.scale.set(1,1,1);scratch.updateMatrix();beltMarks.setMatrixAt(i,scratch.matrix);}beltMarks.instanceMatrix.needsUpdate=true;
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -916,6 +938,7 @@ try{
  function moveCamera(pose){cameraMotion.moveTo(pose,800);draw=true;}
 
  select('frame');focusGoal=null;rad=4.04;refreshDrive();vehicleApi={state:()=>({drivetrain:{variant:activeDrivetrain()?workspaceState.drivetrain:'central',transitioning:drivetrain.active,blend:drivetrain.blend,centralVisible:driveline.visible,hubVisible:hubMotor.visible,batteryPosition:batteryPack.position.toArray(),hubPosition:rightRearWheel.position.toArray()},shell:bodyShell.state(),world:world.state(),graphics:studio.status(),brakeFlow,cameraTransition:cameraMotion.active,layoutChecks:checkVisualEnvelopes(),focusContext,isolation,focusedParts:[...focusIds],engaged,playing,exploded,batteryHidden,hideWheels,wheelSpin,chosen,camera:{az,el,rad,target:target.toArray()},visible:{body:body.visible,frame:frame.visible,battery:batterySupport.visible,guard:guard.visible,wheels:wheels.visible},explodePosition:motorGroup.position.toArray(),rotor:rotor.rotation.z,carrier:carrier.rotation.z,sleeve:sleeve.position.z,small:smallPulley.rotation.z,large:largePulley.rotation.z,meshes:render.info.render.calls}),setStudioPose(pose,duration){cameraMotion.moveTo(pose,duration);},resetHomeView,applyDrivetrain,drivetrainTransitioning:()=>drivetrain.active,resetVehicleView:()=>$('reset').click(),toggleBrakeFlow(){if(focusContext!=='braking')focusSystem('braking',inspectionSystem()?.parts);brakeFlow=!brakeFlow;draw=true;return brakeFlow;},setShell,moveCamera,experienceState:()=>world.state(),shellState:()=>bodyShell.state(),captureView,restoreView,presentScene,setAnimating,setEngaged,setQuality,setShadows,select,inspect,focusSystem,clearFocus,isolate:enabled=>{isolation=enabled;updateHighlight();draw=true;}};
+ vehicleApi.toggleElecFlow=()=>{elecFlow=!elecFlow;draw=true;return elecFlow;};
  window.vaccino=vehicleApi;
  document.body.dataset.webgl='ready';
  requestAnimationFrame(loop);

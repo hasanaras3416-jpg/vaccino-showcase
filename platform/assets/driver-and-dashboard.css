@@ -123,3 +123,11 @@ body[data-route=driver] #workspace { padding-block:clamp(1.25rem, 3.4vw, 3.75rem
 .nextion-diagnostics strong {color:#e4c68b;letter-spacing:.1em}
 .nextion-diagnostics p {padding:7px 0;color:#b4c5c7}
 @media(max-width:600px){.nextion-entry{padding:21px}}
+
+/* Sürücü Stüdyosu: önerilen ürün kartı */
+.driver-product{display:grid;gap:4px;margin:14px 0 6px;padding:14px 16px;border:1px solid rgba(203,185,139,.35);border-radius:10px;background:rgba(23,27,30,.7);max-width:360px}
+.driver-product-eyebrow{font-size:.66rem;letter-spacing:.18em;color:#cbb98b}
+.driver-product strong{font-size:1.05rem;color:#f5f2ed;font-weight:600}
+.driver-product-std{font-size:.8rem;color:rgba(245,242,237,.62)}
+.driver-product a{justify-self:start;margin-top:6px;font-size:.85rem;color:#cbb98b;text-decoration:none;border-bottom:1px solid rgba(203,185,139,.45)}
+.driver-product a:hover,.driver-product a:focus-visible{color:#f5f2ed;border-color:#f5f2ed}

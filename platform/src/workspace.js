@@ -1,3 +1,5 @@
+import {electricalSchematic} from './electrical-schematic.js';
+import {seasonCards} from './season-cards.js';
 import {record, parameters, format, state, part, inspectionSystem, activeDrivetrain} from './store.js';
 import {initializeSeason, loadBrandLogo} from './season.js';
 
@@ -228,12 +230,13 @@ function systemBrief(route, entry) {
     target.append(disclosure('Hesaplamalar',calc));
   }
   if(route==='electrical'){
-    const power=make('div',null,'power-diagram');
-    const trunk=diagram(['Batarya ve BMS','Koruma ve güç dağıtımı']);
-    const branches=make('div',null,'power-branches');
-    branches.append(diagram(['Motor sürücüsü','BLDC motor']),diagram(['DC/DC dönüştürücü','Araç bilgisayarı, kontrol ve sensör beslemeleri']));
-    power.append(trunk,branches,paragraph('Akış ve kablaj temsilidir. Koruma elemanları, DC/DC seçimi ve bağlantılar doğrulanacak.','muted'));
-    target.append(disclosure('Güç dağıtımı',power));
+    const flow=make('button','Elektrik akışını göster');
+    flow.id='elec-flow';
+    flow.setAttribute('aria-pressed','false');
+    flow.onclick=()=>flow.setAttribute('aria-pressed',String(vehicleApi?.toggleElecFlow?.()||false));
+    actions.append(flow);
+    const yer=document.getElementById('electrical-flow');
+    if(yer&&!yer.querySelector('.elec-schematic'))yer.append(electricalSchematic());
   }
 }
 function applySceneFocus() {
@@ -309,7 +312,8 @@ function syncViewerControls({closeSettings=true}={}){
   const transmission=state.route==='mechanical'&&state.sub==='transmission';
   const central=transmission&&state.drivetrain==='central';
   $('engage').hidden=!central;
-  $('play').hidden=scoped&&!transmission;
+  const suspension=state.route==='mechanical'&&state.sub==='suspension';
+  $('play').hidden=scoped&&!transmission&&!suspension;   // süspansiyon sekmesinde yaylanma + direksiyon animasyonu
   $('part-open').hidden=scoped;
   viewer.querySelectorAll('[data-general-view]').forEach(button=>{button.hidden=scoped;});
   viewer.querySelectorAll('[data-transmission-view]').forEach(button=>{button.hidden=scoped&&!central;});
@@ -398,10 +402,12 @@ function filesAndTeam() {
   }));
   $('competition-media').replaceChildren(mediaFrame(record.presentation.competitionMedia,'gallery-media'));
   const rules='https://www.shellecomarathon.com/about/global-rules.html';
+  const goals=$('team-goals');
+  if(goals&&!goals.querySelector('.season'))goals.prepend(seasonCards());   // Wrapped tarzı sezon kartları; ayrıntılı kayıt altta kalır
   const competitions=[
-    ['TEKNOFEST','Robotaksi','Özgün Araç Yarışması','Özgün araçlarda otonom sürüşü sınamak.','Vaccino V2 üzerinde algılama, karar ve araç kontrolünü birleştirmek.','Kamera, araç bilgisayarı, direksiyon ve fren.','https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'],
+    ['TEKNOFEST','Robotaksi','Özgün Araç Yarışması','Özgün araçlarda otonom sürüşü sınamak.','Vaccino v3.1 üzerinde algılama, karar ve araç kontrolünü birleştirmek.','ZED 2i ve Hesai JT128, Jetson AGX Orin, motorlu fren ve step motorlu direksiyon.','https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'],
     ['Shell Eco-marathon','Autonomous Driving Competition','','Kapalı parkurda otonom sürüş görevlerini tamamlamak.','Parkur takibi ve araç kontrolünü demo ortamından araç testine taşımak.','Algılama, şerit takibi ve kontrol.',rules],
-    ['Shell Eco-marathon','Mileage Challenge','','Pist üzerinde enerji verimliliğini karşılaştırmak.','Aktarma ve enerji tüketimi varsayımlarını ölçümle sınamak.','BLDC motor, kayış-kasnak, batarya ve enerji modeli.',rules]
+    ['Shell Eco-marathon','Mileage Challenge','','Pist üzerinde enerji verimliliğini karşılaştırmak.','Aktarma ve enerji tüketimi varsayımlarını ölçümle sınamak.','Diferansiyelli 48 V motor, SEM-G4 sürücü, 15s3p LFP batarya ve enerji modeli.',rules]
   ];
   const organizerLogos={'TEKNOFEST':'teknofest-logo.png','Shell Eco-marathon':'shell-logo.png'};
   $('competition-record').replaceChildren(...competitions.map(([organizer,title,category,purpose,goal,systems,url])=>{
