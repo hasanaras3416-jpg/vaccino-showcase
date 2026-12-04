@@ -74,3 +74,12 @@
   .season-card,.sc-inner,.season-pack-strip{transition:none}.season-pack.is-open .season-pack-face{animation:none}
   .season-card.is-final.is-active .sc-sparkles i{animation:none;opacity:.8}}
 @media (max-width:600px){.season{padding:52px 12px 40px;border-radius:12px}}
+
+/* logo görsel alanı: kartın ön yüzünü kaplar */
+.sc-body.has-art{position:relative;background:var(--art,#fff);padding-top:0}
+.sc-art{position:absolute;inset:0 0 34% 0;display:grid;place-items:center;padding:9% 8% 4%}
+.sc-art img{width:100%;height:100%;object-fit:contain;display:block}
+.sc-body.has-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0 50%,rgba(21,24,27,.86) 64%,var(--card) 74%);pointer-events:none}
+.sc-body.has-art>:not(.sc-art){position:relative;z-index:1}
+.season-card.is-final .sc-body.has-art{background:#000}
+.season-card.is-final .sc-art{padding:4% 10% 0}

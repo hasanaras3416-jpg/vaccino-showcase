@@ -21,7 +21,7 @@ const KARTLAR = [
    sistem: 'Diferansiyelli 48 V 1 kW motor, SEM-G4 sürücü, 15s3p LFP batarya, düşük sürtünmeli göbekler.',
    link: 'https://www.shellecomarathon.com/about/global-rules.html'},
 ];
-const SEZON = {ad: 'Vaccino v3.1', alt: 'Sezon kartı', stat: [['Kütle', '≈ 149 kg'], ['Dingil', '2000 mm'], ['Şase', '105 boru'], ['Enerji', '864 Wh']]};
+const SEZON = {ad: 'Vaccino v3.1', alt: 'Sezon kartı', logo: 'vaccino-logo.png', kurum: 'Vaccino', zemin: '#000000', stat: [['Kütle', '≈ 149 kg'], ['Dingil', '2000 mm'], ['Şase', '105 boru'], ['Enerji', '864 Wh']]};
 
 const az = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -30,8 +30,11 @@ function kartOn(k, i, toplam) {
   const on = h('div', 'sc-face sc-front');
   const sirt = h('div', 'sc-spine'); sirt.append(h('span', 'sc-spine-brand', 'VACCINO 2027'), h('span', 'sc-spine-no', `${i + 1}/${toplam}`));
   const govde = h('div', 'sc-body');
-  if (k.logo) { const img = h('img', 'sc-logo'); img.alt = k.kurum; img.src = `assets/branding/${k.logo}`; govde.append(img); }
-  else govde.append(h('span', 'sc-mark', 'V'));
+  if (k.logo) {                                   // logo kartın bütün görsel alanını kaplar; yazılar altta koyu geçişin üstünde
+    govde.classList.add('has-art'); govde.style.setProperty('--art', k.zemin || '#ffffff');
+    const sanat = h('div', 'sc-art'); const img = h('img'); img.alt = k.kurum; img.src = `assets/branding/${k.logo}`; img.decoding = 'async';
+    sanat.append(img); govde.append(sanat);
+  } else govde.append(h('span', 'sc-mark', 'V'));
   govde.append(h('h3', 'sc-title', k.ad), h('p', 'sc-sub', k.alt));
   const stats = h('dl', 'sc-stats');
   for (const [a, b] of k.stat) { const d = h('div'); d.append(h('dt', null, a), h('dd', null, b)); stats.append(d); }
