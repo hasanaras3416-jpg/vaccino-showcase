@@ -78,7 +78,7 @@ export async function createKinematics(T, {url, frame, wheels, rollers}) {
   function poz(t) {
     const [yl, yr] = anahtar(t, YAY), rk = anahtar(t, KRM);
     const dyK = {on_sol: yl, arka_sol: yl, on_sag: yr, arka_sag: yr};
-    const rkK = k => (k.startsWith('on') ? (k.endsWith('sol') ? rk : -rk) : 0);
+    const rkK = k => (k.startsWith('on') ? rk : 0);   // sağ köşe aynalaması tabloda yapıldı (site_kinematik.py); burada tekrar ters çevrilmez
     for (const p of parcalar) { const m = matris(p.kose, p.grup, dyK[p.kose], rkK(p.kose)); if (m) uygula(p, m); }
     for (const s of sar) { const m = matris(s.kose, 'dik', dyK[s.kose], rkK(s.kose)); if (m) uygula(s, m); }
     const aci = rk / RM * Math.PI * tablo.kolon.tam_tur_derece / 180;
