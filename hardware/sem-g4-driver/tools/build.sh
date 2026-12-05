@@ -41,9 +41,11 @@ if [[ " $* " == *" --pcb "* ]]; then
     else
       python3 router.py "$B" 4
     fi
+    python3 cleanup_pcb.py "$B"            # >= 0.2 mm tracks, dangling vias/segments (DRC-checked)
     python3 chamfer_corners.py "$B"        # 90° / acute corners -> 45° chamfers (DRC-checked)
     python3 chamfer_corners.py "$B" 0.2    # second pass, smaller cut for tight spots
-    python3 fix_holes.py "$B"          # drill-to-drill >= 0.5 mm (vias next to THT pins)
+    python3 fix_holes.py "$B"              # drill-to-drill >= 0.5 mm (vias next to THT pins)
+    python3 stitch_gnd.py "$B"             # 2 layers: tie every GND pour island to the other layer
     python3 fill_zones.py "$B"
     fab
   fi

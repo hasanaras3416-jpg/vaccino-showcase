@@ -37,10 +37,12 @@ for lay in ("In1.Cu", "In2.Cu"):
     txt = txt.replace("(layer %s\n      (type signal)" % lay, "(layer %s\n      (type power)" % lay)
 # Freerouting checks copper clearance but not drill-to-drill spacing (JLC: 0.5 mm).  Routing
 # with 0.65 mm via pads makes 0.65 + 0.15 clearance = 0.8 mm pitch -> 0.5 mm between 0.3 mm holes.
-txt = txt.replace("Via[0-3]_600:300_um", "Via[0-3]_650:300_um")
-i = txt.index('(padstack "Via[0-3]_650:300_um"')
-j = txt.index("(attach", i)
-txt = txt[:i] + txt[i:j].replace(" 600)", " 650)") + txt[j:]
+import re
+txt = re.sub(r"Via\[0-(\d)\]_600:300_um", r"Via[0-\1]_650:300_um", txt)
+m = re.search(r'\(padstack "Via\[0-\d\]_650:300_um"', txt)
+if m:
+    j = txt.index("(attach", m.start())
+    txt = txt[:m.start()] + txt[m.start():j].replace(" 600)", " 650)") + txt[j:]
 open(dsn, "w", encoding="utf-8").write(txt)
 print("DSN: %s (%d locked items, inner layers = planes)" % (dsn, n))
 

@@ -1,77 +1,84 @@
 Kategori,Referanslar,Adet,Değer,Footprint,Üretici,MPN,Takılacak,Doğrulama,Not
-Entegreler,U8 U9 U10 U11 U12 U13 U14,7,74LVC1G08,SOT-23-5,Texas Instruments,SN74LVC1G08DBVR,Evet,,EN_HW = ESTOP_OK & DRV_EN_MCU
-Entegreler,U2,1,AP63205WU,TSOT-23-6,Diodes Inc.,AP63205WU-7,Evet,,"32 V, 2 A, 1.1 MHz"
-Entegreler,U4 U5 U6,3,LM5109BMA,SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,LM5109BMAX/NOPB,Evet,,"100 V yarım köprü sürücü, 1 A"
-Entegreler,U1,1,LM5164DDA,HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias,Texas Instruments,LM5164DDAR,Evet,,"100 V, 1 A COT buck"
-Entegreler,U7,1,STM32G474RET6,LQFP-64_10x10mm_P0.5mm,STMicroelectronics,STM32G474RET6,Evet,,"170 MHz Cortex-M4F, 6 OPAMP, 7 COMP, HRTIM"
-Entegreler,U15,1,TJA1051T/3,SOIC-8_3.9x4.9mm_P1.27mm,NXP,"TJA1051T/3,118",Evet,,
-Entegreler,U3,1,TLV75733PDBV,SOT-23-5,Texas Instruments,TLV75733PDBVR,Evet,,1 A LDO
-MOSFET,Q1 Q2 Q3 Q4 Q5 Q6,6,BSC035N10NS5,TDSON-8-1,Infineon,BSC035N10NS5ATMA1,Evet,,"100 V, 3.5 mΩ, SuperSO8"
-Diyot / LED / TVS,D8,1,BAT54S,SOT-23,Nexperia,BAT54S,Evet,,5 V girişi ~3.6 V'a kıskaçlar (reset'te pin analog modda)
-Diyot / LED / TVS,D3 D4 D5,3,ES1D,D_SMA,onsemi,ES1D,Evet,,"Bootstrap diyot, 200 V ultra hızlı"
-Diyot / LED / TVS,D2,1,GREEN PWR,LED_0603_1608Metric,Lite-On,LTST-C191KGKT,Evet,,
-Diyot / LED / TVS,D6,1,GREEN STATUS,LED_0603_1608Metric,Lite-On,LTST-C191KGKT,Evet,,
-Diyot / LED / TVS,D9,1,NUP2105L,SOT-23,onsemi,NUP2105LT1G,Evet,,CAN ESD koruması
-Diyot / LED / TVS,D7,1,RED FAULT,LED_0603_1608Metric,Lite-On,LTST-C191KRKT,Evet,,
-Diyot / LED / TVS,D1,1,SMCJ58A,D_SMC,Littelfuse,SMCJ58A,Evet,,"TVS, 58 V standoff (13S tam dolu 54.6 V)"
-Bobin,L2,1,4.7uH 2A,L_Bourns_SRN6045TA,Bourns,SRN6045TA-4R7M,Evet,,
-Bobin,L1,1,47uH 1.5A,L_Bourns_SRR1260,Bourns,SRR1260-470M,Evet,,
-Ferrit,FB1,1,600R@100MHz,L_0805_2012Metric,Murata,BLM21PG601SN1D,Evet,,Analog besleme filtresi
-Kristal,Y1,1,8MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-8.000MHZ-B2-T,Evet,,CL=18 pF -> 2x 27 pF (stray ~4.5 pF)
-Sigorta,F1,1,500mA,Fuse_1206_3216Metric,Bel Fuse,0ZCJ0050AF2E,Evet,,Harici 5 V çıkış koruması
-Direnç,R44,1,1.65k,R_0603_1608Metric,,,Evet,,1.65k/2.2k: 3 kuvvetlendiricinin ~7k yükü altında 1.66 V (SPICE)
-Direnç,R77 R78,2,100R,R_0603_1608Metric,,,Evet,,
-Direnç,R3,1,100k,R_0603_1608Metric,,,Evet,,100k -> 300 kHz (datasheet örneği ile aynı)
-Direnç,R46 R48 R50 R52,4,100k,R_0805_2012Metric,,,Evet,,
-Direnç,R8 R9 R12 R13 R16 R17 R20 R21 R24 R25 R28 R29 R54 R55 R56 R57 R66 R68 R70 R72 R74,21,10k,R_0603_1608Metric,,,Evet,,Boot sırasında kapalı tut
-Direnç,R2,1,110k,R_0603_1608Metric,,,Evet,,
-Direnç,R76,1,120R,R_0603_1608Metric,,,Evet,,
-Direnç,R1,1,1M,R_0603_1608Metric,,,Evet,,UVLO açılış 1.5 V x (1M+110k)/110k = 15.1 V (datasheet: üst direnç ~1 MΩ)
-Direnç,R58 R59 R61 R63 R65 R67 R71 R73,8,1k,R_0603_1608Metric,,,Evet,,
-Direnç,R32 R34 R36 R38 R40 R42,6,1k 0.1%,R_0603_1608Metric,,,Evet,,
-Direnç,R14 R22 R30,3,1mR 3W,R_2512_6332Metric,,WSLP25121L000FEA,Evet,Datasheet kontrolü,Akım şöntü
-Direnç,R7 R45,2,2.2k,R_0603_1608Metric,,,Evet,,
-Direnç,R69,1,20k,R_0603_1608Metric,,,Evet,,
-Direnç,R33 R35 R37 R39 R41 R43,6,20k 0.1%,R_0603_1608Metric,,,Evet,,
-Direnç,R10 R11 R18 R19 R26 R27,6,4.7R,R_0603_1608Metric,,,Evet,,"Gate direnci, EMI/hız ayarı"
-Direnç,R60 R62 R64 R79 R80,5,4.7k,R_0603_1608Metric,,,Evet,,
-Direnç,R4 R6,2,453k,R_0603_1608Metric,,,Evet,,Vout = 1.2 V x (1 + 453k/49.9k) = 12.1 V
-Direnç,R75,1,47k,R_0603_1608Metric,,,Evet,,Kablo koparsa DUR (fail-safe); 3.3 V girişte 2.7 V
-Direnç,R5,1,49.9k,R_0603_1608Metric,,,Evet,,
-Direnç,R47 R49 R51 R53,4,5.1k,R_0603_1608Metric,,,Evet,,
-Direnç,R15 R23 R31,3,2.2R,R_1206_3216Metric,,,Hayır (DNP),,RC snubber (opsiyonel)
-Termistör,TH1,1,10k B3380,R_0603_1608Metric,Murata,NCP18XH103F03RB,Evet,,MOSFET'lerin yanına yerleştir
-Kapasitör,C13 C19 C21 C28 C35 C52 C53 C54 C55 C56 C58 C60 C62 C65 C66 C67 C68 C69 C70 C71 C72 C76 C77 C78 C79 C80 C81 C82,28,100nF,C_0603_1608Metric,,,Evet,,VBAT pini
-Kapasitör,C5,1,100nF 100V,C_0805_2012Metric,,GRM21BR72A104KAC4L,Evet,,
-Kapasitör,C48,1,10nF,C_0603_1608Metric,,,Evet,,
-Kapasitör,C12,1,10uF 25V,C_0805_2012Metric,,GRM21BR61E106KA73L,Evet,,
-Kapasitör,C41 C43 C45 C49 C50 C51 C73 C74 C75,9,1nF,C_0603_1608Metric,,,Evet,,Fark filtresi ~80 kHz
-Kapasitör,C16 C17 C18 C47 C59 C61,6,1uF,C_0603_1608Metric,,,Evet,,VDDA
-Kapasitör,C20 C22 C27 C29 C34 C36,6,1uF 25V,C_0805_2012Metric,,,Evet,,Bootstrap kapasitörü
-Kapasitör,C7,1,2.2nF,C_0603_1608Metric,,,Evet,,BST kapasitörü
-Kapasitör,C6 C23 C24 C25 C30 C31 C32 C37 C38 C39,10,2.2uF 100V,C_1210_3225Metric,,GRM32ER72A225KA35L,Evet,,Köprüye en yakın dekuplaj
-Kapasitör,C1 C2 C3 C4,4,220uF 100V,CP_Radial_D12.5mm_P5.00mm,Panasonic,EEU-FR2A221,Evet,Datasheet kontrolü,Low-ESR DC link. SPICE: 10 A rms fazda 1.5 A/kond. (uygun); sürekli >15 A rms için >=3 A ripple polimer-hibrit seçin
-Kapasitör,C42 C44 C46,3,22pF,C_0603_1608Metric,,,Evet,,
-Kapasitör,C14 C15,2,22uF 10V,C_0805_2012Metric,,GRM21BR61A226ME44L,Evet,,
-Kapasitör,C10 C11,2,22uF 25V,C_1210_3225Metric,,GRM32ER71E226KE15L,Evet,,
-Kapasitör,C63 C64,2,27pF,C_0603_1608Metric,,,Evet,,
-Kapasitör,C8,1,3.3nF,C_0603_1608Metric,,,Evet,,Cr
-Kapasitör,C57,1,4.7uF,C_0805_2012Metric,,,Evet,,
-Kapasitör,C9,1,56pF,C_0603_1608Metric,,,Evet,,CB (datasheet tip-3 örneği)
-Kapasitör,C26 C33 C40,3,2.2nF 100V,C_0805_2012Metric,,,Hayır (DNP),,
+Entegreler,U12,1,74HC08,SOIC-14_3.9x8.7mm_P1.27mm,Nexperia / TI,74HC08D,Evet,,"Dörtlü AND; 2 kapı kullanılıyor, boştakilerin girişleri GND"
+Entegreler,U3,1,AMS1117-3.3,SOT-223-3_TabPin2,AMS,AMS1117-3.3,Evet,,1 A LDO. Yoksa LM1117-3.3 aynı pin dizilimi
+Entegreler,U4 U5 U6,3,IR2104S,SOIC-8_3.9x4.9mm_P1.27mm,Infineon,IR2104STRPBF,Evet,,"Yarım köprü sürücü, 600 V, dahili dead-time. IRS2104S de olur"
+Entegreler,U9 U10,2,LM393,SOIC-8_3.9x4.9mm_P1.27mm,STMicroelectronics,LM393DT,Evet,,"Faz A, B aşırı akım"
+Entegreler,U2,1,MP1584EN,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm,MPS,MP1584EN-LF-Z,Evet,,"28 V, 3 A buck"
+Entegreler,U13,1,SN65HVD230DR,SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,SN65HVD230DR,Evet,,"3.3 V CAN, 1 Mbit/s. Rs = GND: yüksek hız modu. Yoksa TJA1042T (5 V) kullanılabilir"
+Entegreler,U11,1,STM32F407VGT6,LQFP-100_14x14mm_P0.5mm,STMicroelectronics,STM32F407VGT6,Evet,,"168 MHz Cortex-M4F, CAN, 3 ADC (direnc.net stokta)"
+Entegreler,U7 U8,2,TLV9062IDR,SOIC-8_3.9x4.9mm_P1.27mm,Texas Instruments,TLV9062IDR,Evet,,"10 MHz RRIO, faz A ve B"
+Entegreler,U1,1,XL7015E1,TO-252-5_TabPin3,XLSEMI,XL7015E1,Evet,,"5-80 V (abs. 100 V) giriş, 0.8 A, 150 kHz. EN düşük = çalışır"
+MOSFET,Q1 Q2 Q3 Q4 Q5 Q6,6,IRFB4110PBF,TO-220-3_Vertical,Infineon,IRFB4110PBF,Evet,,"100 V, 3.7 mΩ, TO-220; alüminyum baraya izoleli vidalanır"
+Diyot / LED / TVS,D10,1,BAT54S,SOT-23,Nexperia,BAT54S,Evet,,5 V girişi ~3.6 V'a kıskaçlar
+Diyot / LED / TVS,D5 D6 D7,3,ES1D,D_SMA,Vishay,ES1D,Evet,,"Bootstrap diyot, 200 V 1 A hızlı (yoksa US1M)"
+Diyot / LED / TVS,D9,1,KIRMIZI FAULT,LED_0805_2012Metric,,,Evet,,
+Diyot / LED / TVS,D11,1,SM712,SOT-23,Semtech,SM712-02HTG,Evet,,"CAN hattı ESD/darbe koruması (-7/+12 V), direnc.net'te stokta"
+Diyot / LED / TVS,D1,1,SMBJ58A,D_SMB,STMicroelectronics / Littelfuse,SMBJ58A,Evet,,"TVS, 58 V standoff, 600 W (13S tam dolu 54.6 V). Yoksa P6KE68A (THT) aynı yere"
+Diyot / LED / TVS,D2,1,SS310,D_SMC,MCC / Taiwan Semi,SS310,Evet,,100 V 3 A Schottky (datasheet uygulama devresi)
+Diyot / LED / TVS,D3,1,SS34,D_SMA,MCC / Taiwan Semi,SS34,Evet,,40 V 3 A Schottky
+Diyot / LED / TVS,D4,1,YEŞİL PWR,LED_0805_2012Metric,,,Evet,,
+Diyot / LED / TVS,D8,1,YEŞİL RUN,LED_0805_2012Metric,,,Evet,,
+Bobin,L1,1,100uH 1A,L_12x12mm_H8mm,,,Evet,,"SMD güç bobini 12x12 mm, Isat >= 1 A"
+Bobin,L2,1,15uH 2A,L_7.3x7.3_H4.5,,,Evet,,SMD güç bobini 7x7 mm
+Ferrit,FB1,1,600R@100MHz,L_0805_2012Metric,,,Evet,,Analog besleme filtresi
+Kristal,Y1,1,8MHz,Crystal_SMD_5032-2Pin_5.0x3.2mm,,"8 MHz SMD 5032, CL 18-20 pF",Evet,,MCU'nun PH0/PH1 pinlerine en kısa yoldan
+Sigorta,F1,1,500mA,Fuse_1206_3216Metric,,,Evet,,"1206 PTC sigorta 0.5 A, harici 5 V çıkış koruması"
+Direnç,R47,1,1.5k,R_0805_2012Metric,,,Evet,,3.3 x 8.2/9.7 = 2.79 V -> 2.79 x 20.6 = 57.5 V
+Direnç,R81 R82,2,100R,R_0805_2012Metric,,,Evet,,
+Direnç,R3 R5 R6 R50 R52 R54 R56,7,100k,R_0805_2012Metric,,,Evet,,RFREQ 100k -> ~900 kHz (datasheet)
+Direnç,R11 R12 R18 R19 R25 R26,6,10R,R_0805_2012Metric,,,Evet,,Gate direnci
+Direnç,R10 R13 R14 R17 R20 R21 R24 R27 R28 R43 R44 R49 R58 R59 R60 R61 R70 R72 R74 R76 R78,21,10k,R_0805_2012Metric,,,Evet,,Boot sırasında alt FET'te sabit; ~SD zaten düşük
+Direnç,R80,1,120R,R_0805_2012Metric,,,Evet,,
+Direnç,R46,1,12k,R_0805_2012Metric,,,Evet,,
+Direnç,R9 R31 R33 R35 R37 R39 R41 R45 R62 R63 R65 R67 R69 R71 R75 R77,16,1k,R_0805_2012Metric,,,Evet,,%1 (0.1% bulunursa daha iyi CMRR)
+Direnç,R2,1,2.7k,R_0805_2012Metric,,,Evet,,
+Direnç,R73,1,20k,R_0805_2012Metric,,,Evet,,
+Direnç,R7,1,210k,R_0805_2012Metric,,,Evet,,R1 = 50.25 x (5 - 0.8) = 211k (datasheet)
+Direnç,R1,1,24k,R_0805_2012Metric,,,Evet,,Vout = 1.25 x (1 + 24k/2.7k) = 12.36 V
+Direnç,R4,1,33k,R_0805_2012Metric,,,Evet,,EN ~3 V
+Direnç,R64 R66 R68 R83 R84,5,4.7k,R_0805_2012Metric,,,Evet,,
+Direnç,R8,1,40.2k,R_0805_2012Metric,,,Evet,,
+Direnç,R79,1,47k,R_0805_2012Metric,,,Evet,,Kablo koparsa DUR (fail-safe); 3.3 V girişte 2.7 V
+Direnç,R51 R53 R55 R57,4,5.1k,R_0805_2012Metric,,,Evet,,
+Direnç,R15 R22 R29,3,5mR 3W,R_2512_6332Metric,Isabellenhütte (direnc.net),5mR 2512 %1 3W,Evet,,Akım şöntü
+Direnç,R32 R34 R36 R38 R40 R42,6,6.2k,R_0805_2012Metric,,,Evet,,
+Direnç,R48,1,8.2k,R_0805_2012Metric,,,Evet,,
+Direnç,R16 R23 R30,3,2.2R,R_1206_3216Metric,,,Hayır (DNP),,RC snubber (opsiyonel)
+Termistör,TH1,1,10k B3950,R_0805_2012Metric,,,Evet,,MOSFET sırasının yanına; 10k B3950 0805
+Kapasitör,C12 C18 C20 C26 C32 C43 C44 C45 C46 C47 C48 C49 C55 C56 C57 C58 C59 C60 C61 C63 C67 C69 C72 C73 C77 C78 C79 C80 C81 C82,30,100nF,C_0805_2012Metric,,,Evet,,BST
+Kapasitör,C5,1,100nF 100V,C_0805_2012Metric,,,Evet,,
+Kapasitör,C50,1,100pF,C_0805_2012Metric,,,Evet,,~1 µs filtre (anahtarlama sivrilerine karşı)
+Kapasitör,C8,1,100uF 25V,CP_Elec_6.3x7.7,,,Evet,,SMD elektrolitik
+Kapasitör,C51,1,10nF,C_0805_2012Metric,,,Evet,,
+Kapasitör,C15,1,10uF 10V,C_1206_3216Metric,,,Evet,,
+Kapasitör,C9 C10,2,10uF 25V,C_1206_3216Metric,,,Evet,,
+Kapasitör,C11,1,150pF,C_0805_2012Metric,,,Evet,,C3
+Kapasitör,C37 C39 C41 C52 C53 C54 C74 C75 C76,9,1nF,C_0805_2012Metric,,,Evet,,Fark filtresi ~80 kHz
+Kapasitör,C17 C66 C68,3,1uF,C_0805_2012Metric,,,Evet,,VDDA
+Kapasitör,C6 C22 C23 C28 C29 C34 C35,7,1uF 100V,C_1206_3216Metric,,,Evet,,"VIN dekuplaj, entegreye en yakın"
+Kapasitör,C19 C21 C25 C27 C31 C33,6,1uF 25V,C_0805_2012Metric,,,Evet,,Bootstrap: Qg 150 nC -> 0.15 V düşüş
+Kapasitör,C64 C65,2,2.2uF,C_0805_2012Metric,,,Evet,,VCAP_1 (düşük ESR seramik)
+Kapasitör,C70 C71,2,20pF,C_0805_2012Metric,,,Evet,,
+Kapasitör,C1 C2 C3 C4,4,220uF 100V,CP_Radial_D13.0mm_P5.00mm,Lescon (direnc.net),220uF 100V 13x21 mm,Evet,,DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir
+Kapasitör,C13 C14,2,22uF 10V,C_1206_3216Metric,,,Evet,,
+Kapasitör,C16,1,22uF 10V tantal,CP_EIA-3216-18_Kemet-A,,,Evet,,AMS1117 kararlılığı için ESR'li çıkış kondansatörü
+Kapasitör,C7,1,33nF,C_0805_2012Metric,,,Evet,,CFF (datasheet)
+Kapasitör,C62,1,4.7uF,C_0805_2012Metric,,,Evet,,
+Kapasitör,C38 C40 C42,3,47pF,C_0805_2012Metric,,,Evet,,
+Kapasitör,C24 C30 C36,3,2.2nF 100V,C_0805_2012Metric,,,Hayır (DNP),,
 Konnektör / ped,J1,1,BATT+,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, 4 mm² (AWG12) kablo"
 Konnektör / ped,J2,1,BATT-,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, 4 mm² (AWG12) kablo"
-Konnektör / ped,J10 J11,2,CAN,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,Evet,,İki konnektör paralel: hat zincirleme geçer (otonom bilgisayar <-> sürücü <-> diğer düğümler)
-Konnektör / ped,J9,1,ESTOP,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,JST,B3B-PH-K-S,Evet,,Pin1-Pin2 arası NC acil stop butonu veya otonom bilgisayardan 3.3-5 V enable. Açık devre = DUR
-Konnektör / ped,J7,1,HALL/TEMP,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,JST,B6B-PH-K-S,Evet,,
-Konnektör / ped,J13,1,I2C,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,IMU / ek sensör
+Konnektör / ped,J10 J11,2,CAN,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,,"3 pin 2.54 mm tunik erkek, dik",Evet,,İki konnektör paralel: hat zincirleme geçer (otonom bilgisayar <-> sürücü <-> diğer düğümler)
+Konnektör / ped,J9,1,ESTOP,Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical,,"3 pin 2.54 mm tunik erkek, dik",Evet,,Pin1-Pin2 arası NC acil stop butonu veya otonom bilgisayardan 3.3-5 V enable. Açık devre = DUR
+Konnektör / ped,J7,1,HALL/TEMP,Molex_KK-254_AE-6410-06A_1x06_P2.54mm_Vertical,,"6 pin 2.54 mm tunik erkek, dik",Evet,,
+Konnektör / ped,J13,1,I2C,Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical,,"4 pin 2.54 mm tunik erkek, dik",Evet,,IMU / ek sensör
 Konnektör / ped,J3,1,PHASE_A,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
 Konnektör / ped,J4,1,PHASE_B,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
 Konnektör / ped,J5,1,PHASE_C,MountingHole_4.3mm_M4_Pad_Via,,,Evet,,"M4 kablo pabucu, motor fazı"
-Konnektör / ped,J6,1,SWD,PinHeader_2x05_P1.27mm_Vertical,,,Evet,,"ST-Link V2/V3, 10 pin Cortex Debug"
-Konnektör / ped,J8,1,THROTTLE,JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical,JST,B5B-PH-K-S,Evet,,"Hall gaz (0-5 V), fren anahtarı, yardımcı giriş"
-Konnektör / ped,J12,1,UART,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,JST,B4B-PH-K-S,Evet,,Telemetri / Nextion ekran
-Buton,SW1,1,RESET,SW_SPST_B3U-1000P,Omron,B3U-1000P,Evet,,
+Konnektör / ped,J6,1,SWD,PinHeader_1x05_P2.54mm_Vertical,,,Evet,,ST-Link V2 (2.54 mm dişi-dişi jumper kablolarla); kart kenarında
+Konnektör / ped,J8,1,THROTTLE,Molex_KK-254_AE-6410-05A_1x05_P2.54mm_Vertical,,"5 pin 2.54 mm tunik erkek, dik",Evet,,"Hall gaz (0-5 V), fren anahtarı, yardımcı giriş"
+Konnektör / ped,J12,1,UART,Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical,,"4 pin 2.54 mm tunik erkek, dik",Evet,,Araç STM32F kartı / telemetri
+Buton,SW1,1,RESET,SW_PUSH_6mm,,,Evet,,6x6 mm tact buton
 Lehim köprüsü,JP1,1,CAN TERM,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,Evet,,Hattın sonundaysa kapat
 Net tie (PCB içi),NT1 NT2 NT3 NT4 NT5 NT6,6,NetTie,NetTie-2_SMD_Pad0.5mm,,,Evet,,"Kelvin ölçüm, şönt pedinden"
 Test noktası,TP2,1,+12V,TestPoint_Pad_D1.5mm,,,Evet,,
@@ -80,3 +87,4 @@ Test noktası,TP3,1,+5V,TestPoint_Pad_D1.5mm,,,Evet,,
 Test noktası,TP1,1,+BATT,TestPoint_Pad_D1.5mm,,,Evet,,
 Test noktası,TP5,1,GND,TestPoint_Pad_D1.5mm,,,Evet,,
 Montaj deliği,H1 H2 H3 H4,4,M3,MountingHole_3.2mm_M3,,,Evet,,
+Montaj deliği,H5 H6,2,M3 BAR,MountingHole_3.2mm_M3,,,Evet,,Alüminyum L soğutucu baranın karta vidalanması

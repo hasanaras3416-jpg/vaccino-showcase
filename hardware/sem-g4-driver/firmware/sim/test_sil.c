@@ -255,18 +255,20 @@ static void t05_current_step(void)
     mc.ramp = 1e6f;
     for (int i = 0; i < 5; i++) { inject_drive(SEM_MODE_TORQUE, 0, 0); run_ms(20); }
     for (int i = 0; i < 5; i++) { inject_drive(SEM_MODE_TORQUE, SEM_DRV_FLAG_ENABLE, 0); run_ms(20); }
-    inject_drive(SEM_MODE_TORQUE, SEM_DRV_FLAG_ENABLE, 500);   /* step to 20 A */
+    const double target = 0.5 * MC_I_MAX_DEFAULT;               /* 500 per-mille */
+    inject_drive(SEM_MODE_TORQUE, SEM_DRV_FLAG_ENABLE, 500);
     /* sample iq every PWM period for 5 ms */
     double peak = 0, t_rise = -1;
     for (int k = 0; k < 20 * 5; k++) {
         if (k % 20 == 0) { W.ms++; mc_slow_in_t si = {30, 40, 1}; mc_slow(W.ms, &si); }
         world_pwm_tick();
         if (mc.iq > peak) peak = mc.iq;
-        if (t_rise < 0 && mc.iq > 0.9 * 20.0) t_rise = (k + 1) * 50e-6;
+        if (t_rise < 0 && mc.iq > 0.9 * target) t_rise = (k + 1) * 50e-6;
     }
-    printf("  10-90 %% rise ~ %.2f ms, overshoot %.1f %%\n", t_rise * 1000, (peak / 20.0 - 1) * 100);
+    printf("  step to %.0f A: 10-90 %% rise ~ %.2f ms, overshoot %.1f %%\n", target, t_rise * 1000,
+           (peak / target - 1) * 100);
     CHECK(t_rise > 0 && t_rise < 1.5e-3, "rise time %.2f ms", t_rise * 1000);
-    CHECK(peak < 20.0 * 1.2, "overshoot %.1f %%", (peak / 20.0 - 1) * 100);
+    CHECK(peak < target * 1.2, "overshoot %.1f %%", (peak / target - 1) * 100);
 }
 
 static void t06_comm_loss(void)

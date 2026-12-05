@@ -16,8 +16,8 @@ import tempfile
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-NAME = "SEM-G4_Surucu_rev0.2"
-FOOTER = "SEM-G4 48 V / 1 kW motor sürücü · rev 0.2 · Vaccino Shell Eco-marathon"
+NAME = "SEM-G4_Surucu_rev0.3"
+FOOTER = "SEM-G4 48 V / 1 kW motor sürücü · rev 0.3 · Vaccino Shell Eco-marathon"
 
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
@@ -54,6 +54,7 @@ DOCS = [
     ("docs/PLAN.md", "02_Muhendislik", "SEM-G4_Tasarim_Plani.pdf", "Tasarım Planı"),
     ("docs/FIRMWARE.md", "02_Muhendislik", "SEM-G4_Yazilim.pdf", "Yazılım"),
     ("sim/spice/results.md", "02_Muhendislik", "SEM-G4_SPICE_Sonuclari.pdf", "SPICE Sonuçları"),
+    ("docs/TEDARIK.md", "03_Uretim", "SEM-G4_Yurt_Ici_Tedarik.pdf", "Yurt İçi Tedarik"),
     ("docs/MANUFACTURING.md", "03_Uretim", "SEM-G4_Uretim_Rehberi.pdf", "Üretim Rehberi"),
     ("docs/MECHANICAL.md", "05_Mekanik", "SEM-G4_Mekanik_Veriler.pdf", "Mekanik Veriler"),
 ]
@@ -68,6 +69,9 @@ COPIES = [
     ("docs/drc_report.txt", "03_Uretim/SEM-G4_DRC_raporu.txt"),
     ("kicad/sem-g4-driver.kicad_pro", "04_KiCad_Projesi/sem-g4-driver.kicad_pro"),
     ("kicad/sem-g4-driver.kicad_pcb", "04_KiCad_Projesi/sem-g4-driver.kicad_pcb"),
+    ("kicad/sem-g4-driver.kicad_dru", "04_KiCad_Projesi/sem-g4-driver.kicad_dru"),
+    ("kicad/SEM_G4.kicad_sym", "04_KiCad_Projesi/SEM_G4.kicad_sym"),
+    ("kicad/sym-lib-table", "04_KiCad_Projesi/sym-lib-table"),
     ("mech/SEM-G4_board.step", "05_Mekanik/SEM-G4_kart.step"),
     ("mech/SEM-G4_envelope.stl", "05_Mekanik/SEM-G4_montajli_zarf.stl"),
     ("mech/SEM-G4_outline.dxf", "05_Mekanik/SEM-G4_dis_hat.dxf"),
@@ -78,9 +82,9 @@ COPIES = [
 
 README = """# SEM-G4 Motor Sürücü — Değerlendirme Klasörü
 
-**rev 0.2 · Vaccino Shell Eco-marathon takımı**
+**rev 0.3 · Vaccino Shell Eco-marathon takımı**
 
-Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının bütün belgelerini içerir. Kart üretime hazır, henüz fiziksel olarak üretilmedi.
+Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının bütün belgelerini içerir. rev 0.3'te bütün parçalar **yurt içinden** (öncelikle direnc.net) alınabilecek şekilde seçildi ve kart **2 katmana** indirildi. Kart üretime hazır, henüz fiziksel olarak üretilmedi.
 
 ## Kim neyi okumalı
 
@@ -97,9 +101,9 @@ Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının b�
 |---|---|
 | `01_Yonetim` | Yönetici özeti (durum, maliyet, riskler, istenen onay), maliyet tablosu (Excel) |
 | `02_Muhendislik` | Değerlendirme rehberi ve geri bildirim tablosu, tasarım incelemesi, test raporu, şema, tasarım planı, yazılım, SPICE sonuçları |
-| `03_Uretim` | Gerber ve delik dosyaları (zip), montaj BOM'u, parça konumları (CPL), tam BOM, DRC raporu, üretim rehberi |
-| `04_KiCad_Projesi` | KiCad projesi: şema (6 sayfa) ve PCB. `sem-g4-driver.kicad_pro` ile açın |
-| `05_Mekanik` | Kartın STEP modeli, montajlı kartın basitleştirilmiş 3B zarfı (STL), 2B dış hat (DXF), ölçü ve ağırlık belgesi |
+| `03_Uretim` | Yurt içi tedarik listesi (direnc.net bağlantılarıyla), Gerber ve delik dosyaları (zip), montaj BOM'u, parça konumları (CPL), tam BOM, DRC raporu, üretim rehberi |
+| `04_KiCad_Projesi` | KiCad projesi: şema (6 sayfa), PCB ve proje sembol kütüphanesi. `sem-g4-driver.kicad_pro` ile açın |
+| `05_Mekanik` | Kartın STEP modeli, alüminyum MOSFET barası dahil montajlı kartın basitleştirilmiş 3B zarfı (STL), 2B dış hat (DXF), ölçü ve ağırlık belgesi |
 | `06_Gorseller` | Kartın üst ve alt yüz görüntüleri, sürüş simülasyonu grafiği |
 | `07_Kaynak_Kod` | Şemayı ve PCB'yi üreten betikler, firmware, simülasyonlar (zip) |
 
@@ -188,7 +192,8 @@ const jobs = %s, mermaid = %s, footer = %s;
     open(os.path.join(pkg, "04_KiCad_Projesi", "OKU_BENI.txt"), "w", encoding="utf-8").write(
         "sem-g4-driver.kicad_pro dosyasını KiCad ile açın.\n"
         "KiCad 7 ile oluşturuldu; KiCad 8/9 açarken yükseltmeyi sorar (yükseltilen dosyalar KiCad 7'de açılmaz).\n"
-        "Sembol ve footprint'ler dosyaların içine gömülüdür, ek kütüphane gerekmez.\n")
+        "Sembol ve footprint'ler dosyaların içine gömülüdür. XL7015 ve MP1584 sembolleri ayrıca\n"
+        "SEM_G4.kicad_sym proje kütüphanesindedir (sym-lib-table ile otomatik yüklenir).\n")
 
     os.makedirs(os.path.join(pkg, "07_Kaynak_Kod"), exist_ok=True)
     rel = os.path.relpath(ROOT, run(["git", "-C", ROOT, "rev-parse", "--show-toplevel"]).strip())

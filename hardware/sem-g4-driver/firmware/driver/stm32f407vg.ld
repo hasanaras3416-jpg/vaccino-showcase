@@ -1,4 +1,4 @@
-/* STM32G474RET6: 512 KB flash (last 2 KB page reserved for the hall table), 96 KB SRAM1+SRAM2, 32 KB CCM */
+/* STM32F407VGT6: 1 MB flash (sector 11, 128 KB at 0x080E0000, reserved for the hall table), 128 KB SRAM1+SRAM2, 64 KB CCM */
 ENTRY(Reset_Handler)
 
 _estack = ORIGIN(RAM) + LENGTH(RAM);
@@ -7,9 +7,9 @@ _Min_Stack_Size = 0x1000;
 
 MEMORY
 {
-  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 510K
-  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 96K
-  CCMRAM (xrw): ORIGIN = 0x10000000, LENGTH = 32K
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 896K
+  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 128K
+  CCMRAM (xrw): ORIGIN = 0x10000000, LENGTH = 64K
 }
 
 SECTIONS

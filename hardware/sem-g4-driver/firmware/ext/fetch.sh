@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 clone() { [ -d "$2" ] || git clone -q --depth 1 "https://github.com/$1" "$2"; }
-clone STMicroelectronics/cmsis_device_g4 cmsis_device_g4
-clone STMicroelectronics/stm32g4xx_hal_driver stm32g4xx_hal_driver
+clone STMicroelectronics/cmsis_device_f4 cmsis_device_f4
+clone STMicroelectronics/stm32f4xx_hal_driver stm32f4xx_hal_driver
 clone STMicroelectronics/cmsis_device_f1 cmsis_device_f1
 clone STMicroelectronics/stm32f1xx_hal_driver stm32f1xx_hal_driver
 if [ ! -d CMSIS_5 ]; then

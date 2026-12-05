@@ -1,13 +1,13 @@
-# SEM-G4 Mekanik Veriler (şase yerleşimi için)
+# SEM-G4 Mekanik Veriler (rev 0.3, şase yerleşimi için)
 
-Değerler `kicad/sem-g4-driver.kicad_pcb` dosyasından ölçüldü. Bileşen yükseklikleri ve ağırlıklar datasheet tipik değerlerinden yapılan **tahmindir**; ilk kart geldiğinde tartılıp ölçülmeli.
+Konumlar `kicad/sem-g4-driver.kicad_pcb` dosyasından ölçüldü. Bileşen yükseklikleri ve ağırlıklar datasheet tipik değerlerinden yapılmış **tahmindir**. İlk kart geldiğinde tartılıp ölçülmeli.
 
 ## 1. Dosyalar (`mech/` klasörü)
 
 | Dosya | Kullanım |
 |---|---|
-| `SEM-G4_board.step` | Çıplak PCB, delikler dahil, gerçek ölçü (KiCad dışa aktarımı, bileşen modeli yok) |
-| `SEM-G4_envelope.stl` | Basitleştirilmiş montajlı kart zarfı: her bileşen gerçek konumunda kutu/silindir, M4 cıvata boşlukları dahil. Şase yerleşimi ve çakışma kontrolü için |
+| `SEM-G4_board.step` | KiCad'den dışa aktarılan, gerçek ölçülü PCB. KiCad'in 3B kütüphanesindeki bileşen modellerini de içerir |
+| `SEM-G4_envelope.stl` | Montajlı kartın basitleştirilmiş zarfı. Her bileşen gerçek konumunda kutu veya silindir olarak çizildi. M4 cıvata boşlukları ve **alüminyum L bara** dahil. Şase yerleşimi ve çakışma kontrolü için |
 | `SEM-G4_outline.dxf` | Kart dış hattı, delikler ve bileşen courtyard'ları (2B, 1:1 mm) |
 
 STL'nin orijini kartın sol alt köşesidir (güç kenarının karşısındaki kenar). X sağa, Y güç kenarına doğru, Z yukarı. Z=0 PCB'nin alt yüzüdür. Yeniden üretmek için: `python3 tools/gen_envelope.py kicad/sem-g4-driver.kicad_pcb mech/SEM-G4_envelope.stl`
@@ -16,12 +16,13 @@ STL'nin orijini kartın sol alt köşesidir (güç kenarının karşısındaki k
 
 | Ölçü | Değer |
 |---|---|
-| Kart | **140 × 100 mm**, 1.6 mm FR-4, 4 katman |
-| PCB üstünde en yüksek parça | **~25 mm**: 4× 220 µF / 100 V elektrolitik, Ø12.5 mm. Datasheet'ten kesin boy teyit edilmeli |
-| Diğer yükseklikler | Bobin L1 6 mm, JST-PH konnektörler 6 mm, M4 cıvata başı + pabuç ~6 mm, MOSFET 1.1 mm |
-| PCB altında | Bütün SMD parçalar üst yüzde. Altta yalnızca kesilmiş THT bacakları (~1.5 mm) ve M4 somunları (~6 mm) |
-| Montajlı kart zarfı | 140 × 100 × ~33 mm (6 mm alt boşluk + 1.6 mm PCB + 25 mm) |
-| Önerilen kutu (iç) | 146 × 106 × 36 mm. Dış ölçü 2 mm duvarla ≈ **150 × 110 × 40 mm** |
+| Kart | **150 × 100 mm**, 1.6 mm FR-4, **2 katman** |
+| Alüminyum L bara (MOSFET soğutucusu) | 20 × 20 × 3 mm L profil, ~95 mm boy (x 7–102). Dik kanat TO-220 tırnaklarına dayanır. Yatay kanat iki M3 ile karta vidalanır ve **üst kenardan ~11 mm dışarı taşar** |
+| PCB üstünde en yüksek parça | **~22.5 mm**: 4× 220 µF / 100 V elektrolitik (Ø13 × 21 mm) |
+| Diğer yükseklikler | L bara 20 mm, TO-220 MOSFET'ler ~19.5 mm, tunik (KK) konnektörler dişi soket takılıyken ~15 mm, SWD header 9 mm (üstüne dişi jumper takılır), bobinler 8 / 4.5 mm, M4 cıvata başı + pabuç ~6 mm |
+| PCB altında | THT bacakları (~1.5 mm) ve M4 somunları (~6 mm). Altta SMD parça yok |
+| Montajlı kart zarfı | ~161 × 100 × ~30 mm (bara taşması dahil; 6 mm alt boşluk + 1.6 mm PCB + 22.5 mm) |
+| Önerilen kutu (iç) | 168 × 106 × 34 mm. Dış ölçü 2 mm duvarla ≈ **172 × 110 × 38 mm** |
 
 ## 3. Montaj delikleri ve konnektör konumları
 
@@ -29,35 +30,39 @@ Koordinatlar kartın **sol üst köşesinden** (güç kenarı üstte), X sağa, 
 
 | Öğe | Konum (X, Y) | Not |
 |---|---|---|
-| M3 montaj deliği H1 | (4, 36) | Ø3.2 mm, ped Ø7 mm |
-| M3 montaj deliği H2 | (136, **34**) | H1 ile aynı hizada **değil** (2 mm fark) |
-| M3 montaj deliği H3 | (4, 96) | |
-| M3 montaj deliği H4 | (136, 96) | |
-| BAT+ / BAT− (M4 pabuç) | (8, 13) / (8, 25) | Sol üst köşe, 4 mm² kablo |
-| PHASE A / B / C (M4 pabuç) | (27.5, 9) / (63.5, 9) / (99.5, 9) | Üst kenar boyunca, 4 mm² kablo |
-| Sinyal konnektörleri (JST-PH, dikey) | X 110–135, Y 46–92 | ESTOP, HALL, GAZ/FREN, CAN×2, UART, I2C. Kablolar yukarı çıkar |
-| SWD (programlama, tek yükleme yolu) | (82.8, 77.4) | Kapak açılınca ST-Link kablosu takılabilmeli |
-| LED'ler PWR / RUN / FAULT | (36, 72) / (97.2, 77) / (97.2, 79) | Kapakta pencere veya ışık borusu önerilir |
+| M3 montaj delikleri H1–H4 | (4, 4), (138, 4), (4, 96), (146, 96) | Ø3.2 mm. Kartı kutuya bağlar |
+| M3 bara delikleri H5, H6 | (12, 4), (98, 4) | L baranın yatay kanadı buradan karta vidalanır |
+| BAT+ / BAT− (M4 pabuç) | (8, 14) / (8, 27) | Sol üst köşe, 4 mm² kablo |
+| PHASE A / B / C (M4 pabuç) | (28, 20) / (54, 20) / (80, 20) | MOSFET sırasının hemen altında, 4 mm² kablo. Kablolar baranın üstünden üst kenara çıkar |
+| Sinyal konnektörleri (2.54 mm tunik, dikey) | X 146, Y 6–80 | Sağ kenar boyunca, yukarıdan aşağı: HALL/TEMP (6), GAZ/FREN (24), ESTOP (38.5), CAN ×2 (48, 57), UART (66), I2C (79.5). Kablolar yukarı çıkar |
+| SWD (1×5, 2.54 mm, programlama) | (102, 96) | Alt kenarda. Kapak açılınca ST-Link jumper kabloları takılabilmeli |
+| RESET butonu | (126.6, 87.7) | |
+| LED'ler PWR / RUN / FAULT | (42.8, 97.5) / (85.8, 91.2) / (93.4, 91.2) | Kapakta pencere veya ışık borusu önerilir |
 
-**Kablo payı:** Faz ve batarya kabloları üst kenardan çıkar. Pabuç ve kablo bükümü için üst kenarın önünde **en az 30 mm** boşluk bırakın. Faz kabloları ile hall/sinyal kabloları ayrı güzergâhtan gitmeli.
+**Kablo payı:** Faz ve batarya kabloları üst kenardan çıkar. Pabuç, bara taşması ve kablo bükümü için üst kenarın önünde **en az 40 mm** boşluk bırakın. Faz kabloları hall/sinyal kablolarından ayrı güzergâhtan gitmeli.
 
 ## 4. Ağırlık tahmini
 
 | Kalem | Tahmin |
 |---|---|
-| Çıplak PCB (FR-4 22.4 cm³ + 4 katman bakır + maske) | ~55 g |
+| Çıplak PCB (FR-4 24 cm³, 2 katman 35 µm bakır, maske) | ~50 g |
+| 6× IRFB4110 TO-220 | ~12 g |
 | 4× 220 µF elektrolitik | ~20 g |
-| Bobinler, MOSFET'ler, entegreler, ~190 pasif, konnektörler, lehim | ~20 g |
-| **Montajlı kart** | **~95 g (±15 g)** |
+| Bobinler, entegreler, ~170 pasif, konnektörler, lehim | ~25 g |
+| **Montajlı kart** | **~105 g (±15 g)** |
+| Alüminyum L bara (20×20×3, 95 mm) | ~28 g |
+| 6× izolasyon pedi + burç, 8× M3 vida/somun | ~10 g |
 | 5× M4 cıvata/somun/pul + 4× M3 dikme | ~25 g |
-| 3D baskı kutu (PETG, 2 mm duvar) | ~110–140 g |
-| *alternatif:* 2 mm alüminyum taban plakası | ~90 g |
-| **Toplam sürücü modülü (kablosuz)** | **~230–260 g** (yerleşim için **300 g** ayırın) |
+| 3D baskı kutu (PETG, 2 mm duvar) | ~130–160 g |
+| **Toplam sürücü modülü (kablosuz)** | **~300–330 g** (yerleşim için **350 g** ayırın) |
 | 4 mm² kablo | ~45 g/m (5 kablo; uzunluğa göre ekleyin) |
 
 ## 5. Isı
 
-Nominal ~6 A faz akımında köprü + şönt + lojik kaybı **~1.5 W**. Soğutucu gerekmez. 20 A tepe akımda kısa süreli **6–8 W** çıkar; bunu kart bakırı karşılar. Kutu tamamen kapalı olmamalı: üst kapakta MOSFET sırasının üzerinde havalandırma yarıkları önerilir. Daha uzun süre yüksek yük beklenirse MOSFET bölgesinin altına termal ped ile alüminyum taban plakası eklenebilir.
+Hesaplanan toplam kayıp (bkz. [PLAN.md](PLAN.md) §3.2): nominal ~6 A'de **~5 W**, sürekli 20 A'de **~22 W**. Kaybın büyük kısmı MOSFET'lerde (IR2104'ün yavaş anahtarlaması) ve L baraya aktarılır.
+- 6 A'de L bara yeterli. Kutu tamamen kapalı olmamalı: baranın üzerinde havalandırma yarıkları açın.
+- Sürekli 20 A beklenirse baranın dış yüzü kutu dışına çıkarılmalı veya alüminyum şaseye termal pedle bağlanmalı. İlk testlerde bara sıcaklığı ölçülmeli.
+- MOSFET tırnakları drain'e bağlıdır. Baraya **mutlaka silikon ped + plastik burçla izoleli** vidalanmalı. Bara şaseye bağlanacaksa bu kural daha da önemlidir.
 
 ## 6. Mekanik sohbet için hazır istem
 
@@ -65,24 +70,27 @@ Aşağıdaki metni `mech/` klasöründeki dosyalarla birlikte mekanik tasarım s
 
 ```
 Elektrikli aracımızın şasesine bir motor sürücü kartı yerleştireceğiz. Ekteki dosyalar:
-- SEM-G4_board.step: çıplak PCB (140 x 100 x 1.6 mm), gerçek delikler.
-- SEM-G4_envelope.stl: montajlı kartın basitleştirilmiş zarfı (bileşenler kutu/silindir).
-  Orijin kartın sol alt köşesi, Z=0 PCB alt yüzü, mm.
+- SEM-G4_board.step: PCB (150 x 100 x 1.6 mm), gerçek delikler.
+- SEM-G4_envelope.stl: montajlı kartın basitleştirilmiş zarfı (bileşenler kutu/silindir,
+  alüminyum L bara dahil). Orijin kartın sol alt köşesi, Z=0 PCB alt yüzü, mm.
 - SEM-G4_outline.dxf: 2B dış hat ve delikler.
 
 İstenen:
-1. Kart için bir kutu tasarla: iç ölçü en az 146 x 106 x 36 mm, 2 mm duvar,
+1. Kart için bir kutu tasarla: iç ölçü en az 168 x 106 x 34 mm, 2 mm duvar,
    PCB alttan 6 mm dikmelerle 4 adet M3 delikten tutulsun. Delik konumları (sol üst köşeden,
-   X sağa, Y aşağı): (4,36), (136,34), (4,96), (136,96). H2 bilerek 2 mm yukarıda.
-2. Açıklıklar: üst kenarda 5 adet M4 kablo pabucu (4 mm² kablo) için kablo çıkışı:
-   BAT+ (8,13), BAT- (8,25), PHASE A/B/C (27.5,9), (63.5,9), (99.5,9).
-   Sağ tarafta (X 110-135, Y 46-92) dikey JST-PH konnektörlerden kablolar yukarı çıkıyor:
-   kapakta bu bölge için kablo geçişi.
-3. Üst kapakta MOSFET sırasının üzerinde (Y 0-30 bölgesi) havalandırma yarıkları ve
-   LED'ler için ışık penceresi.
-4. Kutunun şasedeki yerini öner: batarya ile motor arasındaki kablo yolu kısa olsun,
-   faz kabloları sinyal kablolarından ayrı gitsin, üst kenarın önünde 30 mm kablo bükümü payı kalsın.
-5. Ağırlık bütçesi: montajlı kart ~95 g, vida/dikmeler ~25 g, kutu hedefi ≤ 130 g (PETG veya
-   ince alüminyum taban). Toplam ≤ 300 g.
+   X sağa, Y aşağı): (4,4), (138,4), (4,96), (146,96).
+2. Kartın üst kenarında 20x20x3 mm alüminyum L bara var (x 7-102). Bara üst kenardan ~11 mm
+   dışarı taşar ve 20 mm yüksektir. Altı MOSFET buna vidalı, ısının çoğu buradan atılır:
+   baranın üzeri havalandırmalı olsun, mümkünse bara dış yüzü kutu dışına baksın.
+3. Açıklıklar: üst kenarda 5 adet M4 kablo pabucu (4 mm² kablo) için kablo çıkışı:
+   BAT+ (8,14), BAT- (8,27), PHASE A/B/C (28,20), (54,20), (80,20).
+   Sağ kenarda (X 146, Y 6-80) dikey 2.54 mm tunik konnektörlerden kablolar yukarı çıkıyor:
+   kapakta bu bölge için kablo geçişi. Alt kenarda (102,96) SWD programlama header'ı: kapak
+   açılınca erişilebilsin.
+4. LED'ler için ışık penceresi: (42.8,97.5), (85.8,91.2), (93.4,91.2).
+5. Kutunun şasedeki yerini öner: batarya ile motor arasındaki kablo yolu kısa olsun,
+   faz kabloları sinyal kablolarından ayrı gitsin, üst kenarın önünde 40 mm kablo payı kalsın.
+6. Ağırlık bütçesi: montajlı kart ~105 g, bara + vidalar ~65 g, kutu hedefi ≤ 160 g.
+   Toplam ≤ 350 g.
 Şasenin çizimini/STEP dosyasını da ekliyorum; kutuyu ve bağlantı braketini buna göre yerleştir.
 ```

@@ -1,14 +1,17 @@
-"""Power copper: plane split, per-phase pours and stitching vias.
+"""Power copper for the 2-layer rev 0.3 board: GND pours, +BATT band and fingers, phase pours,
+Kelvin taps and stitching vias.
 
 Run after gen_pcb.py, before routing signals:  python3 route_power.py BOARD.kicad_pcb
 
-Stack-up (JLCPCB 4L, 1.6 mm):  F.Cu signal + power pours | In1.Cu solid GND |
-In2.Cu +BATT under the power stage, GND under the control section | B.Cu signal + pours.
-Every via is placed only after a clearance check against all copper of other nets.
+B.Cu: GND pour over the whole board + a +BATT band under the heatsink bar that reaches every
+high-side drain pin (TO-220 middle pin) from behind, and +BATT fingers down to the DC-link caps.
+F.Cu: per phase a SW pour (high-side source, low-side drain, phase lug) and a SRC pour (low-side
+source to the shunt); GND pour in every free area.  Every via is placed only after a clearance
+check against all copper of other nets.
 """
 import math, sys
 import pcbnew
-from gen_pcb import OX, OY, BOARD_W, BOARD_H, PHASE_X
+from gen_pcb import OX, OY, BOARD_W, BOARD_H, PHASE_X, FINGERS, CELL_W
 
 MM = pcbnew.FromMM
 POWER_VIA = (0.8, 0.4)    # diameter, drill (mm)
@@ -44,13 +47,32 @@ def zone(net, layer, pts, priority=0, clearance=0.3, thermal=False):
     return z
 
 
+def keepout(layer, pts, tracks=True, vias=False, pour=False):
+    """Rule area on one layer (exported to Freerouting as a keepout)."""
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetLayer(layer)
+    z.SetDoNotAllowTracks(tracks)
+    z.SetDoNotAllowVias(vias)
+    z.SetDoNotAllowCopperPour(pour)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(MM(OX + x), MM(OY + y))
+    board.Add(z)
+    return z
+
+
 def rect(x0, y0, x1, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
 def net_clearance(name):
     n = board.FindNet(name)
-    return HV_CLEAR if n and n.GetNetClassName() == "HV" else LV_CLEAR
+    cls = n.GetNetClassName() if n else ""
+    return HV_CLEAR if cls == "HV" else (0.25 if cls == "Power" else LV_CLEAR)
 
 
 def copper_items():
@@ -158,6 +180,12 @@ def track(net, x1, y1, x2, y2, w, layer):
     _cache.append((net, t.GetBoundingBox(), False, t))
 
 
+def in_zone(net, layer, x, y):
+    pt = pcbnew.VECTOR2I(MM(OX + x), MM(OY + y))
+    return any(z.GetNetname() == net and z.GetLayer() == layer and z.Outline().Contains(pt)
+               for z in board.Zones() if not z.GetIsRuleArea())
+
+
 def via_near_pad(pad, size=SMALL_VIA, max_r=2.2):
     """One stitching via next to an SMD pad (GND/+BATT) on the closest free spot."""
     net = pad.GetNetname()
@@ -174,6 +202,8 @@ def via_near_pad(pad, size=SMALL_VIA, max_r=2.2):
             w = min(0.5, 2 * min(hw, hh))
             if not can_place(net, x, y, size[0]) or not seg_clear(net, cx, cy, x, y, w, skip=(pad,)):
                 continue
+            if net == "+BATT" and not in_zone("+BATT", pcbnew.B_Cu, x, y):
+                continue   # a via with +BATT copper on one layer only would dangle
             via(net, x, y, size, check=False)
             layer = pcbnew.F_Cu if pad.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
             track(net, cx, cy, x, y, w, layer)
@@ -189,73 +219,122 @@ def main(path):
     for name, ni in board.GetNetsByName().items():
         by_short.setdefault(str(name).split("/")[-1], ni)
     nets = {}
-    for n in ["GND", "+BATT"] + [f"{k}_{ph}" for ph in "ABC" for k in ("SW", "SRC")]:
+    for n in ["GND", "+BATT"] + [f"{k}_{ph}" for ph in "ABC" for k in ("SW", "SRC")]:  # noqa
         if n not in by_short:
             raise SystemExit("net bulunamadı: " + n)
         nets[n] = by_short[n]
     nets.update({str(k): v for k, v in board.GetNetsByName().items()})
 
-    # --- plane split: replace the generated In2 GND plane ---
-    for z in list(board.Zones()):
-        if z.GetLayer() == pcbnew.In2_Cu:
-            board.Remove(z)
-    zone("+BATT", pcbnew.In2_Cu, [(0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, 47.5), (24.5, 47.5),
-                                   (24.5, 62.0), (0.5, 62.0)], priority=2, clearance=HV_CLEAR)
-    zone("GND", pcbnew.In2_Cu, rect(0.5, 0.5, BOARD_W - 0.5, BOARD_H - 0.5), priority=0)
+    # --- GND pours on both layers (lowest priority: fill whatever is left) ---
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        zone("GND", layer, rect(0.5, 0.5, BOARD_W - 0.5, BOARD_H - 0.5), priority=0)
 
-    # --- per-phase pours (coordinates relative to the phase cell, see PHASE_CELL) ---
+    # --- board edge: no tracks or vias within 0.75 mm (the router only keeps its 0.2 mm default
+    #     clearance to the outline; the board rule is 0.5 mm copper-to-edge) ---
+    E = 0.75
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for r in (rect(0, 0, BOARD_W, E), rect(0, BOARD_H - E, BOARD_W, BOARD_H),
+                  rect(0, E, E, BOARD_H - E), rect(BOARD_W - E, E, BOARD_W, BOARD_H - E)):
+            keepout(layer, r, tracks=True, vias=True)
+
+    # --- B.Cu +BATT: band under the bar (reaches the drain pins at y 12 from behind), the BAT+
+    #     lug, and one finger per DC-link capacitor ---
+    band = [(0.6, 0.6), (102.0, 0.6), (102.0, 12.6), (13.4, 12.6), (13.4, 19.0), (0.6, 19.0)]
+    zone("+BATT", pcbnew.B_Cu, band, priority=2, clearance=HV_CLEAR)
+    for f in FINGERS:
+        zone("+BATT", pcbnew.B_Cu, rect(f - 1.15, 12.0, f + 1.15, 50.6), priority=2, clearance=HV_CLEAR)
+
+    # --- F.Cu per-phase pours (coordinates relative to the cell, see gen_pcb.PHASE_CELL) ---
     for g, X in PHASE_X.items():
         ph = g[-1]
         sw, src = f"SW_{ph}", f"SRC_{ph}"
         T = lambda pts: [(X + x, y) for x, y in pts]
-        bat = rect(11.5, 1.2, 20.5, 11.5)
-        # notch at (17.2..19.3, 12..14.2) keeps a channel for the high-side gate pin (G_xH, HV class)
-        swp = [(0.8, 3.0), (10.8, 3.0), (10.8, 12.0), (17.2, 12.0), (17.2, 14.3), (19.3, 14.3),
-               (19.3, 19.5), (12.4, 19.5), (12.4, 14.8), (0.8, 14.8)]
-        srcp = [(11.4, 20.2), (17.2, 20.2), (17.2, 23.0), (15.0, 23.0), (15.0, 28.0), (11.4, 28.0)]
-        # shunt GND return pour: as large as the neighbours allow (phase B has the NTC divider
-        # to its right), filled with a 0.8/0.4 via grid so the full low-side current reaches In1
-        gx = 23.3 if ph == "B" else 25.7
-        gndp = [(17.6, 24.4), (23.6 if gx > 24 else gx, 24.4), (23.6 if gx > 24 else gx, 25.5),
-                (gx, 25.5), (gx, 28.6), (17.6, 28.6)]
-        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
-            zone("+BATT", layer, T(bat), priority=3, clearance=HV_CLEAR)
-            zone(sw, layer, T(swp), priority=4, clearance=HV_CLEAR)
-            zone(src, layer, T(srcp), priority=4)
-            zone("GND", layer, T(gndp), priority=3)
-        # vias: +BATT drain field above the high-side FET (to In2 plane, F/B pours)
-        via_grid("+BATT", X + 12.3, 2.2, X + 19.8, 5.6)
-        # SW: stitch F/B pours between Q_H sources and Q_L drain
-        for vx in (12.9, 14.1, 15.3):
-            via(sw, X + vx, 13.95)
-        via_grid(sw, X + 1.4, 13.5, X + 10.2, 14.2, pitch=1.4)
-        # SRC: F/B stitching
-        via_grid(src, X + 12.0, 22.0, X + 14.4, 27.6, pitch=1.2)
-        # GND return of the shunt -> In1 plane
-        via_grid("GND", X + 20.2, 25.0, X + gx - 0.6, 28.0, pitch=1.2)
-        # Kelvin taps (exact geometry; tracks enter the net-tie pads from their outer side only)
-        tie = {}
+        # SW: tongue on the high-side source pin, tongue on the low-side drain pin, joined below
+        # the low-side gate pin; the phase lug sits in the middle
+        swp = [(6.5, 10.4), (9.0, 10.4), (9.0, 14.0), (16.1, 14.0), (16.1, 10.4), (18.0, 10.4),
+               (18.0, 26.0), (6.5, 26.0)]
+        # SRC: low-side source pin down to the upper (SRC) pad of the vertical shunt
+        srcp = [(18.7, 10.4), (21.0, 10.4), (21.0, 13.6), (23.3, 13.6), (23.3, 22.9), (18.7, 22.9)]
+        zone(sw, pcbnew.F_Cu, T(swp), priority=3, clearance=HV_CLEAR)
+        zone(src, pcbnew.F_Cu, T(srcp), priority=3)
+        # shunt return: GND vias beside and below the lower shunt pad (left of the +BATT finger)
+        via_grid("GND", X + 19.6, 29.6, X + 22.1, 31.0, pitch=1.2)
+        for vy in (26.9, 28.1):
+            via("GND", X + 19.25, vy, SMALL_VIA)
+        # Kelvin taps: from the inner edge of each shunt pad to pad 1 of its net tie
+        shunt = tie_p = tie_n = None
         for fp in board.GetFootprints():
-            if fp.IsNetTie():
-                px = pcbnew.ToMM(fp.GetPosition().x) - OX
-                if X < px < X + 36:
-                    tie["P" if px - X < 16 else "N"] = fp
-        for side, fp in tie.items():
-            pads = sorted(fp.Pads(), key=lambda pd: pd.GetPosition().x)
-            p1, p2 = pads
-            x1 = pcbnew.ToMM(p1.GetPosition().x) - OX
-            x2 = pcbnew.ToMM(p2.GetPosition().x) - OX
-            yy = pcbnew.ToMM(p1.GetPosition().y) - OY
+            px = pcbnew.ToMM(fp.GetPosition().x) - OX
+            if not (X < px < X + CELL_W):
+                continue
+            if fp.GetReference().startswith("R") and fp.GetValue().startswith("5mR"):
+                shunt = fp
+            elif fp.IsNetTie():
+                py = pcbnew.ToMM(fp.GetPosition().y) - OY
+                if py < 25:
+                    tie_p = fp
+                else:
+                    tie_n = fp
+        for tie in (tie_p, tie_n):
+            p1 = [pd for pd in tie.Pads() if pd.GetNumber() == "1"][0]
+            p2 = [pd for pd in tie.Pads() if pd.GetNumber() == "2"][0]
+            sp = [pd for pd in shunt.Pads() if pd.GetNetname() == p1.GetNetname()][0]
+            sx, sy = pcbnew.ToMM(sp.GetPosition().x) - OX, pcbnew.ToMM(sp.GetPosition().y) - OY
+            tx, ty = pcbnew.ToMM(p1.GetPosition().x) - OX, pcbnew.ToMM(p1.GetPosition().y) - OY
             n1, n2 = p1.GetNetname(), p2.GetNetname()
             nets.setdefault(n1, board.FindNet(n1))
             nets.setdefault(n2, board.FindNet(n2))
-            # shunt pad edge -> left of pad1 -> pad1 centre
-            sx = X + (13.04 if side == "P" else 18.96)
-            track(n1, sx, 27.4, x1 - 0.5, yy - 0.6, 0.3, pcbnew.F_Cu)
-            track(n1, x1 - 0.5, yy - 0.6, x1 - 0.5, yy, 0.3, pcbnew.F_Cu)
-            track(n1, x1 - 0.5, yy, x1, yy, 0.3, pcbnew.F_Cu)
-            # sense output stub to the right of pad2
-            track(n2, x2, yy, x2 + 0.9, yy, 0.2, pcbnew.F_Cu)
+            track(n1, sx + 1.2, sy, tx - 0.4, sy, 0.3, pcbnew.F_Cu)
+            track(n1, tx - 0.4, sy, tx - 0.4, ty, 0.3, pcbnew.F_Cu)
+            track(n1, tx - 0.4, ty, tx, ty, 0.3, pcbnew.F_Cu)
+            x2 = pcbnew.ToMM(p2.GetPosition().x) - OX
+            track(n2, x2, ty, x2 + 0.9, ty, 0.25, pcbnew.F_Cu)
+            # the tie's copper bridge is a graphic polygon the router cannot see: keep pours and
+            # other tracks off it (the Kelvin tracks leave from the pad centres, outside this box)
+            mx = (tx + x2) / 2
+            keepout(pcbnew.F_Cu, rect(mx - 0.8, ty - 0.55, mx + 0.8, ty + 0.55), tracks=False, pour=True)
+            keepout(pcbnew.F_Cu, rect(mx - 0.3, ty - 0.3, mx + 0.3, ty + 0.3), tracks=True)
+
+    # --- MCU: GND island under the LQFP body; every VSS pin gets a short track inwards to it, and
+    #     the island has vias to the bottom GND pour (fine-pitch pins cannot be reached by a pour) ---
+    for fp in board.GetFootprints():
+        if fp.GetValue() != "STM32F407VGT6":
+            continue
+        cx, cy = pcbnew.ToMM(fp.GetPosition().x) - OX, pcbnew.ToMM(fp.GetPosition().y) - OY
+        zone("GND", pcbnew.F_Cu, rect(cx - 5.6, cy - 5.6, cx + 5.6, cy + 5.6), priority=1)
+        keepout(pcbnew.F_Cu, rect(cx - 5.0, cy - 5.0, cx + 5.0, cy + 5.0), tracks=True)
+        # no pour between the pins: the 0.5 mm pitch leaves only slivers that end up unconnected
+        R, I = 9.5, 5.6
+        for r in (rect(cx - R, cy - R, cx + R, cy - I), rect(cx - R, cy + I, cx + R, cy + R),
+                  rect(cx - R, cy - I, cx - I, cy + I), rect(cx + I, cy - I, cx + R, cy + I)):
+            keepout(pcbnew.F_Cu, r, tracks=False, pour=True)
+        via_grid("GND", cx - 3.0, cy - 3.0, cx + 3.0, cy + 3.0, pitch=3.0, size=SMALL_VIA)
+        for pad in fp.Pads():
+            if pad.GetNetname() != "GND":
+                continue
+            px, py = pcbnew.ToMM(pad.GetPosition().x) - OX, pcbnew.ToMM(pad.GetPosition().y) - OY
+            if abs(px - cx) > abs(py - cy):
+                track("GND", px, py, cx + (5.4 if px > cx else -5.4), py, 0.25, pcbnew.F_Cu)
+            else:
+                track("GND", px, py, px, cy + (5.4 if py > cy else -5.4), 0.25, pcbnew.F_Cu)
+    # --- XL7015 (TO-252-5, 1.14 mm pin pitch): VIN and SW leave the package straight out, so the
+    #     48 V nets keep their spacing; the router continues from the track ends ---
+    for fp in board.GetFootprints():
+        if fp.GetValue() != "XL7015E1":
+            continue
+        for pad in fp.Pads():
+            if pad.GetNumber() in ("1", "2"):
+                px, py = pcbnew.ToMM(pad.GetPosition().x) - OX, pcbnew.ToMM(pad.GetPosition().y) - OY
+                nets.setdefault(pad.GetNetname(), board.FindNet(pad.GetNetname()))
+                track(pad.GetNetname(), px, py, px - 2.6, py, 0.5, pcbnew.F_Cu)
+
+    # --- exposed thermal pads (MP1584): vias inside the pad ---
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNumber() == "9" and pad.GetNetname() == "GND" and fp.GetValue() == "MP1584EN":
+                px, py = pcbnew.ToMM(pad.GetPosition().x) - OX, pcbnew.ToMM(pad.GetPosition().y) - OY
+                for dy in (-0.75, 0.75):
+                    via("GND", px, py + dy, SMALL_VIA, check=False)
 
     # --- stitching vias next to every SMD pad of GND / +BATT outside the pours ---
     misses = []
@@ -263,9 +342,11 @@ def main(path):
         for pad in fp.Pads():
             if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or pad.GetNetname() not in ("GND", "+BATT"):
                 continue
-            if fp.GetReference().startswith(("Q", "NT")):
+            if fp.GetReference().startswith(("Q", "NT")) or fp.GetValue() == "STM32F407VGT6":
                 continue
-            if fp.GetReference().startswith("R") and fp.GetValue().startswith("1mR"):
+            if pad.GetNumber() == "9" and fp.GetValue() == "MP1584EN":
+                continue
+            if fp.GetReference().startswith("R") and fp.GetValue().startswith("5mR"):
                 continue
             # large pads get two vias
             area = pcbnew.ToMM(pad.GetBoundingBox().GetWidth()) * pcbnew.ToMM(pad.GetBoundingBox().GetHeight())

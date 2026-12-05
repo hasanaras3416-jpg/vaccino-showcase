@@ -1,5 +1,6 @@
 /* Plant model: averaged inverter, dq PMSM, vehicle road load, battery, FET thermal, sensors. */
 #include "plant.h"
+#include "../driver/core/mc_config.h"
 #include "test_util.h"
 #include <math.h>
 #include <string.h>
@@ -14,7 +15,7 @@ void plant_default(plant_param_t *p)
     p->mass = 170.0; p->wheel_r = 0.254; p->gear = 6.67; p->gear_eff = 0.95;
     p->crr = 0.0060; p->cda = 0.30; p->rho = 1.2; p->slope = 0.0;
     p->v_oc = 50.4; p->r_batt = 0.12;          /* 13S, ~3.9 V/cell */
-    p->deadtime = 300e-9; p->r_ds_on = 0.0045; p->f_pwm = 20000; p->t_sw = 60e-9;
+    p->deadtime = 520e-9; p->r_ds_on = 0.0055; p->f_pwm = 20000; p->t_sw = 200e-9;  /* rev0.3: IR2104 internal dead-time, IRFB4110 hot Rds(on), slower IR2104 edges */
     p->rth_fet = 2.5; p->cth_fet = 15.0; p->t_amb = 30.0;
     p->csa_offset[0] = 0.012; p->csa_offset[1] = -0.008; p->csa_offset[2] = 0.004;
     p->csa_gain_err[0] = 0.004; p->csa_gain_err[1] = -0.003; p->csa_gain_err[2] = 0.002;
@@ -139,7 +140,7 @@ void plant_csa(const plant_state_t *s, const plant_param_t *p, double v[3])
     double i[3] = {s->ia, s->ib, s->ic};
     for (int k = 0; k < 3; k++) {
         /* low-side shunt, sign: amplifier output falls for current into the motor */
-        double vv = 1.65 + p->csa_offset[k] - i[k] * 0.001 * 20.0 * (1 + p->csa_gain_err[k]);
+        double vv = 1.65 + p->csa_offset[k] - i[k] * MC_SHUNT_OHM * MC_CSA_GAIN * (1 + p->csa_gain_err[k]);
         vv += p->adc_noise_v * tnoise();
         vv = fmin(fmax(vv, 0.0), 3.3);
         v[k] = round(vv / 3.3 * 4095.0) / 4095.0 * 3.3;     /* 12-bit ADC */

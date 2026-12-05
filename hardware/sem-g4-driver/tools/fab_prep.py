@@ -84,9 +84,11 @@ def reserve(side, x0, y0, x1, y1, pad=0.2):
 
 
 # ---------------------------------------------------------------- text helpers
-def add_text(s, x, y, size=TXT_H, side="F", bold=False):
+def add_text(s, x, y, size=TXT_H, side="F", bold=False, angle=0):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(s)
+    if angle:
+        t.SetTextAngleDegrees(angle)
     t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS)
     t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
     t.SetTextThickness(MM(max(TXT_T, size * (0.2 if bold else 0.15))))
@@ -101,14 +103,16 @@ def add_text(s, x, y, size=TXT_H, side="F", bold=False):
     return pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())
 
 
-def place_text(s, x, y, size=TXT_H, side="F", bold=False):
-    """Free-standing text: search around (x, y) for a spot that keeps silkscreen rules."""
+def place_text(s, x, y, size=TXT_H, side="F", bold=False, also=()):
+    """Free-standing text: search around (x, y), then around each spot in `also`, for a place that
+    keeps silkscreen rules."""
     w, h = text_size_mm(s, size)
-    for dy in (0, -1.5, 1.5, -3, 3, -4.5, 4.5):
-        for dx in (0, -3, 3, -6, 6, -10, 10, -15, 15):
-            cx, cy = x + dx, y + dy
-            if free(side, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2):
-                return add_text(s, cx, cy, size, side, bold)
+    for ax, ay in ((x, y),) + tuple(also):
+        for dy in (0, -1.5, 1.5, -3, 3, -4.5, 4.5):
+            for dx in (0, -3, 3, -6, 6, -10, 10, -15, 15):
+                cx, cy = ax + dx, ay + dy
+                if free(side, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2):
+                    return add_text(s, cx, cy, size, side, bold)
     print("UYARI: '%s' için yer bulunamadı" % s)
 
 
@@ -137,6 +141,14 @@ def label_near(fp, s, size=TXT_H, side="F", prefer=("top", "bottom", "left", "ri
             if free(side, x - w / 2, y - h / 2, x + w / 2, y + h / 2):
                 add_text(s, x, y, size, side)
                 reserve(side, x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+                return True
+    # tall, narrow parts (edge connectors): try the text turned 90 degrees along the long side
+    for x in (l - h / 2 - 0.3, r + h / 2 + 0.3):
+        for shift in (0, -1.5, 1.5, -3, 3):
+            y = cy + shift
+            if free(side, x - h / 2, y - w / 2, x + h / 2, y + w / 2):
+                add_text(s, x, y, size, side, angle=90)
+                reserve(side, x - h / 2, y - w / 2, x + h / 2, y + w / 2)
                 return True
     return False
 
@@ -244,8 +256,8 @@ def fiducials():
 # ----------------------------------------------------------------------- main
 LABELS = {  # reference value -> silkscreen label
     "BATT+": "BAT +", "BATT-": "BAT -", "HALL/TEMP": "HALL", "THROTTLE": "GAZ/FREN", "CAN": "CAN",
-    "UART": "UART", "I2C": "I2C", "ESTOP": "ESTOP", "SWD": "SWD", "USB-C": "USB",
-    "RESET": "RST", "BOOT (USB DFU)": "BOOT", "GREEN PWR": "PWR", "GREEN STATUS": "RUN", "RED FAULT": "FAULT",
+    "UART": "UART", "I2C": "I2C", "ESTOP": "ESTOP", "SWD": "SWD",
+    "RESET": "RST", "YEŞİL PWR": "PWR", "YEŞİL RUN": "RUN", "KIRMIZI FAULT": "FAULT",
     "CAN TERM": "120R",
 }
 
@@ -285,7 +297,7 @@ def main(path):
             d.SetTextThickness(MM(max(TXT_T, pcbnew.ToMM(d.GetTextThickness()))))
     build_occupancy()
     # logo areas are drawn later; keep labels out of them
-    for side, size, cx, cy in (("F", 10.0, 44.5, 88.5), ("F", 10.0, 56.0, 88.5),
+    for side, size, cx, cy in (("F", 9.0, 30.0, 49.0), ("F", 9.0, 56.0, 49.0),
                                ("B", 20.0, 13.0, 78.0), ("B", 20.0, 51.0, 84.0)):
         reserve(side, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2)
 
@@ -309,14 +321,15 @@ def main(path):
     # 3. logos and board info
     shell_png = os.path.join(BRAND, "shell-logo.png")
     lion_png = os.path.join(BRAND, "vaccino-logo.png")
-    nf = logo(shell_png, shell_mask, 10.0, 44.5, 88.5, "F")
-    nf += logo(lion_png, vaccino_mask, 10.0, 56.0, 88.5, "F")
-    place_text("SEM-G4  48V 1kW  rev0.2", 50.3, 96.6, 1.2, "F")
+    nf = logo(shell_png, shell_mask, 9.0, 30.0, 49.0, "F")
+    nf += logo(lion_png, vaccino_mask, 9.0, 56.0, 49.0, "F")
+    place_text("SEM-G4  48V 1kW  rev0.3", 43.0, 57.5, 1.2, "F",
+               also=((110.0, 32.0), (110.0, 45.0), (70.0, 92.0), (30.0, 80.0)))
     nb = logo(shell_png, shell_mask, 20.0, 13.0, 78.0, "B")
     nb += logo(lion_png, vaccino_mask, 20.0, 51.0, 84.0, "B")
     place_text("VACCINO", 51.0, 96.2, 2.0, "B", bold=True)
     place_text("SHELL ECO-MARATHON", 13.0, 90.0, 1.4, "B")
-    place_text("SEM-G4 MOTOR DRIVER  rev0.2  2026", 90.0, 96.2, 1.4, "B")
+    place_text("SEM-G4 MOTOR DRIVER  rev0.3  2026", 90.0, 96.2, 1.4, "B")
     place_text("48 V NOM / 60 V MAX", 20.0, 33.0, 1.4, "B", bold=True)
     place_text("HIGH CURRENT", 20.0, 36.0, 1.4, "B", bold=True)
 

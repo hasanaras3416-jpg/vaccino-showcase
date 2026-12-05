@@ -1,91 +1,81 @@
-# SEM-G4 Üretim Rehberi (PCB fabrikası + SMT montaj)
+# SEM-G4 rev 0.3 Üretim Rehberi (PCB + montaj)
 
-**Durum (2026-12-02):** Kart tamamen yönlendirildi. DRC: **0 ihlal, 0 eksik bağlantı**. `fab/` klasöründeki dosyalar siparişe hazır. Siparişten önce Bölüm 4'teki montaj açısı kontrolü yapılmalı.
+**Durum:** DRC sonucu ve parça sayıları için [DESIGN_REVIEW.md](DESIGN_REVIEW.md) Bölüm 1 ve `docs/drc_report.txt`. `fab/` klasöründeki dosyalar siparişe hazır.
 
-## 1. Sipariş parametreleri (JLCPCB örneği, PCBWay'de karşılıkları aynı)
+rev 0.3 yurt içinde üretilmek üzere sadeleştirildi: **2 katman**, en ince yol ve aralık **0.2 mm**, en küçük delik 0.3 mm, bütün parçalar yurt içinden ([TEDARIK.md](TEDARIK.md)).
+
+## 1. Sipariş parametreleri
 
 | Parametre | Değer | Neden |
 |---|---|---|
-| Katman | 4 | L1 sinyal+güç, L2 GND, L3 +BATT/GND, L4 sinyal+güç |
-| Boyut | 140 × 100 mm | |
-| Kalınlık | 1.6 mm | Standart, M4 cıvatalı pabuçlar için yeterince sağlam |
-| **Dış bakır** | **1 oz** | JLCPCB'de 2 oz dış bakırla en ince yol/aralık 0.2 mm. MCU çevresi 0.15 mm ile çizildiği için 2 oz **seçilmemeli** |
-| İç bakır | 1 oz (varsa), yoksa 0.5 oz | +BATT düzlemi ~40 mm genişliğinde, 0.5 oz'da da kabul edilebilir |
-| Yüzey kaplama | **ENIG** | LQFP-64'ün 0.5 mm aralıklı pinleri ve SuperSO8 pedleri için düz yüzey. HASL bu adımda lehim köprüsü riski taşır |
-| Lehim maskesi | Yeşil (maske köprüsü en ince) | Siyah/beyaz maskede ince pin aralıklarında köprü kalkabilir |
-| Silkscreen | Beyaz | Logolar ve etiketler 1.0 mm üstü yazı, 0.15 mm üstü çizgi |
-| Via | Kapalı (tented) | Kart ayarlarında açık |
-| Kenar | Düz kesim, panel gerekmez | 140×100 mm SMT montaj için yeterince büyük |
-| Empedans kontrolü | Gerekmez | Yüksek hızlı hat yok (en hızlısı CAN 1 Mbit/s, UART 230 kbit/s) |
-
-Kaynaklar: [JLCPCB kabiliyetleri](https://jlcpcb.com/capabilities/pcb-capabilities), [JLCPCB bakır kalınlığı](https://jlcpcb.com/help/article/jlcpcb-copper-weight), [silkscreen kuralları](https://jlcpcb.com/blog/pcb-silkscreen).
+| Katman | **2** | Üst: sinyal + faz/SRC bakırı + GND dökümü. Alt: +BATT bandı ve parmakları + sinyal + GND dökümü |
+| Boyut | 150 × 100 mm | |
+| Kalınlık | 1.6 mm | Standart. M4 cıvatalı pabuçlar ve bara vidaları için yeterince sağlam |
+| Bakır | **1 oz (35 µm)**, istenirse 2 oz | En ince yol/aralık 0.2 mm, 2 oz bakırla da çoğu yerli üreticinin sınırının içinde. 2 oz, 20 A'de faz ve +BATT bakırının ısınmasını yarıya indirir |
+| Yüzey kaplama | **HASL (kurşunsuz)** veya ENIG | LQFP-100 (0.5 mm aralık) için ENIG daha düz yüzey verir. HASL da elle/fırın lehimle olur, köprüye dikkat |
+| Lehim maskesi | Yeşil | En yaygın, maske köprüsü en ince |
+| Silkscreen | Beyaz | Yazılar ≥ 1.0 mm, çizgiler ≥ 0.15 mm |
+| Via | Kapalı (tented) | Kart dosyasında açık |
+| Kenar | Düz kesim, panel gerekmez | |
+| Empedans kontrolü | Gerekmez | En hızlı hat CAN 1 Mbit/s |
 
 ## 2. Kartın üretim kurallarına uyumu
 
-| Kural | JLCPCB sınırı | Kartta | Durum |
-|---|---|---|---|
-| En ince yol / aralık (1 oz) | 0.09 / 0.09 mm | 0.15 / 0.15 mm (MCU), 0.6 mm (48 V netleri) | ✅ |
-| Via delik / çap | 0.2 / 0.45 mm | 0.3 / 0.6 mm (güç), 0.3 / 0.65 mm (sinyal), 0.4 / 0.8 mm | ✅ |
-| Delik–delik aralığı | 0.5 mm | ≥ 0.5 mm | ✅ |
-| Halka (annular ring) | 0.13 mm (1 oz) | 0.15 mm | ✅ |
-| Bakır–kenar | 0.3 mm | 0.5 mm | ✅ |
-| Silkscreen yazı / çizgi | 1.0 mm / 0.15 mm | 1.0–2.0 mm / 0.18 mm | ✅ |
-| Silkscreen–ped | 0.15 mm | ≥ 0.25 mm | ✅ |
-| Fiducial (montaj) | önerilir | 3 adet, 1 mm bakır, 2 mm maske açıklığı | ✅ |
-| Courtyard çakışması | — | 0 | ✅ |
-| DRC | — | 0 ihlal | ✅ |
-| Bağlanmamış | 0 olmalı | 0 | ✅ |
-| İç katmanlar | — | Sinyal yok, In1 GND tek parça | ✅ |
+Yurt içi üreticilerin tipik 2 katman sınırları 0.15 / 0.15 mm yol/aralık, 0.3 mm delik civarındadır. Kart bunun üstünde, rahat bir payla çizildi:
+
+| Kural | Kartta |
+|---|---|
+| En ince yol / aralık | **0.2 / 0.2 mm** (sinyal 0.25 mm), +12V/+5V 0.5 mm, 48 V netleri 0.5 mm yol / **0.6 mm aralık** |
+| Via delik / çap | 0.3 / 0.6–0.65 mm, 0.4 / 0.8 mm (güç) |
+| Delik–delik aralığı | ≥ 0.5 mm (DRC) |
+| Bakır–kenar | ≥ 0.5 mm (DRC) |
+| Silkscreen–ped | Silkscreen pedin üzerine binmiyor (DRC) |
+| Courtyard çakışması | 0 |
+| XL7015 (TO-252-5) pinleri | Paketin kendi pin aralığı 1.14 mm (pinler arası 0.34 mm). Yalnızca bu paketin içinde 0.3 mm'ye izin veren özel kural var (`kicad/sem-g4-driver.kicad_dru`) |
 
 ## 3. Dosyalar (`fab/` klasörü)
 
-| Dosya | Fabrikaya |
+| Dosya | Üreticiye |
 |---|---|
-| `SEM-G4_gerber.zip` | PCB siparişi: 11 Gerber katmanı + PTH/NPTH delik dosyaları |
-| `SEM-G4_BOM_JLC.csv` | SMT montaj: Comment, Designator, Footprint, MPN. "LCSC Part #" sütununu JLC'nin parça eşleştiricisinde doldurun |
-| `SEM-G4_CPL.csv` | SMT montaj: parça konumları ve açıları (188 SMD parça) |
+| `SEM-G4_gerber.zip` | PCB siparişi: Gerber katmanları (2 bakır, maske, silkscreen, kenar) + PTH/NPTH delik dosyaları |
+| `SEM-G4_BOM_JLC.csv` | Montaj BOM'u: Comment, Designator, Footprint, MPN |
+| `SEM-G4_CPL.csv` | Montaj: SMD parça konumları ve açıları |
 
 Hepsi tek komutla yeniden üretilir: `tools/build.sh --fab`
 
-## 4. Montaj stratejisi
+## 4. Montaj
 
-**SMT, fabrikada (tek yüz):** 188 SMD parça (MCU, sürücüler, MOSFET'ler, şöntler, pasifler, JST konnektörler hariç).
+**SMD (tek yüz, hepsi üstte):** Bütün entegreler, pasifler, şöntler, diyotlar, bobinler. Alt yüzde SMD parça yok; tek SMT geçişi veya elle lehim yeterli. Montaj makinesi için 3 fiducial var. Pasifler 0805 seçildi: elle lehimlenebilir ve yurt içinde yaygın.
 
-**Elle lehimlenecek (THT):** 4× 220 µF elektrolitik, JST-PH konnektörleri (JLC'de THT montaj da seçilebilir), SWD header, M4 cıvatalı pabuçlar (lehim yok, cıvata + somun).
+**THT (elle):** 6× IRFB4110 (TO-220, dik), 4× 220 µF elektrolitik, 2.54 mm tunik konnektörler, 1×5 SWD header, RESET butonu. M4 pabuçlar lehimsiz, cıvata + somun.
 
-JLC montajında dikkat edilecekler:
-1. **Dönüş açıları:** JLC'nin kütüphanesi bazı footprint'leri KiCad'den farklı açıyla tanımlar. Sipariş ekranındaki 3B önizlemede özellikle şunları kontrol edin: SOT-23 / SOT-23-5 / SOT-23-6, SOIC-8 (LM5109, TJA1051), TDSON-8 (MOSFET), HSOP-8 (LM5164), LQFP-64 ve LED'ler. Pin-1 işareti ile footprint'in pin-1'i eşleşmeli. Yanlışsa CPL'de açıyı 90/180° düzeltin.
-2. **Basic / Extended parçalar:** 0603 dirençler ve kondansatörler "basic" seçilirse kurulum ücreti düşer. MCU, sürücüler ve MOSFET'ler "extended" olacak.
-3. **Stok:** BSC035N10NS5, LM5109B, LM5164 ve STM32G474RET6 stokta değilse eşdeğerleri:
+Dikkat edilecekler:
+1. **MOSFET montaj sırası:** Önce L barayı karta vidalayın (H5, H6). TO-220'leri izolasyon pedi ve burçla baraya vidalayın, **sonra** bacaklarını lehimleyin. Böylece bacaklara mekanik gerilim binmez.
+2. **İzolasyon:** TO-220 tırnağı drain'dir. Lehimden sonra her tırnak ile bara arasında multimetreyle açık devre ölçün.
+3. **Polarite:** Elektrolitiklerin "+" işareti, SMBJ58A TVS'nin ve diğer diyotların katot çizgisi, LED yönü, entegrelerde pin-1.
+4. **LQFP-100:** Önce iki köşe pini puntalayın, hizayı büyüteçle kontrol edin, sonra sürükleme (drag) lehim + flux; köprüleri fitille temizleyin.
+5. **Montaj hizmeti kullanılırsa:** CPL açıları üreticinin kütüphanesine göre farklı yorumlanabilir. Önizlemede SOT-23, SOIC-8/14, SOT-223, TO-252, LQFP-100, diyot ve LED yönlerini kontrol edin.
 
-   | Parça | Eşdeğer seçerken dikkat |
-   |---|---|
-   | MOSFET | Aynı TDSON-8 footprint'inde 100 V OptiMOS, RDS(on) ≤ 4 mΩ |
-   | Gate sürücü | LM5109A/B aynı pinout |
-   | MCU | STM32G474RET**6** veya **3** (sıcaklık sınıfı) |
-
-4. **Polarite:** Elektrolitiklerin "+" işaretine ve SMCJ58A TVS'nin katot çizgisine dikkat edin.
+Parçaların yurt içi kaynakları, stok durumu ve yedekleri: [TEDARIK.md](TEDARIK.md).
 
 ## 5. İlk kart geldiğinde: muayene ve test
 
-1. **Görsel kontrol:** Lehim köprüsü (özellikle LQFP-64 ve SOIC-8), MOSFET pedlerinde boşluk, ters takılı parça.
-2. **Direnç ölçümü (enerji vermeden):** +BATT–GND > 10 kΩ (kondansatör şarjı geçtikten sonra); +12V, +5V, +3V3 ile GND arasında kısa devre olmamalı; her SW_x ile +BATT/GND arasında diyot düşümü görülmeli.
+1. **Görsel kontrol:** LQFP-100 ve SOIC'lerde lehim köprüsü, ters takılı parça, TO-220 izolasyonu.
+2. **Direnç ölçümü (enerji vermeden):** +BATT–GND > 10 kΩ (kondansatör şarjı geçtikten sonra); +12V, +5V, +3V3 ile GND arasında kısa devre olmamalı; her faz ile +BATT/GND arasında diyot düşümü görülmeli.
 3. **`PLAN.md` Bölüm 8:** Akım sınırlı güç kaynağıyla kademeli enerji verme.
-4. **`FIRMWARE.md` Bölüm 7:** Firmware yükleme, motor parametreleri, hall öğrenme.
-5. Termal kamera veya termokupl ile 10 A sürekli yükte MOSFET ve şönt sıcaklığı.
+4. **`FIRMWARE.md` Bölüm 7:** SWD ile yükleme, motor parametreleri, hall öğrenme.
+5. 6 A ve 20 A'de MOSFET barası ve şönt sıcaklığı (termokupl veya termal kamera).
 
 ## 6. Kartı yeniden yönlendirmek (Freerouting)
 
-Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister) Maven Central'dan indirilip SHA1 ile doğrulanır (`b3623cb0…fee`). Yerleşim veya şema değişirse:
+Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister). Yerleşim veya şema değişirse:
 
 ```bash
 cd hardware/sem-g4-driver/tools
-./build.sh --pcb --force --fr     # yerleşim -> güç bakırı -> Freerouting -> logo/etiket/fiducial -> DRC -> Gerber
+./build.sh --pcb --force --fr     # yerleşim -> güç bakırı -> Freerouting -> temizlik -> pah -> GND dikiş via'ları -> DRC -> Gerber
 ```
 
-Bu komut kartı baştan üretir. Güç bakırı (faz poligonları, Kelvin bağlantıları, via'lar) kilitlenir, sinyallerin hepsini Freerouting çizer. Sonunda `docs/drc_report.txt` dosyasında "0 DRC violations" ve "0 unconnected pads" görülmeli.
-
-Akıştaki ayarlar (`autoroute_fr.py`): iç katmanlar "power" işaretlenir (Freerouting GND düzlemine sinyal çizmez), sinyal via'ları 0.65 mm ile çizilir (delik aralığı), oturum `ses_import.py` ile içeri alınır (KiCad 7 arayüzsüz içe aktaramıyor), kullanılmayan Kelvin uçları silinir. Freerouting tek yönlendirmede ~20 dakika sürer ve 0 eksik bağlantıya ulaşana kadar kendi içinde yeniden dener.
+Akış: `route_power.py` güç bakırını, Kelvin bağlantılarını, MCU altındaki GND adasını ve yasak bölgeleri (net-tie köprüleri, MCU gövdesi altı) çizip kilitler. Sinyallerin hepsini Freerouting çizer (`autoroute_fr.py`, `ses_import.py`). Sonra sırasıyla `cleanup_pcb.py` (kenara çok yakın via'ları içeri alır, 0.2 mm altındaki daralmaları genişletir, boşta kalan via/yolları siler), `chamfer_corners.py` (dik köşelere 45° pah), `fix_holes.py` (delik aralığı) ve `stitch_gnd.py` (2 katmanda üst ve alt GND dökümlerini 3 mm ızgarada via'larla birleştirir) çalışır. Her adım KiCad DRC'si ile kontrol edilir.
 
 ## 7. Yasal / kurumsal not
 

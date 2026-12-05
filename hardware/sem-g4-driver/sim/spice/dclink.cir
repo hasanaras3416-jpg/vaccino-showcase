@@ -1,19 +1,20 @@
 * SEM-G4 DC link under worst-case continuous load: 30 A RMS phase current (42 A peak), 20 kHz SVPWM.
-* Battery 13S (50.4 V, 0.12 ohm, 1 uH cable) -> 4x 220 uF electrolytic -> PCB -> 10x 2.2 uF MLCC -> bridge
+* rev 0.3: battery 13S (50.4 V, 0.12 ohm, 1 uH cable) -> 4x 220 uF / 100 V general-purpose electrolytic
+* (Lescon 13x21 mm, assumed ESR 0.12 ohm each) -> PCB -> 6x 1 uF / 100 V 1206 X7R -> TO-220 bridge
 .param fe=200 vamp=25 phi=0 emf=20
 VBAT batt 0 50.4
 RB batt b1 0.12
 LB b1 bus_e 1u
-* electrolytic bank: 4 x (220 uF, 40 mOhm, 15 nH)
+* electrolytic bank: 4 x (220 uF, 120 mOhm, 15 nH)
 CE bus_e e1 880u IC=50
-RE e1 e2 0.010
+RE e1 e2 0.030
 LE e2 0 3.75n
-* PCB between bank and bridge
-LP bus_e bus_m 5n
-* MLCC bank: 10 x (2.2 uF @ ~45 V bias -> ~1.1 uF effective, 5 mOhm, 0.5 nH)
-CM bus_m m1 11u IC=50
-RM m1 m2 0.0005
-LM m2 0 0.05n
+* 2-layer PCB, +BATT fingers between bank and bridge
+LP bus_e bus_m 20n
+* MLCC bank: 6 x (1 uF 1206 @ ~45 V bias -> ~0.5 uF effective, 10 mOhm, 1 nH)
+CM bus_m m1 3u IC=50
+RM m1 m2 0.0017
+LM m2 0 0.17n
 VSENSE_E e3 0 0
 * carrier 20 kHz triangle 0..1
 VTRI tri 0 PULSE(0 1 0 25u 25u 0 50u)
@@ -31,7 +32,7 @@ B_cc cc 0 V = v(dc) - v(tri)
 B_na na 0 V = -v(ca)
 B_nb nb 0 V = -v(cb)
 B_nc nc 0 V = -v(cc)
-.model SW sw(vt=0 vh=0.001 ron=0.0045 roff=1e6)
+.model SW sw(vt=0 vh=0.001 ron=0.0055 roff=1e6)
 DAH pa bus_m DB
 DAL 0 pa DB
 DBH pb bus_m DB
@@ -66,7 +67,7 @@ meas tran ibat_avg avg i(VBAT) from=5m to=25m
 meas tran ibat_rms rms i(VBAT) from=5m to=25m
 let ripple_pp = vbus_max - vbus_min
 let ie_per_cap = ie_rms / 4
-let im_per_cap = im_rms / 10
+let im_per_cap = im_rms / 6
 let ibat_ac = sqrt(ibat_rms^2 - ibat_avg^2)
 echo "RESULT dclink phase_rms_A" $&ia_rms
 echo "RESULT dclink phase_pk_A" $&ia_pk

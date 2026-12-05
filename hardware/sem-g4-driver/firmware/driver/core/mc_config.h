@@ -14,9 +14,9 @@
 #define MC_TS                (1.0f / MC_PWM_HZ)
 #define MC_SLOW_HZ           1000.0f
 
-/* ---- board (SEM-G4 rev 0.2) ---- */
-#define MC_SHUNT_OHM         0.001f
-#define MC_CSA_GAIN          20.0f          /* G4 OPAMP + 1k/20k network */
+/* ---- board (SEM-G4 rev 0.3: STM32F407, 5 mOhm shunts, external TLV9062 difference amps) ---- */
+#define MC_SHUNT_OHM         0.005f
+#define MC_CSA_GAIN          6.2f           /* TLV9062 + 1k/6.2k network: 31 mV/A, +-50 A range */
 #define MC_ADC_VREF          3.3f
 #define MC_VBUS_DIV          ((100.0f + 5.1f) / 5.1f)
 #define MC_CURRENT_OFFSET_NOM 1.65f         /* V at 0 A */
@@ -30,12 +30,12 @@
 #define MC_GEAR_RATIO        6.67f          /* motor rpm / wheel rpm (internal reduction, assumed) */
 
 /* ---- limits ---- */
-#define MC_I_MAX_DEFAULT     40.0f          /* A, q-axis current at 1000 per-mille */
+#define MC_I_MAX_DEFAULT     30.0f          /* A, q-axis current at 1000 per-mille (motor rated 20 A) */
 #define MC_I_REGEN_DEFAULT   15.0f
 #define MC_IBUS_MAX_DEFAULT  25.0f          /* A battery */
 #define MC_RAMP_DEFAULT      200.0f         /* A/s setpoint slew */
 #define MC_RPM_MAX_DEFAULT   3300.0f        /* motor rpm */
-#define MC_I_OC_SW           70.0f          /* A instantaneous software trip */
+#define MC_I_OC_SW           42.0f          /* A instantaneous software trip (hardware LM393 trip ~45 A) */
 #define MC_VBUS_OV           58.0f
 #define MC_VBUS_OV_CLEAR     56.0f
 #define MC_VBUS_UV           32.0f
@@ -58,5 +58,5 @@
 #define MC_HALL_INTERP_MIN_RPM 60.0f        /* below: use sector centre angle */
 
 #define MC_FW_MAJOR 0
-#define MC_FW_MINOR 2
+#define MC_FW_MINOR 3
 #endif

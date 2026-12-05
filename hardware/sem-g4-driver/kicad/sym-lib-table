@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "SEM_G4")(type "KiCad")(uri "${KIPRJMOD}/SEM_G4.kicad_sym")(options "")(descr "SEM-G4 project symbols (XL7015, MP1584)"))
+)

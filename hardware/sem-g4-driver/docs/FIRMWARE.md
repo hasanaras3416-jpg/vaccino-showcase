@@ -10,14 +10,14 @@ flowchart LR
   BRAKE[Fren anahtarı] -->|GPIO| VC
   KEY[Kontak / arm] -->|GPIO| VC
   PC[Ana bilgisayar<br/>otonom sürüş] <-->|UART 230400<br/>HOST_CMD / telemetri| VC[Araç kontrolcüsü<br/>STM32F103]
-  VC <-->|UART 230400<br/>DRIVE / TLM| DRV[SEM-G4 sürücü<br/>STM32G474]
+  VC <-->|UART 230400<br/>DRIVE / TLM| DRV[SEM-G4 sürücü<br/>STM32F407VGT6]
   ESTOP[Acil stop butonu<br/>veya otonom watchdog] -->|ESTOP girişi<br/>donanım kesmesi| DRV
   DRV -->|3 faz| MOT[Motor 48 V 1 kW]
   MOT -->|5 telli hall + NTC| DRV
 ```
 
 Görev dağılımı:
-- **Sürücü (G474):** Akım kontrolü (FOC), bütün güç katı korumaları ve enerji ölçümü yapar. Gazı "tork isteği" (‰) olarak alır.
+- **Sürücü (STM32F407VGT6):** Akım kontrolü (FOC), bütün güç katı korumaları ve enerji ölçümü yapar. Gazı "tork isteği" (‰) olarak alır.
 - **Araç kontrolcüsü (STM32F):** Gaz kaynağına karar verir (pedal veya ana bilgisayar), freni ve pedal arızasını uygular, telemetriyi ana bilgisayara iletir.
 - **Ana bilgisayar:** Otonom modda gaz komutu gönderir, telemetriyi kaydeder.
 
@@ -110,12 +110,12 @@ Gerçek firmware kodu (sürücü `mc.c` + araç `vc.c` + protokol) değiştirilm
 2. Köprü kapalıyken telemetrideki Iq değeri son ölçümde donup kalıyordu.
 3. Hall tablosunun flash kaydı 8 baytın katı değildi (52 B). Yazma döngüsü struct'ın dışına okuyacaktı. Kayıt 56 B'a çıkarıldı ve derleme anı kontrolü eklendi.
 
-### 5.3 Devre seviyesi (SPICE / ngspice), 20/22
+### 5.3 Devre seviyesi (SPICE / ngspice), 21/23
 Sonuç tablosu: [`../sim/spice/results.md`](../sim/spice/results.md)
 
-**Önemli bulgu (düzeltildi):** Akım ölçümündeki VREF bölücüsü (2.2k/2.2k), üç kuvvetlendiricinin ~7 kΩ'luk yükü altında 1.65 V yerine **1.43 V** veriyordu. Firmware'in açılış kalibrasyonu bunu hata sayardı ve **kart hiç çalışmazdı**. Ayrıca ölçüm aralığı +71 A'e iniyordu. Üst direnç 1.65k yapıldı, şimdi 1.66 V.
+**rev 0.3 ölçüm zinciri:** 5 mΩ şönt × 6.2 kazanç = 31 mV/A, ofset ~1.65 V, doyma ~±55 A, bant genişliği 485 kHz. VREF artık TLV9062'nin bir katıyla tamponlanıyor (rev 0.2'de bulunan "VREF yük altında 1.43 V'a düşüyor" sorunu bu yüzden tekrar etmez). LM393 aşırı akım eşiği 45.07 A, bootstrap gerilimi %97 dolulukta 12.96 V.
 
-**Açık sınırlama (bilerek bırakıldı):** 10 A RMS faz akımında (SEM'in ekonomik sürüşü) elektrolitik kondansatör başına ripple 1.5 A, bu uygun. Ancak **sürekli 30 A RMS'te 4.5 A** oluyor, tipik 220 µF/100 V elektrolitiğin derecesinin üstünde. Sürekli yüksek güç gerekiyorsa ≥ 3 A dereceli polimer-hibrit kondansatör (aynı footprint) veya 6–8 adet kullanın.
+**Açık sınırlama (bilerek bırakıldı, 2 test kırmızı):** 6 A RMS'te (ölçülen nominal motor akımı) kondansatör ripple'ı rahat sınırda. **Sürekli 20 A RMS'te** kondansatör başına 2.86 A ripple ve 3.74 V p-p bara dalgalanması çıkıyor; tipik 220 µF/100 V elektrolitiğin derecesinin üstünde. 20 A yalnızca kısa süreli (kalkış) kullanılacaksa sorun değil; sürekli yüksek güç gerekirse low-ESR / yüksek ripple dereceli seri seçilmeli.
 
 **Bilinen tasarım sınırı:** Alçak taraf şöntler, yüksek taraf iletimdeyken oluşan bir faz–GND kısa devresini göremez. Bunu yazılım koruması bir sonraki örnekte (≤ 50 µs) yakalar. Donanım komparatörü şoot-through ve faz–+BATT kısa devrelerini yakalar. Tamamen kapatmak için rev 0.3'te DC bara şöntü eklenebilir.
 
@@ -125,13 +125,13 @@ Sonuç tablosu: [`../sim/spice/results.md`](../sim/spice/results.md)
 cd hardware/sem-g4-driver/firmware
 ./ext/fetch.sh            # ST CMSIS + LL sürücüleri (BSD-3), ARM CMSIS (Apache-2.0), bir kez
 make test                 # bütün testler (gcc)
-make driver               # build/sem_g4_driver.bin    (STM32G474, ~19.7 KB flash)
+make driver               # build/sem_g4_driver.bin    (STM32F407, ~19.3 KB flash)
 make vehicle              # build/sem_vehicle_f103.bin (STM32F103, ~6.3 KB flash)
 python3 ../sim/spice/run_spice.py   # SPICE testleri (ngspice)
 ```
 
 Yükleme yöntemleri:
-- **Sürücü:** ST-Link (V2/V3) ile 10 pinli SWD konnektöründen (`st-flash write build/sem_g4_driver.bin 0x08000000` veya STM32CubeProgrammer). rev 0.2'de USB yok; STM32'nin dahili bootloader'ı kartın UART pinlerini (PB10/PB11) desteklemediği için yükleme yalnızca SWD ile yapılır.
+- **Sürücü:** ST-Link V2 ile kartın alt kenarındaki **1×5 2.54 mm SWD header**'dan (1 +3V3, 2 SWDIO, 3 SWCLK, 4 GND, 5 NRST; dişi-dişi jumper kablo yeterli). Komut: `st-flash write build/sem_g4_driver.bin 0x08000000` veya STM32CubeProgrammer. Kartta USB yok; yükleme SWD ile yapılır.
 - **Araç kartı:** ST-Link.
 
 ## 7. İlk çalıştırma (donanım geldiğinde)
@@ -151,9 +151,9 @@ Yükleme yöntemleri:
 ## 8. Yol haritası (yazılım)
 
 - [ ] Motor parametre tanıma rutini (R, L, akı) firmware'e eklenmesi
-- [ ] CAN (FDCAN2) üzerinden aynı protokol: uzun ve gürültülü hatlar için
+- [ ] CAN (bxCAN1, PB8/PB9) üzerinden aynı protokol: uzun ve gürültülü hatlar için
 - [ ] Parametrelerin flash'a kaydı (şu an yalnızca hall tablosu)
 - [ ] Sensörsüz gözlemci: hall arızasında acil sürüş, yüksek hızda daha düzgün açı
 - [ ] Verim optimizasyonu: PWM frekansı ve dead-time telafisi, gerçek araçta Wh/km ölçümüyle
-- [ ] `sinf`/`cosf` yerine G4 CORDIC: hızlı döngüyü yaklaşık 3 kat hızlandırır (şu an 50 µs bütçenin rahatça içinde olduğu tahmin ediliyor, ölçülmeli)
+- [ ] Hızlı döngü süresinin gerçek kartta ölçülmesi (F407'de CORDIC yok; `sinf`/`cosf` FPU ile 50 µs bütçenin rahatça içinde olduğu tahmin ediliyor). Gerekirse tablo tabanlı sin/cos
 - [ ] Bootloader ve sahada güncelleme

@@ -1,6 +1,6 @@
 # SEM-G4 firmware build
 #   make test        host unit + software-in-the-loop tests (gcc)
-#   make driver      STM32G474 motor driver firmware  (arm-none-eabi-gcc)
+#   make driver      STM32F407 motor driver firmware  (arm-none-eabi-gcc)
 #   make vehicle     STM32F103 vehicle controller firmware
 #   make all         everything
 # Third-party sources: run ext/fetch.sh once (or set EXT=/path/to/sources).
@@ -34,22 +34,22 @@ $(BUILD)/gen_vectors: sim/gen_vectors.c common/sem_proto.c vehicle/core/vc.c $(H
 $(BUILD)/test_units: sim/test_units.c driver/board/ntc.c driver/board/hall_store.c $(CORE_SRC) $(HDRS) | $(BUILD)
 	$(CC_HOST) $(HOST_CFLAGS) -o $@ $(filter %.c,$^) -lm
 
-# ------------------------------------------------------------ STM32G474 driver
-G4_DEFS  := -DSTM32G474xx -DUSE_FULL_LL_DRIVER
-G4_FLAGS := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
-G4_INC   := -I$(EXT)/CMSIS_5/CMSIS/Core/Include -I$(EXT)/cmsis_device_g4/Include -I$(EXT)/stm32g4xx_hal_driver/Inc
-G4_SRC   := driver/app/main.c driver/board/board.c driver/board/ntc.c driver/board/hall_store.c \
+# ------------------------------------------------------------ STM32F407 driver (rev 0.3)
+F4_DEFS  := -DSTM32F407xx -DUSE_FULL_LL_DRIVER -DHSE_VALUE=8000000
+F4_FLAGS := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
+F4_INC   := -I$(EXT)/CMSIS_5/CMSIS/Core/Include -I$(EXT)/cmsis_device_f4/Include -I$(EXT)/stm32f4xx_hal_driver/Inc
+F4_SRC   := driver/app/main.c driver/board/board.c driver/board/ntc.c driver/board/hall_store.c \
             driver/core/mc.c common/sem_proto.c \
-            $(EXT)/cmsis_device_g4/Source/Templates/system_stm32g4xx.c \
-            $(EXT)/stm32g4xx_hal_driver/Src/stm32g4xx_ll_usart.c \
-            $(EXT)/stm32g4xx_hal_driver/Src/stm32g4xx_ll_rcc.c
-G4_ASM   := $(EXT)/cmsis_device_g4/Source/Templates/gcc/startup_stm32g474xx.s
+            $(EXT)/cmsis_device_f4/Source/Templates/system_stm32f4xx.c \
+            $(EXT)/stm32f4xx_hal_driver/Src/stm32f4xx_ll_usart.c \
+            $(EXT)/stm32f4xx_hal_driver/Src/stm32f4xx_ll_rcc.c
+F4_ASM   := $(EXT)/cmsis_device_f4/Source/Templates/gcc/startup_stm32f407xx.s
 
 driver: $(BUILD)/sem_g4_driver.bin
-$(BUILD)/sem_g4_driver.elf: $(G4_SRC) $(G4_ASM) driver/stm32g474re.ld $(HDRS) | $(BUILD)
-	$(CC) $(ARM_COMMON) $(G4_FLAGS) $(G4_DEFS) $(G4_INC) -Tdriver/stm32g474re.ld \
+$(BUILD)/sem_g4_driver.elf: $(F4_SRC) $(F4_ASM) driver/stm32f407vg.ld $(HDRS) | $(BUILD)
+	$(CC) $(ARM_COMMON) $(F4_FLAGS) $(F4_DEFS) $(F4_INC) -Tdriver/stm32f407vg.ld \
 	  -Wl,--gc-sections -Wl,-Map=$(BUILD)/sem_g4_driver.map --specs=nano.specs --specs=nosys.specs \
-	  -o $@ $(G4_SRC) $(G4_ASM) -lm
+	  -o $@ $(F4_SRC) $(F4_ASM) -lm
 	$(SIZE) $@
 $(BUILD)/sem_g4_driver.bin: $(BUILD)/sem_g4_driver.elf
 	$(OBJCOPY) -O binary $< $@

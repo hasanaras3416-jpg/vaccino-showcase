@@ -19,63 +19,76 @@ from gen_sch import build, U
 FPDIR = "/usr/share/kicad/footprints"
 MM = pcbnew.FromMM
 
-BOARD_W, BOARD_H = 140.0, 100.0
+BOARD_W, BOARD_H = 150.0, 100.0
 OX, OY = 50.0, 50.0  # page offset
 
-# Hand floorplan of one phase cell, by component order in design.py (dx, dy, rot).
-# Commutation loop: MLCC(+BATT->GND) | QH | QL | shunt kept within ~15 mm.
-# Gate loop: driver -> 4.7R -> gate, driver directly right of the FETs.
+# rev 0.3, 2 layers.  Power stage along the top edge: six IRFB4110 (TO-220, vertical) stand in a
+# row with their tabs towards the top edge, where an aluminium L-bar sits on the board (y 0..8)
+# and the tabs are screwed to it.  The drain (middle pin) is reached from behind on the bottom
+# layer: a +BATT band runs under the bar foot.  Below the pins (top layer): SW pour with the phase
+# lug, SRC pour down to the vertical shunt, gate driver further down.  +BATT reaches the DC-link
+# capacitors through bottom-layer fingers between the phase cells.
+# Phase cell, component order as in design.py (dx from cell origin, absolute y, rotation).
 PHASE_CELL = [
-    (28.0, 14.0, 180),  # 0  LM5109B (çıkışlar sola, MOSFET'lere bakar)
-    (33.5, 9.0, 0),     # 1  PWM_H pulldown
-    (33.5, 11.0, 0),    # 2  PWM_L pulldown
-    (33.0, 17.5, 90),   # 3  VDD 1uF
-    (34.8, 17.5, 90),   # 4  VDD 100nF
-    (29.6, 21.5, 0),    # 5  bootstrap diode
-    (25.0, 21.5, 90),   # 6  bootstrap cap
-    (21.8, 11.0, 0),    # 7  gate R high
-    (21.8, 19.3, 0),    # 8  gate R low
-    (21.8, 13.0, 0),    # 9  G-S pulldown high
-    (21.8, 21.3, 0),    # 10 G-S pulldown low
-    (16.0, 8.0, 90),    # 11 high-side FET (drain üstte)
-    (16.0, 16.0, 90),   # 12 low-side FET (drain = faz düğümü)
-    (16.0, 24.0, 0),    # 13 shunt
-    (12.0, 27.2, 0),    # 14 Kelvin + net tie
-    (20.0, 27.2, 0),    # 15 Kelvin - net tie
-    (7.5, 15.5, 0),     # 16 MLCC
-    (7.5, 19.0, 0),     # 17 MLCC
-    (7.5, 22.5, 0),     # 18 MLCC
-    (3.5, 26.5, 90),    # 19 snubber R (DNP)
-    (7.5, 26.5, 0),     # 20 snubber C (DNP)
-    (5.5, 7.0, 0),      # 21 phase M4 pad
+    (10.0, 37.0, 0),    # 0  IR2104S
+    (5.0, 40.8, 0),     # 1  PWM pulldown
+    (4.6, 36.0, 90),    # 2  VCC 1uF (gap to the IR2104 pins fits a 0.2 mm track)
+    (2.4, 36.0, 90),    # 3  VCC 100nF
+    (16.6, 36.5, 90),   # 4  bootstrap diode
+    (14.0, 32.0, 0),    # 5  bootstrap cap
+    (2.0, 18.2, 90),    # 6  gate R high
+    (19.6, 35.6, 90),   # 7  gate R low
+    (4.0, 18.2, 90),    # 8  G-S pulldown high
+    (21.6, 35.6, 90),   # 9  G-S pulldown low
+    (2.5, 12.0, 0),     # 10 high-side FET (pins G D S, tab to the top edge)
+    (14.5, 12.0, 0),    # 11 low-side FET
+    (21.5, 25.0, 270),  # 12 shunt, vertical: SRC pad on top
+    (24.5, 22.4, 0),    # 13 Kelvin + net tie (right of the SRC pad)
+    (24.5, 27.6, 0),    # 14 Kelvin - net tie (right of the GND pad)
+    (24.6, 32.2, 90),   # 15 MLCC +BATT/GND over the bottom +BATT finger
+    (24.6, 37.2, 90),   # 16 MLCC
+    (1.5, 29.5, 90),    # 17 snubber R (DNP)
+    (4.0, 29.5, 90),    # 18 snubber C (DNP)
+    (12.0, 20.0, 0),    # 19 phase M4 pad
 ]
-PHASE_X = {"phA": 22.0, "phB": 58.0, "phC": 94.0}
+PHASE_X = {"phA": 16.0, "phB": 42.0, "phC": 68.0}
+CELL_W = 26.0
+FINGERS = [14.6, 40.6, 66.6, 92.6]     # x of the bottom +BATT fingers = DC-link capacitor + pads
 FIXED = {  # group -> list of (x, y, rot) in component order
-    "in": [(8, 13, 0), (8, 25, 0), (17, 19, 90)],
-    "bulk": [(34, 38, 0), (62, 38, 0), (98, 38, 0), (120, 38, 0), (48, 38, 0)],
+    "in": [(8, 14, 0), (8, 27, 0), (4, 36, 90)],
+    "bulk": [(FINGERS[0], 49, 0), (FINGERS[1], 49, 0), (FINGERS[2], 49, 0), (FINGERS[3], 49, 0),
+             (7.5, 44, 90)],
+    "mcu": [(118, 70, 0)],
+    # crystal right next to PH0/PH1 (pins 12/13, left side of the LQFP-100), load caps beside it
+    "clk": [(105.0, 70.0, 90), (105.0, 64.6, 0), (105.0, 75.4, 0)],
+    "swd": [(102.0, 96.0, 90)],
+    "hall": [(146.0, 6.0, 270)], "thr": [(146.0, 24.0, 270)], "estop": [(146.0, 38.5, 270)],
+    "can": [], "uart": [(146.0, 66.0, 270)], "i2c": [(146.0, 79.5, 270)],
 }
+# connectors that are not the first member of their group: (group, index) -> (x, y, rot)
+FIXED_MEMBERS = {("can", "J"): [(146.0, 48.0, 270), (146.0, 57.0, 270)]}
 # functional regions for auto-packed groups (x, y, w, h)
 REGIONS = {
-    "b12":   (2, 41, 21, 41),
-    "b5":    (24, 48, 17, 19),
-    "ldo":   (24, 67, 17, 17),
-    "tp":    (24, 86, 18, 10),
-    "isA":   (42, 48, 13, 24), "isB": (55, 48, 13, 24), "isC": (68, 48, 13, 24),
-    "vref":  (42, 72, 8, 12), "vbus": (50, 72, 8, 12),
-    "vA": (58, 72, 7, 12), "vB": (65, 72, 7, 12), "vC": (72, 72, 8, 12),
-    "ntc":   (81, 26, 12, 5),
-    "mcu":   (81, 48, 20, 20), "dec": (81, 68, 20, 8), "deca": (101, 68, 9, 8),
-    "clk":   (101, 48, 9, 9), "rst": (101, 57, 9, 11),
-    "swd":   (81, 76, 11, 9), "led": (92, 76, 9, 9),
-    "i2c": (97, 86, 13, 10),
-    "safety": (71, 30.5, 19, 16),
-    "f":     (110.5, 47, 8, 6), "estop": (119, 46, 17, 10),
-    "hall":  (110.5, 56, 28, 10), "thr": (110.5, 66, 28, 10),
-    "can":   (110.5, 76, 28, 12), "uart": (110.5, 88, 14, 10),
+    "b12":   (1, 56, 37, 26),
+    "b5":    (9, 82, 27, 17),
+    "ldo":   (37, 86, 17, 13),
+    "tp":    (39, 79.5, 16, 6),
+    "isA":   (39, 66, 12, 12), "isB": (52, 66, 12, 12), "isC": (65, 66, 12, 12),
+    "amp":   (52, 57, 22, 8),
+    "ocp":   (56, 79, 23, 20),
+    "vbus":  (79, 57, 8, 10), "vA": (79, 68, 8, 10), "vB": (88, 57, 8, 10), "vC": (88, 68, 8, 10),
+    "ntc":   (103, 12, 9, 10),
+    "dec":   (108, 80, 24, 7), "deca": (104, 51, 14, 7),
+    "rst":   (121, 86, 17, 12),
+    "led":   (80, 90, 18, 8),
+    "safety": (80, 79, 20, 10),
+    "f":     (110, 89, 8, 5),
+    "hall":  (110, 2, 20, 19), "thr": (110, 22, 20, 13), "estop": (124, 36, 14, 8),
+    "can":   (119, 42, 21, 10), "uart": (133, 62, 8, 9), "i2c": (133, 74, 8, 9),
 }
-HOLES = [(4, 36), (136, 34), (4, 96), (136, 96)]
+HOLES = [(4, 4), (146, 96), (4, 96), (138, 4), (12, 4), (98, 4)]   # 4 board corners + 2 heatsink bar
 # hand fixes applied after packing (ref -> dx, dy in mm)
-NUDGE = {}
+NUDGE = {"U1": (2.5, 0), "C6": (2.5, 0), "D2": (2.5, 0)}   # XL7015: its VIN/SW pins point at the left edge, leave room for the tracks
 
 
 def read_netlist(path):
@@ -110,17 +123,16 @@ def write_project(path):
     pro = json.load(open(path)) if os.path.exists(path) else {}
     pro.setdefault("meta", {"filename": os.path.basename(path), "version": 1})
     pro["net_settings"] = {
-        "classes": [netclass("Default", 0.15, 0.25),
+        "classes": [netclass("Default", 0.2, 0.25),                 # 0.2 mm min spacing (yurt içi üretim)
                     netclass("HV", 0.6, 0.5, 0.8, 0.4),        # 48-60 V nets, IPC-2221 B2 external
-                    netclass("Power", 0.15, 1.0, 0.8, 0.4)],   # high-current low-voltage
+                    netclass("Power", 0.25, 0.5, 0.8, 0.4)],   # supply rails (GND: pours + default)
         "meta": {"version": 3},
         "netclass_patterns": [{"netclass": "HV", "pattern": p} for p in
-                              ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "SNB_*", "BUCK12_SW", "BUCK12_BST",
-                               "BUCK12_EN", "BUCK12_RR"]] +
-                             [{"netclass": "Power", "pattern": p} for p in ["GND", "SRC_*", "+12V", "+5V"]],
+                              ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "SNB_*", "BUCK12_SW"]] +
+                             [{"netclass": "Power", "pattern": p} for p in ["+12V", "+5V"]],
     }
     pro["board"] = {"design_settings": {"rules": {
-        "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.5,
+        "min_clearance": 0.2, "min_track_width": 0.2, "min_via_diameter": 0.5,
         "min_through_hole_diameter": 0.2, "min_hole_to_hole": 0.5, "min_copper_edge_clearance": 0.5,
         "min_hole_clearance": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.8,
         "allow_blind_buried_vias": False, "allow_microvias": False}}}
@@ -157,10 +169,10 @@ def main(netfile, out):
     comps, syms, _ = build()
     pin_net = read_netlist(netfile)
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(4)
+    board.SetCopperLayerCount(2)
     ds = board.GetDesignSettings()
-    ds.m_TrackMinWidth = MM(0.15)
-    ds.m_MinClearance = MM(0.15)
+    ds.m_TrackMinWidth = MM(0.2)
+    ds.m_MinClearance = MM(0.2)
     ds.m_ViasMinSize = MM(0.6)
     ds.m_MinThroughDrill = MM(0.2)
     ds.m_CopperEdgeClearance = MM(0.5)
@@ -202,15 +214,31 @@ def main(netfile, out):
             for fp, (hx, hy) in zip(fps, HOLES):
                 fp.SetPosition(pcbnew.VECTOR2I(MM(OX + hx), MM(OY + hy)))
             continue
-        if group in PHASE_X or group in FIXED:
-            if group in PHASE_X:
-                spots = [(PHASE_X[group] + dx, 2.0 + dy, r) for dx, dy, r in PHASE_CELL]
-            else:
-                spots = FIXED[group]
-            for fp, (x, y, r) in zip(fps, spots):
+        if group in PHASE_X:
+            for fp, (dx, y, r) in zip(fps, PHASE_CELL):
+                fp.SetOrientationDegrees(r)
+                fp.SetPosition(pcbnew.VECTOR2I(MM(OX + PHASE_X[group] + dx), MM(OY + y)))
+            continue
+        if group in FIXED:
+            # the first members take the fixed spots, members named in FIXED_MEMBERS (by reference
+            # prefix) take theirs, everything else is packed into the group's region below
+            spots = list(FIXED[group])
+            member_spots = {k[1]: list(v) for k, v in FIXED_MEMBERS.items() if k[0] == group}
+            rest = []
+            for fp in fps:
+                pre = fp.GetReference().rstrip("0123456789")
+                if member_spots.get(pre):
+                    x, y, r = member_spots[pre].pop(0)
+                elif spots:
+                    x, y, r = spots.pop(0)
+                else:
+                    rest.append(fp)
+                    continue
                 fp.SetOrientationDegrees(r)
                 fp.SetPosition(pcbnew.VECTOR2I(MM(OX + x), MM(OY + y)))
-            continue
+            if not rest:
+                continue
+            fps = rest
         rx, ry, rw, rh = REGIONS[group]
         # biggest first
         fps.sort(key=lambda f: -(f.GetCourtyard(pcbnew.F_CrtYd).BBox().GetArea()
@@ -254,20 +282,6 @@ def main(netfile, out):
         seg.SetEnd(pcbnew.VECTOR2I(MM(OX + x2), MM(OY + y2)))
         board.Add(seg)
 
-    # GND planes on In1 and In2 (team decides final split in layout review)
-    for layer in (pcbnew.In1_Cu, pcbnew.In2_Cu):
-        z = pcbnew.ZONE(board)
-        z.SetLayer(layer)
-        z.SetNet(netinfo["GND"])
-        z.SetLocalClearance(MM(0.3))
-        z.SetMinThickness(MM(0.25))
-        z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-        ol = z.Outline()
-        ol.NewOutline()
-        for x, y in [(0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5)]:
-            ol.Append(MM(OX + x), MM(OY + y))
-        board.Add(z)
-
     # silkscreen labels
     def text(s, x, y, size=1.5, layer=pcbnew.F_SilkS):
         t = pcbnew.PCB_TEXT(board)
@@ -277,12 +291,20 @@ def main(netfile, out):
         t.SetTextThickness(MM(size * 0.15))
         t.SetPosition(pcbnew.VECTOR2I(MM(OX + x), MM(OY + y)))
         board.Add(t)
-    for g, x in PHASE_X.items():
-        text("PHASE " + g[-1], x + 6, 13.5, 1.2)
 
     report_overlaps(board)
     board.Save(out)
     write_project(os.path.splitext(out)[0] + ".kicad_pro")
+    # custom DRC rule: the XL7015's own TO-252-5 pins are 1.14 mm apart (0.34 mm gap), less than the
+    # 0.6 mm used for 48 V nets elsewhere; the part is rated for it, so the gap is allowed inside its
+    # courtyard only.  Tracks leave its VIN/SW pins straight out (route_power.py).
+    xl = [fp.GetReference() for fp in board.GetFootprints() if fp.GetValue() == "XL7015E1"]
+    with open(os.path.splitext(out)[0] + ".kicad_dru", "w") as f:
+        f.write("(version 1)\n")
+        for ref in xl:
+            f.write('(rule "XL7015 package pin pitch %s"\n  (constraint clearance (min 0.3mm))\n'
+                    '  (condition "A.insideCourtyard(\'%s\') && B.insideCourtyard(\'%s\') && '
+                    '(A.NetClass == \'HV\' || B.NetClass == \'HV\')"))\n' % (ref, ref, ref))
     # zones are filled in a separate step (fill_zones.py) on a board loaded from disk
     print("PCB: %d footprint, %d net -> %s" % (len(board.GetFootprints()), len(netinfo), out))
     if overflow:

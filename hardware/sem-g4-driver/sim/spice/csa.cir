@@ -1,29 +1,34 @@
-* SEM-G4 current-sense amplifiers: 3x G4 OPAMP (standalone) + 1k/20k difference network,
-* shared VREF_IS divider (2.2k/2.2k, 1uF) from +3.3VA.  Shunt 1 mOhm, low side.
-* V(SRC_x) = -I_x * 1m  (current into the motor positive)
+* SEM-G4 rev 0.3 current-sense amplifiers: 3x TLV9062 + 1k/6.2k difference network (G = 6.2),
+* VREF_IS = 10k/10k divider from +3.3VA, buffered by the 4th TLV9062 amplifier.  Shunt 5 mOhm, low side.
+* V(SRC_x) = -I_x * 5m  (current into the motor positive).  OCP_TH = 3.3 V x 12k / 13k (LM393).
 .param ia=0
 .param ib=0
 .param ic=0
 VDD vdda 0 3.3
-RV1 vdda vref 1.65k
-RV2 vref 0 2.2k
-CV vref 0 1u
+RV1 vdda vdiv 10k
+RV2 vdiv 0 10k
+CV vdiv 0 100n
+* TLV9062 voltage follower (low output impedance)
+EVB vref0 0 vdiv 0 1
+RVB vref0 vref 1
+RT1 vdda octh 1k
+RT2 octh 0 12k
 * shunt voltages (Kelvin: SHx_N = GND)
-VSA sha 0 {-ia*0.001}
-VSB shb 0 {-ib*0.001}
-VSC shc 0 {-ic*0.001}
+VSA sha 0 {-ia*0.005}
+VSB shb 0 {-ib*0.005}
+VSC shc 0 {-ic*0.005}
 .subckt AMP shp shn ref out
 R1 shp inp 1k
-R2 inp ref 20k
+R2 inp ref 6.2k
 R3 shn inm 1k
-R4 inm out 20k
+R4 inm out 6.2k
 C1 inp inm 1n
-C2 inm out 22p
-* G4 OPAMP: ~ 13 MHz GBW, rail-to-rail 0.01..3.29 V
+C2 inm out 47p
+* TLV9062: 10 MHz GBW, rail-to-rail output 0.02..3.28 V at 3.3 V
 Gm 0 x inp inm 1
 Rx x 0 1e5
-Cx x 0 1.22e-9
-Bout out 0 V = max(0.01, min(3.29, v(x)))
+Cx x 0 1.59e-8
+Bout out 0 V = max(0.02, min(3.28, v(x)))
 .ends
 XA sha 0 vref outa AMP
 XB shb 0 vref outb AMP

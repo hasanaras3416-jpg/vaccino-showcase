@@ -5,9 +5,14 @@ from sexpr import parse, find, findall, Sym
 LIBDIR = "/usr/share/kicad/symbols"
 _cache = {}
 
+PROJECT_LIBDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad")
+
+
 def _lib(name):
     if name not in _cache:
-        with open(os.path.join(LIBDIR, name + ".kicad_sym")) as f:
+        local = os.path.join(PROJECT_LIBDIR, name + ".kicad_sym")   # project symbols (SEM_G4)
+        path = local if os.path.exists(local) else os.path.join(LIBDIR, name + ".kicad_sym")
+        with open(path) as f:
             root = parse(f.read())[0]
         _cache[name] = {s[1]: s for s in findall(root, "symbol")}
     return _cache[name]
@@ -47,6 +52,8 @@ def pins(sym):
     for sub in findall(sym, "symbol"):
         parts = sub[1].rsplit("_", 2)
         unit = int(parts[-2])
+        if int(parts[-1]) > 1:      # De Morgan alternate body style: same pins again
+            continue
         for p in findall(sub, "pin"):
             at = find(p, "at")
             nm = find(p, "name")[1]
