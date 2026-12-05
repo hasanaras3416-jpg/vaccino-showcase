@@ -366,6 +366,23 @@ def main(path):
                 via_near_pad(pad)
             if not ok:
                 misses.append("%s.%s" % (fp.GetReference(), pad.GetNumber()))
+    # --- locked spine down each +BATT finger (after the vias, so it does not block their spots):
+    #     the router treats a pour as crossable and would cut a finger with a sense line, leaving a
+    #     DC-link capacitor on an island.  The spine skips any other-net via in its way. ---
+    W = 0.5
+    others = [(pcbnew.ToMM(v.GetPosition().x) - OX, pcbnew.ToMM(v.GetPosition().y) - OY,
+               pcbnew.ToMM(v.GetWidth()) / 2)
+              for v in board.GetTracks() if v.Type() == pcbnew.PCB_VIA_T and v.GetNetname() != "+BATT"]
+    for f in FINGERS:
+        y, y_end, start = 12.6, 49.0, 12.6
+        blocked = sorted((vy, r) for vx, vy, r in others if abs(vx - f) < W / 2 + r + HV_CLEAR and 12.6 < vy < 49.0)
+        for vy, r in blocked:
+            stop = vy - (W / 2 + r + HV_CLEAR)
+            if stop > start + 0.5:
+                track("+BATT", f, start, f, stop, W, pcbnew.B_Cu)
+            start = max(start, vy + W / 2 + r + HV_CLEAR)
+        if y_end > start + 0.5:
+            track("+BATT", f, start, f, y_end, W, pcbnew.B_Cu)
     board.Save(path)
     print("Güç bakırı: %d zone, %d via eklendi" % (len(list(board.Zones())), vias_added))
     if misses:
