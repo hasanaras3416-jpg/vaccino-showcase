@@ -92,20 +92,25 @@ def redraw_necks(b):
     fixed = 0
     done = set()
     for seed in [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetWidth() < w - 10]:
-        if id(seed) in done or seed.IsLocked():
+        if seed.IsLocked():
             continue
         same = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetCode() == seed.GetNetCode()
                 and t.GetLayer() == seed.GetLayer()]
-        chain, grow = [seed], True
+        key = lambda t: (_pt(t.GetStart()), _pt(t.GetEnd()), t.GetWidth())   # SWIG proxies differ per lookup
+        if key(seed) in done:
+            continue
+        chain, grow = [t for t in same if key(t) == key(seed)][:1], True
         while grow:
             grow = False
+            keys = {key(t) for t in chain}
             pts = {p for t in chain for p in (_pt(t.GetStart()), _pt(t.GetEnd()))}
             for t in same:
-                if t not in chain and t.GetWidth() <= w + 10 and ({_pt(t.GetStart()), _pt(t.GetEnd())} & pts):
+                if key(t) not in keys and t.GetWidth() <= w + 10 and ({_pt(t.GetStart()), _pt(t.GetEnd())} & pts):
                     chain.append(t)
+                    keys.add(key(t))
                     grow = True
         for t in chain:
-            done.add(id(t))
+            done.add(key(t))
         cnt = {}
         for t in chain:
             for p in (_pt(t.GetStart()), _pt(t.GetEnd())):

@@ -301,10 +301,12 @@ def main(path):
         if fp.GetValue() != "STM32F407VGT6":
             continue
         cx, cy = pcbnew.ToMM(fp.GetPosition().x) - OX, pcbnew.ToMM(fp.GetPosition().y) - OY
-        zone("GND", pcbnew.F_Cu, rect(cx - 5.6, cy - 5.6, cx + 5.6, cy + 5.6), priority=1)
-        keepout(pcbnew.F_Cu, rect(cx - 5.0, cy - 5.0, cx + 5.0, cy + 5.0), tracks=True)
+        # island 5.8 mm, foreign tracks kept out to 5.6 mm: the 0.2 mm band left over is narrower
+        # than the pour's minimum width, so no loose sliver of the island can form there
+        zone("GND", pcbnew.F_Cu, rect(cx - 5.8, cy - 5.8, cx + 5.8, cy + 5.8), priority=1)
+        keepout(pcbnew.F_Cu, rect(cx - 5.6, cy - 5.6, cx + 5.6, cy + 5.6), tracks=True)
         # no pour between the pins: the 0.5 mm pitch leaves only slivers that end up unconnected
-        R, I = 9.5, 5.6
+        R, I = 9.5, 5.8
         for r in (rect(cx - R, cy - R, cx + R, cy - I), rect(cx - R, cy + I, cx + R, cy + R),
                   rect(cx - R, cy - I, cx - I, cy + I), rect(cx + I, cy - I, cx + R, cy + I)):
             keepout(pcbnew.F_Cu, r, tracks=False, pour=True)
@@ -314,9 +316,9 @@ def main(path):
                 continue
             px, py = pcbnew.ToMM(pad.GetPosition().x) - OX, pcbnew.ToMM(pad.GetPosition().y) - OY
             if abs(px - cx) > abs(py - cy):
-                track("GND", px, py, cx + (5.4 if px > cx else -5.4), py, 0.25, pcbnew.F_Cu)
+                track("GND", px, py, cx + (5.75 if px > cx else -5.75), py, 0.25, pcbnew.F_Cu)
             else:
-                track("GND", px, py, px, cy + (5.4 if py > cy else -5.4), 0.25, pcbnew.F_Cu)
+                track("GND", px, py, px, cy + (5.75 if py > cy else -5.75), 0.25, pcbnew.F_Cu)
     # --- XL7015 (TO-252-5, 1.14 mm pin pitch): VIN and SW leave the package straight out, so the
     #     48 V nets keep their spacing; the router continues from the track ends ---
     for fp in board.GetFootprints():
