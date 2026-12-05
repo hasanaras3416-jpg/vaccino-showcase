@@ -10,7 +10,7 @@
 
 | Karar | Açıklama |
 |---|---|
-| **Üretime verilebilir (prototip partisi, 5 adet)** | {{DRC_LINE}} Şema netlist'i tasarım amacıyla birebir. Sanal testler geçiyor; SPICE'ta iki madde sürekli 20 A rms yükte (Bölüm 6) |
+| **Üretime verilebilir (prototip partisi, 5 adet)** | DRC: 0 ihlal, 0 bağlantısız, 0 footprint hatası. Şema netlist'i tasarım amacıyla birebir. Sanal testler geçiyor; SPICE'ta iki madde sürekli 20 A rms yükte (Bölüm 6) |
 | Siparişten önce yapılacak 3 iş | (1) Bütün parçaların sipariş günü stok kontrolü ([TEDARIK.md](TEDARIK.md)), (2) PCB üreticisine sipariş parametrelerinin teyidi ([MANUFACTURING.md](MANUFACTURING.md)), (3) alüminyum L baranın kesilip delinmesi. Ayrıntı: Bölüm 8 |
 
 ## 2. rev 0.3'te istenen değişiklikler ve yapılanlar
@@ -33,7 +33,7 @@
 | Üst (F.Cu) | Bütün SMD parçalar, sinyal yolları, her fazın SW ve SRC bakırı, faz başına +BATT parmağı, GND dökümü, MCU altında GND adası |
 | Alt (B.Cu) | +BATT bandı (bara altında, bütün yüksek taraf drain'lerine) + her DC link kondansatörüne giden parmaklar, sinyal yolları, GND dökümü |
 
-- **Neden 2 katman yeterli:** Şönt 1 mΩ yerine 5 mΩ seçildi; akım sinyali 31 mV/A, rev 0.2'nin 20 mV/A'sinden büyük ve dış kuvvetlendiricinin girişi Kelvin bağlantılı. Kesintisiz bir GND düzlemi yok; bunun yerine iki yüzdeki GND dökümleri {{GND_VIAS}} dikiş via'sıyla 3 mm ızgarada birleştirildi. Gürültü payı ilk kartta ölçülmeli (Bölüm 7).
+- **Neden 2 katman yeterli:** Şönt 1 mΩ yerine 5 mΩ seçildi; akım sinyali 31 mV/A, rev 0.2'nin 20 mV/A'sinden büyük ve dış kuvvetlendiricinin girişi Kelvin bağlantılı. Kesintisiz bir GND düzlemi yok; bunun yerine iki yüzdeki GND dökümleri 490 GND via'sıyla birleştirildi (327'si 3 mm ızgaralı dikiş via'sı). Gürültü payı ilk kartta ölçülmeli (Bölüm 7).
 - **Bedeli:** Analog ölçüm 4 katmana göre daha gürültüye açık; MCU altında ayrı GND adası, şönt dönüşlerinde via ızgaraları ve alt katmana kilitli GND kolları bunu telafi etmek için eklendi.
 - **Stack-up:** Standart 1.6 mm FR-4, 1 oz bakır (istenirse 2 oz). Empedans kontrolü gerekmez.
 
@@ -74,7 +74,13 @@
 
 ### 4.4 Yönlendirme kalitesi
 
-{{ROUTING_TABLE}}
+| Ölçüm | Değer | Yorum |
+|---|---|---|
+| Yol uzunluğu | 5.95 m, 1 640 segment (üst 1 072, alt 568) | 2 katman için makul |
+| En ince yol | 0.2 mm (yalnızca 5 kısa segment, MCU/IR2104 ped çıkışlarında) | Sinyal yollarının geneli 0.25 mm |
+| Via | 742 adet; 490'ı GND | Güç via'ları 0.8/0.4 mm |
+| 90° / dar açılı köşe | Pah kırıldı (2 geçiş) | Üretim ve EMI için |
+| MCU GND adası | Tek parça, alt yüze 2 kol | Kristal ve ayırma kapasitörleri bu adada |
 
 ### 4.5 Üretilebilirlik (DFM)
 
@@ -82,7 +88,7 @@
 |---|---|---|---|
 | Yol / aralık | ~0.15 / 0.15 mm | 0.2 / 0.2 mm | ✅ |
 | Via delik / çap | ~0.3 / 0.6 mm | 0.3 / 0.6–0.65 mm, 0.4 / 0.8 mm | ✅ |
-| Delik–delik | 0.5 mm | {{HOLE_GAP}} | ✅ |
+| Delik–delik | 0.5 mm | 0.577 mm | ✅ |
 | Bakır–kenar | 0.3–0.5 mm | ≥ 0.5 mm (DRC) | ✅ |
 | Silkscreen ped üzerinde | Olmamalı | Yok (DRC) | ✅ |
 | Via'lar | Kapalı (tented) | Kapalı | ✅ |
@@ -91,7 +97,7 @@
 
 | Kontrol | Sonuç |
 |---|---|
-| SMD parçalar | **Tek yüz** (hepsi üstte), {{SMD_COUNT}} parça, 0805 pasifler. Elle de lehimlenebilir |
+| SMD parçalar | **Tek yüz** (hepsi üstte), 204 parça, 0805 pasifler. Elle de lehimlenebilir |
 | THT parçalar | 6× TO-220, 4× elektrolitik, 7× tunik konnektör, 1× SWD header, RESET butonu |
 | Fiducial | 3 adet |
 | Polarite işaretleri | Elektrolitik "+", diyot katot, LED ve entegre pin-1 işaretleri silkscreen'de |
@@ -153,6 +159,6 @@ Kart 150 × 100 mm, PCB üstünde en yüksek parça ~22.5 mm (elektrolitik), L b
 |---|---|
 | `fab/SEM-G4_gerber.zip` | Gerber katmanları + PTH/NPTH delik dosyaları |
 | `fab/SEM-G4_BOM_JLC.csv` | Montaj BOM'u: Comment, Designator, Footprint, MPN |
-| `fab/SEM-G4_CPL.csv` | Parça konumları ve açıları ({{CPL_COUNT}} SMD) |
+| `fab/SEM-G4_CPL.csv` | Parça konumları ve açıları (186 SMD) |
 | `docs/MANUFACTURING.md` | Sipariş parametreleri ve montaj notları |
 | `docs/schematic.pdf` | Şema |

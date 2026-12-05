@@ -6,7 +6,7 @@ Konumlar `kicad/sem-g4-driver.kicad_pcb` dosyasından ölçüldü. Bileşen yük
 
 | Dosya | Kullanım |
 |---|---|
-| `SEM-G4_board.step` | KiCad'den dışa aktarılan, gerçek ölçülü PCB. KiCad'in 3B kütüphanesindeki bileşen modellerini de içerir |
+| `SEM-G4_board.step` | KiCad'den dışa aktarılan, gerçek ölçülü çıplak PCB (delikler dahil). Bileşen 3B modelleri yok: dışa aktarıldığı ortamda KiCad 3B kütüphanesi kurulu değildi; bileşen hacmi için STL zarfını kullanın |
 | `SEM-G4_envelope.stl` | Montajlı kartın basitleştirilmiş zarfı. Her bileşen gerçek konumunda kutu veya silindir olarak çizildi. M4 cıvata boşlukları ve **alüminyum L bara** dahil. Şase yerleşimi ve çakışma kontrolü için |
 | `SEM-G4_outline.dxf` | Kart dış hattı, delikler ve bileşen courtyard'ları (2B, 1:1 mm) |
 

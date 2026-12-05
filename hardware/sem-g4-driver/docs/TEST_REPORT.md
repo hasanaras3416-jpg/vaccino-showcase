@@ -8,8 +8,8 @@ Bütün testler bu tarihte, bu revizyon üzerinde yeniden çalıştırıldı. Hi
 | # | Test | Araç | Sonuç |
 |---|---|---|---|
 | 1 | Şema ↔ tasarım amacı (netlist doğrulama) | `tools/verify.py` (KiCad netlist) | ✅ GEÇTİ — 234 bileşen |
-| 2 | PCB tasarım kuralları (DRC) | KiCad 7 DRC | {{DRC_SUMMARY}} |
-| 3 | Ek yerleşim ölçümleri | pcbnew betiği | {{LAYOUT_SUMMARY}} |
+| 2 | PCB tasarım kuralları (DRC) | KiCad 7 DRC | ✅ 0 ihlal, 0 bağlantısız ped, 0 footprint hatası |
+| 3 | Ek yerleşim ölçümleri | pcbnew betiği | ✅ GND adası tek parça; delik–delik ≥ 0.577 mm; SMD ped–kenar ≥ 1.52 mm |
 | 4 | Devre simülasyonu | ngspice | ⚠️ 23 kontrolden 21'i geçti; 2'si sürekli 20 A rms yükte (DC link ripple) |
 | 5 | Haberleşme protokolü | `test_proto` (C) | ✅ 612 / 612 |
 | 6 | Kontrol birimleri | `test_units` (C) | ✅ 23 / 23 |
@@ -26,13 +26,22 @@ Not: KiCad 7 komut satırında ERC (elektriksel kural kontrolü) yok; bu yüzden
 
 ## 2. DRC
 
-`docs/drc_report.txt`: {{DRC_DETAIL}}
+`docs/drc_report.txt`: **0 DRC ihlali, 0 bağlantısız ped, 0 footprint hatası** (KiCad 7 `kicad-cli pcb drc`, bakır dökümler doldurulmuş hâlde, 2026-12-05).
 
 Kurallar `.kicad_pro` içinde: en az yol/aralık **0.2 mm** (sinyal yolları 0.25 mm), 48 V netlerinde 0.6 mm aralık, +12V/+5V 0.5 mm yol, delik–delik 0.5 mm, bakır–kenar 0.5 mm, silkscreen kuralları. Tek istisna XL7015'in kendi TO-252-5 pinleri: paket pin aralığı 1.14 mm olduğundan yalnızca paketin içinde 48 V netleri arasında 0.3 mm'ye izin verilir (`kicad/sem-g4-driver.kicad_dru`).
 
 ## 3. Yerleşim ölçümleri
 
-{{LAYOUT_TABLE}}
+| Ölçüm | Değer |
+|---|---|
+| Yol segmenti | 1 640 (üst 1 072, alt 568), toplam 5.95 m |
+| Yol genişlikleri | 0.2 mm × 5, 0.25 mm × 1 281, 0.3 mm × 30, 0.4 mm × 2, 0.5 mm × 322; güç bakırı döküm |
+| Via | 742 (0.6/0.3 mm × 475, 0.65/0.3 mm × 214, 0.8/0.4 mm × 53) |
+| GND via'sı | 490 (327'si dikiş via'sı) |
+| En küçük delik–delik boşluğu | 0.577 mm (kural 0.5 mm) |
+| MCU altındaki GND adası | Tek parça; alt yüze 2 kol ile bağlı |
+| SMD parça | 204 footprint, hepsi üst yüzde; en yakın SMD ped–kart kenarı 1.52 mm (C9) |
+| Dizgi dosyası (CPL) | 186 parça; BOM 74 satır |
 
 ## 4. SPICE devre simülasyonu (`sim/spice/run_spice.py`)
 

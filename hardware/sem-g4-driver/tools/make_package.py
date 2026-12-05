@@ -111,10 +111,10 @@ Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının b�
 
 | | |
 |---|---|
-| Kart | 140 × 100 mm, 4 katman, 228 parça (188'i fabrikada dizilir) |
+| Kart | 150 × 100 mm, 2 katman, 234 parça (186'sı SMD dizgi / CPL) |
 | Tasarım kuralı kontrolü (DRC) | 0 hata, 0 eksik bağlantı |
-| Sanal testler | Protokol 612/612 · birim 23/23 · sürüş senaryoları 41/41 · SPICE 20/22 |
-| Tahmini maliyet | 5 prototip ~555 USD (kart başı ~104 USD), gümrük hariç |
+| Sanal testler | Protokol 612/612 · birim 23/23 · sürüş senaryoları 41/41 · SPICE 21/23 |
+| Tahmini maliyet | 5 prototip ~472 USD / ~19 800 TL (kart başı ~88 USD / ~3 960 TL) |
 
 Geri bildirimlerinizi değerlendirme rehberinin son sayfasındaki tabloya yazabilirsiniz.
 """
