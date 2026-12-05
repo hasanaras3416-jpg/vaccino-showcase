@@ -1,25 +1,9 @@
 ** Drc report for ../kicad/sem-g4-driver.kicad_pcb **
-** Created on 2026-12-05 14:58:54 **
+** Created on 2026-12-05 20:55:33 **
 
-** Found 4 DRC violations **
-[track_width]: Track width (netclass 'Default' min width 0.2000 mm; actual 0.1874 mm)
-    Rule: netclass 'Default'; Severity: error
-    @(175.1266 mm, 115.5000 mm): Track [/STM32F407 mikrodenetleyici/SWDIO] on F.Cu, length 0.0720 mm
-[track_width]: Track width (netclass 'Default' min width 0.2000 mm; actual 0.1874 mm)
-    Rule: netclass 'Default'; Severity: error
-    @(175.0757 mm, 115.4491 mm): Track [/STM32F407 mikrodenetleyici/SWDIO] on F.Cu, length 0.3008 mm
-[track_width]: Track width (netclass 'Default' min width 0.2000 mm; actual 0.1874 mm)
-    Rule: netclass 'Default'; Severity: error
-    @(175.0757 mm, 117.4491 mm): Track [PWM_B] on F.Cu, length 0.3008 mm
-[track_width]: Track width (netclass 'Default' min width 0.2000 mm; actual 0.1874 mm)
-    Rule: netclass 'Default'; Severity: error
-    @(175.1266 mm, 117.5000 mm): Track [PWM_B] on F.Cu, length 0.0720 mm
+** Found 0 DRC violations **
 
-** Found 1 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(162.4000 mm, 114.4000 mm): Zone [GND] on F.Cu
-    @(162.4000 mm, 114.4000 mm): Zone [GND] on F.Cu
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
