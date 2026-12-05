@@ -311,6 +311,15 @@ def main(path):
                   rect(cx - R, cy - I, cx - I, cy + I), rect(cx + I, cy - I, cx + R, cy + I)):
             keepout(pcbnew.F_Cu, r, tracks=False, pour=True)
         via_grid("GND", cx - 3.0, cy - 3.0, cx + 3.0, cy + 3.0, pitch=3.0, size=SMALL_VIA)
+        # bottom-layer spokes from the island vias out past the pin field: signal tracks cut the
+        # bottom pour under the LQFP, so without them the island (all VSS pins) can end up joined
+        # to nothing but itself.  Locked before routing, so the router goes around them.
+        for ux, uy in ((1, 0), (0, 1), (0, -1)):
+            for dist in (11.0, 11.8, 12.6, 13.4, 14.2):
+                ex, ey = cx + ux * dist, cy + uy * dist
+                if via("GND", ex, ey, SMALL_VIA):
+                    track("GND", cx + ux * 3.0, cy + uy * 3.0, ex, ey, 0.4, pcbnew.B_Cu)
+                    break
         for pad in fp.Pads():
             if pad.GetNetname() != "GND":
                 continue
