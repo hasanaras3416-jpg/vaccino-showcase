@@ -426,3 +426,12 @@ for _ in range(4):
 for _ in range(2):
     c(S, "H", "Mechanical:MountingHole", "M3 BAR", "MountingHole:MountingHole_3.2mm_M3", {},
       note="Alüminyum L soğutucu baranın karta vidalanması", group="mech")
+
+# Hata ayıklama test noktaları (rev 0.3.1, dış inceleme önerisi): osiloskop / multimetre ucuyla
+# ölçülecek sinyaller.  Her biri kartta kendi netinin yakınına yerleştirilir (gen_pcb.py, "dtp").
+# Hall, gaz, UART, CAN ve NTC sinyalleri konnektör pinlerinden ölçülebildiği için ayrıca konmadı.
+DEBUG_TP = ["ISA_OUT", "ISB_OUT", "ISC_OUT", "VREF_IS", "OCP_N", "SD_HW", "ESTOP_OK",
+            "PWM_A", "PWMN_A", "PWM_B", "PWMN_B", "PWM_C", "PWMN_C",
+            "VBUS_SENSE", "+3.3VA", "GND", "GND"]
+for net in DEBUG_TP:
+    c(S, "TP", "Connector:TestPoint", net, TP, {"1": net}, note="Hata ayıklama test noktası", group="dtp")

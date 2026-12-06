@@ -36,6 +36,7 @@ if [[ " $* " == *" --pcb "* ]]; then
   else
     python3 gen_pcb.py "$K/sem-g4-driver.net" "$B"
     python3 route_power.py "$B"
+    python3 pair_route.py "$B"             # shunt Kelvin + amp inputs as coupled differential pairs
     if [[ " $* " == *" --fr "* ]]; then
       python3 autoroute_fr.py "$B"
     else

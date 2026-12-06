@@ -13,6 +13,7 @@ PITCH = 3.0       # mm grid
 VIA = (0.6, 0.3)  # diameter, drill
 MARGIN = 0.45     # fill must extend this far beyond the via pad
 MIN_SPACING = 2.4 # mm to the nearest existing GND via
+MIN_ISLAND = 10.0 # mm^2: padless pour islands smaller than this are not stitched (zone filler removes them)
 
 
 def main(path):
@@ -160,8 +161,73 @@ def main(path):
             print("stitch_gnd: UYARI: GND bölgesi ana döküme bağlanamadı, (%.1f, %.1f) mm" %
                   (pcbnew.ToMM(bb.GetCenter().x), pcbnew.ToMM(bb.GetCenter().y)))
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+
+    # fourth pass (rev 0.3.1, dış inceleme): pour islands that carry no pad and no track are only
+    # "fed" by the stitch vias above.  A small one (< MIN_ISLAND) does nothing useful but adds a
+    # sliver of copper with tight clearances, so its vias are removed and the zone filler drops the
+    # island.  A larger padless island that hangs on a single via gets a second one.
+    pruned, doubled = 0, 0
+    loose = lambda v: not any(t.Type() == pcbnew.PCB_TRACE_T and t.GetNetCode() == gnd.GetNetCode()
+                              and (t.GetStart() == v.GetPosition() or t.GetEnd() == v.GetPosition())
+                              for t in b.GetTracks())
+    gpads = [p for p in b.GetPads() if p.GetNetCode() == gnd.GetNetCode()]
+    gtrk = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetCode() == gnd.GetNetCode()]
+
+    def padless(lay, o):
+        return (not any(p.IsOnLayer(lay) and o.PointInside(p.GetPosition()) for p in gpads)
+                and not any(t.GetLayer() == lay and (o.PointInside(t.GetStart()) or o.PointInside(t.GetEnd()))
+                            for t in gtrk))
+    for _ in range(4):
+        gv = [v for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T and v.GetNetCode() == gnd.GetNetCode() and loose(v)]
+        kill = []
+        for lay, o in pieces():
+            if o.Area() >= pcbnew.FromMM(1) ** 2 * MIN_ISLAND or not padless(lay, o):
+                continue
+            kill += [v for v in gv if o.PointInside(v.GetPosition()) and v not in kill]
+        if not kill:
+            break
+        for v in kill:
+            b.Remove(v)
+        pruned += len(kill)
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    holes = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), pcbnew.ToMM(p.GetDrillSize().x))
+             for p in b.GetPads() if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)]
+    holes += [(pcbnew.ToMM(v.GetPosition().x), pcbnew.ToMM(v.GetPosition().y), pcbnew.ToMM(v.GetDrill()))
+              for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T]
+    gv = [v for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T and v.GetNetCode() == gnd.GetNetCode()]
+    for lay, o in pieces():
+        if not padless(lay, o):
+            continue
+        inside = [v for v in gv if o.PointInside(v.GetPosition())]
+        if len(inside) != 1:
+            continue
+        v0 = (pcbnew.ToMM(inside[0].GetPosition().x), pcbnew.ToMM(inside[0].GetPosition().y))
+        others = [pc2 for l2, pc2 in pieces() if l2 != lay]
+        ob = o.BBox()
+        done = False
+        yy = pcbnew.ToMM(ob.GetTop())
+        while yy <= pcbnew.ToMM(ob.GetBottom()) and not done:
+            xx = pcbnew.ToMM(ob.GetLeft())
+            while xx <= pcbnew.ToMM(ob.GetRight()) and not done:
+                ring = [(xx, yy)] + [(xx + r * math.cos(a), yy + r * math.sin(a)) for a in [j * math.pi / 4 for j in range(8)]]
+                inr = lambda poly: all(poly.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py))) for px, py in ring)
+                if (math.hypot(xx - v0[0], yy - v0[1]) >= 2.0 and inr(o) and any(inr(m) for m in others)
+                        and all(math.hypot(xx - hx, yy - hy) - (hd + VIA[1]) / 2 >= 0.6 for hx, hy, hd in holes)):
+                    v = pcbnew.PCB_VIA(b)
+                    v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(xx), pcbnew.FromMM(yy)))
+                    v.SetWidth(pcbnew.FromMM(VIA[0]))
+                    v.SetDrill(pcbnew.FromMM(VIA[1]))
+                    v.SetNet(gnd)
+                    b.Add(v)
+                    holes.append((xx, yy, VIA[1]))
+                    doubled += 1
+                    done = True
+                xx += 0.25
+            yy += 0.25
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(path)
-    print("stitch_gnd: %d GND stitching vias (+%d for islands, +%d bridges)" % (added, extra, bridged))
+    print("stitch_gnd: %d GND stitching vias (+%d for islands, +%d bridges, -%d on small padless islands, +%d second vias)"
+          % (added, extra, bridged, pruned, doubled))
 
 
 if __name__ == "__main__":

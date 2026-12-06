@@ -7,7 +7,7 @@ Bütün testler bu tarihte, bu revizyon üzerinde yeniden çalıştırıldı. Hi
 
 | # | Test | Araç | Sonuç |
 |---|---|---|---|
-| 1 | Şema ↔ tasarım amacı (netlist doğrulama) | `tools/verify.py` (KiCad netlist) | ✅ GEÇTİ — 258 bileşen |
+| 1 | Şema ↔ tasarım amacı (netlist doğrulama) | `tools/verify.py` (KiCad netlist) | ✅ GEÇTİ — 275 bileşen |
 | 2 | PCB tasarım kuralları (DRC) | KiCad 7 DRC | ✅ 0 hata, 0 bağlantısız ped, 0 footprint hatası; 6 kozmetik silk uyarısı |
 | 3 | Ek yerleşim ölçümleri | pcbnew betiği | ✅ GND dökümü tek parça (ada köprüleri `stitch_gnd.py`) |
 | 4 | Devre simülasyonu | ngspice | ✅ 42 / 42 (yeni: DC link ısıl ölçütü, yarım köprü anahtarlama) |
@@ -20,7 +20,7 @@ Bütün testler bu tarihte, bu revizyon üzerinde yeniden çalıştırıldı. Hi
 
 ## 1. Şema doğrulaması
 
-`verify.py` KiCad'in ürettiği netlist'i `tools/design.py` içindeki tasarım amacıyla karşılaştırır: açık devre, kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint. Sonuç: **GEÇTİ**, 258 bileşen. STM32F407'nin kullanılmayan pinleri tasarımda açıkça "bağlantısız" işaretlidir.
+`verify.py` KiCad'in ürettiği netlist'i `tools/design.py` içindeki tasarım amacıyla karşılaştırır: açık devre, kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint. Sonuç: **GEÇTİ**, 275 bileşen. STM32F407'nin kullanılmayan pinleri tasarımda açıkça "bağlantısız" işaretlidir.
 
 Not: KiCad 7 komut satırında ERC (elektriksel kural kontrolü) yok; bu yüzden netlist tabanlı doğrulama kullanıldı.
 

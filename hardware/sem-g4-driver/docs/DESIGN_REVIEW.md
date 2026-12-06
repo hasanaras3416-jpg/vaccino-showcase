@@ -45,7 +45,7 @@
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
-| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 258 bileşen | `tools/verify.py` |
+| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 275 bileşen | `tools/verify.py` |
 | MCU pin fonksiyonları (TIM1 CH1–3 + CH1N–3N (PE8/10/12) + BKIN, fan PD15, ADC1/2/3, USART3, CAN1, I2C1, SWD) | ✅ | `PLAN.md` Bölüm 4 pin haritası |
 | XL7015, MP1584EN, AMS1117 değerleri | ✅ | Datasheet uygulama devreleri (`PLAN.md` 3.7) |
 | Akım ölçüm ofseti (VREF 1.65 V, tamponlu) | ✅ | SPICE 1.649 V |

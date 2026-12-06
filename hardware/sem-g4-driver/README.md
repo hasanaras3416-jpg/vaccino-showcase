@@ -12,7 +12,7 @@ Shell Eco-marathon aracı için STM32F407 tabanlı, üç fazlı FOC motor sürü
 | Arayüz | CAN (SN65HVD230 + SM712), UART, I2C, hall + motor NTC, gaz/fren; 2.54 mm tunik konnektörler. Yükleme: 1×5 2.54 mm SWD (ST-Link V2) |
 | Kart | 150 × 100 mm, 2 katman, **2 oz** bakır, en ince yol/aralık 0.2 mm |
 
-**Durum:** rev 0.3.1. Şema doğrulandı (258 bileşen). PCB yönlendirildi; DRC sonucu → [docs/TEST_REPORT.md](docs/TEST_REPORT.md) ve [docs/drc_report.txt](docs/drc_report.txt).
+**Durum:** rev 0.3.1. Şema doğrulandı (275 bileşen; 17 hata ayıklama test noktası dahil). PCB yönlendirildi; DRC sonucu → [docs/TEST_REPORT.md](docs/TEST_REPORT.md) ve [docs/drc_report.txt](docs/drc_report.txt).
 Yazılım (sürücü + araç STM32F + PC aracı) ve sanal testler (protokol 612/612, birim 23/23, SIL 49/49, SPICE 42/42) → [docs/FIRMWARE.md](docs/FIRMWARE.md)
 
 - **Yurt içi tedarik listesi (direnc.net bağlantıları, stok durumu, yedekler):** [docs/TEDARIK.md](docs/TEDARIK.md)

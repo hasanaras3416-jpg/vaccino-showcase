@@ -43,22 +43,42 @@ m = re.search(r'\(padstack "Via\[0-\d\]_650:300_um"', txt)
 if m:
     j = txt.index("(attach", m.start())
     txt = txt[:m.start()] + txt[m.start():j].replace(" 600)", " 650)") + txt[j:]
-open(dsn, "w", encoding="utf-8").write(txt)
-print("DSN: %s (%d locked items, inner layers = planes)" % (dsn, n))
+# rev 0.3.1 (dış inceleme: "bazı yerler çok yakın"): route the Default class with 0.25 mm instead of
+# the 0.2 mm DRC minimum, so the router leaves margin wherever there is room.  If that leaves nets
+# unrouted, fall back to the 0.2 mm rule.
+base_txt = txt
+snap = board_path + ".pre_fr"
+import shutil
+shutil.copy(board_path, snap)
+for clr in (os.environ.get("FR_CLEARANCE", "250"), "200"):
+    txt = base_txt.replace("(clearance 200.1", "(clearance %s.1" % clr)
+    open(dsn, "w", encoding="utf-8").write(txt)
+    print("DSN: %s (%d locked items, inner layers = planes, Default clearance %s um)" % (dsn, n, clr))
+    if os.path.exists(ses):
+        os.remove(ses)
+    cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes]
+    print("running:", " ".join(cmd), flush=True)
+    r = subprocess.run(cmd + ["--gui.enabled=false"], timeout=3 * 3600)
+    if r.returncode != 0 or not os.path.exists(ses):
+        # Freerouting 1.x does not know --gui.enabled; retry without it
+        r = subprocess.run(cmd, timeout=3 * 3600)
+    if not os.path.exists(ses):
+        sys.exit("Freerouting produced no session file")
+    shutil.copy(snap, board_path)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ses_import
+    ses_import.main(board_path, ses)
+    chk = pcbnew.LoadBoard(board_path)
+    pcbnew.ZONE_FILLER(chk).Fill(chk.Zones())
+    chk.BuildConnectivity()
+    left = chk.GetConnectivity().GetUnconnectedCount(True)
+    print("clearance %s um: %d unconnected" % (clr, left))
+    if left == 0 or clr == "200":
+        break
+    shutil.copy(snap, board_path)
+os.remove(snap)
 
-cmd = ["java", "-jar", jar, "-de", dsn, "-do", ses, "-mp", passes]
-print("running:", " ".join(cmd), flush=True)
-r = subprocess.run(cmd + ["--gui.enabled=false"], timeout=3 * 3600)
-if r.returncode != 0 or not os.path.exists(ses):
-    # Freerouting 1.x does not know --gui.enabled; retry without it
-    r = subprocess.run(cmd, timeout=3 * 3600)
-if not os.path.exists(ses):
-    sys.exit("Freerouting produced no session file")
-
-# KiCad 7's ImportSpecctraSES() needs the GUI editor, so use our own reader
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ses_import
-ses_import.main(board_path, ses)
+# KiCad 7's ImportSpecctraSES() needs the GUI editor, so our own reader (ses_import) is used above
 b = pcbnew.LoadBoard(board_path)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 # Kelvin tap stubs from route_power.py that Freerouting bypassed (it joined at the pad) are

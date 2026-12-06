@@ -69,12 +69,19 @@ FIXED = {  # group -> list of (x, y, rot) in component order
     "bulk": [(FINGERS[0], BULK_Y, 270), (FINGERS[1], BULK_Y, 270), (FINGERS[2], BULK_Y, 270),
              (FINGERS[3], BULK_Y, 270), (4.0, 44, 90)],
     "mcu": [(118, 70, 0)],
+    # rev 0.3.1 (dış inceleme): ölçüm filtreleri yükseltecin hemen üstünde.  Her fazda 1k P/N
+    # dirençleri yan yana durur, Kelvin hattı şöntten buraya çift (diferansiyel) olarak gelir
+    # (pair_route.py); 1 nF fark kondansatörü iki direncin hemen altında, oradan yükseltece yine çift.
+    "isA": None, "isB": None, "isC": None,
+    "amp": [(48.0, 70.5, 0), (68.0, 70.5, 0)],
     # crystal right next to PH0/PH1 (pins 12/13, left side of the LQFP-100), load caps beside it
     "clk": [(105.0, 70.0, 90), (105.0, 64.6, 0), (105.0, 75.4, 0)],
     "swd": [(102.0, 96.0, 90)],
     "hall": [(146.0, 6.0, 270)], "thr": [(146.0, 24.0, 270)], "estop": [(146.0, 38.5, 270)],
     "can": [], "uart": [(146.0, 66.0, 270)], "i2c": [(146.0, 79.5, 270)],
 }
+# sense filter cell, component order as in design.py: 1k P, 4.7k P, 1k N, 4.7k N, 1 nF, 47 pF
+IS_CELL = [(1.5, 1.8, 270), (8.0, 6.5, 90), (3.6, 1.8, 270), (10.1, 6.5, 90), (2.55, 4.9, 0), (10.1, 2.2, 90)]
 # connectors that are not the first member of their group: (group, index) -> (x, y, rot)
 FIXED_MEMBERS = {("can", "J"): [(146.0, 48.0, 270), (146.0, 57.0, 270)]}
 # functional regions for auto-packed groups (x, y, w, h)
@@ -83,8 +90,8 @@ REGIONS = {
     "b5":    (9, 82, 27, 17),
     "ldo":   (37, 86, 17, 13),
     "tp":    (39, 79.5, 16, 6),
-    "isA":   (39, 66, 12, 12), "isB": (52, 66, 12, 12), "isC": (65, 66, 12, 12),
-    "amp":   (52, 57, 22, 8),
+    "isA":   (39, 57, 12, 9), "isB": (52, 57, 12, 9), "isC": (65, 57, 12, 9),
+    "amp":   (53, 67, 10, 10),
     "ocp":   (56, 79, 23, 20),
     "vbus":  (79, 57, 8, 10), "vA": (79, 68, 8, 10), "vB": (88, 57, 8, 10), "vC": (88, 68, 8, 10),
     "ntc":   (99, 9, 11, 13),
@@ -97,6 +104,11 @@ REGIONS = {
     "hall":  (110, 2, 20, 19), "thr": (110, 22, 20, 13), "estop": (124, 36, 14, 8),
     "can":   (119, 42, 21, 10), "uart": (133, 62, 8, 9), "i2c": (133, 74, 8, 9),
 }
+for _g in ("isA", "isB", "isC"):
+    FIXED[_g] = [(REGIONS[_g][0] + dx, REGIONS[_g][1] + dy, r) for dx, dy, r in IS_CELL]
+# debug test points: each one goes to the free spot nearest to its net (place_test_points)
+DTP_KEEPOUT = [(0, 0, 97, 34), (0, 34, 97, 57), (106, 58, 131, 83)]   # power stage, DC-link row (Kelvin pair channels), MCU fan-out
+DTP_GND_TARGETS = [(58.0, 64.0), (100.0, 47.0)]
 HOLES = [(4, 4), (146, 96), (4, 96), (138, 4), (12, 4), (98, 4)]   # 4 board corners + 2 heatsink bar
 # hand fixes applied after packing (ref -> dx, dy in mm)
 NUDGE = {"U1": (2.5, 0), "C6": (2.5, 0), "D2": (2.5, 0)}   # XL7015: its VIN/SW pins point at the left edge, leave room for the tracks
@@ -176,6 +188,55 @@ def report_overlaps(board):
         print("  ", h)
 
 
+def place_test_points(board, tps):
+    """Put each debug test point on the free spot closest to its net's other pads: short stubs,
+    nothing in the power stage or the MCU fan-out, 0.6 mm of routing room around every courtyard."""
+    import math
+    boxes = []
+    for fp in board.GetFootprints():
+        if fp in tps:
+            continue
+        x0, y0, x1, y1 = courtyard_box(fp)
+        boxes.append((x0 - 0.6, y0 - 0.6, x1 + 0.6, y1 + 0.6))
+    caps = [(x, BULK_Y + 3.75, 8.8) for x in FINGERS]        # 16 mm DC-link bodies (centre, r)
+    R = 1.1                                                  # TP courtyard half size
+    gnd_i = 0
+    for tp in tps:
+        net = tp.Pads()[0].GetNetname()
+        if net == "GND":
+            tx, ty = DTP_GND_TARGETS[gnd_i % len(DTP_GND_TARGETS)]
+            gnd_i += 1
+        else:
+            pads = [p for p in board.GetPads() if p.GetNetname() == net and p.GetParent() not in tps]
+            # MCU-driven logic (PWM): probe next to the MCU, so the stub stays off the power stage
+            mcu = [p for p in pads if p.GetParent().GetValue().startswith("STM32")]
+            if net.startswith("PWM") and mcu:
+                pads = mcu
+            pts = [(pcbnew.ToMM(p.GetPosition().x) - OX, pcbnew.ToMM(p.GetPosition().y) - OY) for p in pads]
+            tx, ty = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        best = None
+        for i in range(int(3.0 / 0.5), int((BOARD_W - 3.0) / 0.5)):
+            for j in range(int(3.0 / 0.5), int((BOARD_H - 3.0) / 0.5)):
+                x, y = i * 0.5, j * 0.5
+                d = math.hypot(x - tx, y - ty)
+                if best and d >= best[0]:
+                    continue
+                if any(k[0] - R < x < k[2] + R and k[1] - R < y < k[3] + R for k in DTP_KEEPOUT):
+                    continue
+                if any(math.hypot(x - cx, y - cy) < r + R for cx, cy, r in caps):
+                    continue
+                if any(b[0] - R < x < b[2] + R and b[1] - R < y < b[3] + R for b in boxes):
+                    continue
+                best = (d, x, y)
+        if best is None:
+            print("UYARI: test noktası için yer yok:", net)
+            continue
+        _, x, y = best
+        tp.SetPosition(pcbnew.VECTOR2I(MM(OX + x), MM(OY + y)))
+        boxes.append((x - R - 0.6, y - R - 0.6, x + R + 0.6, y + R + 0.6))
+        print("TP %-5s %-10s (%.1f, %.1f)  ağırlık merkezine %.1f mm" % (tp.GetReference(), net, x, y, best[0]))
+
+
 def main(netfile, out):
     comps, syms, _ = build()
     pin_net = read_netlist(netfile)
@@ -225,6 +286,8 @@ def main(netfile, out):
             for fp, (hx, hy) in zip(fps, HOLES):
                 fp.SetPosition(pcbnew.VECTOR2I(MM(OX + hx), MM(OY + hy)))
             continue
+        if group == "dtp":
+            continue                      # placed last, next to their nets (place_test_points)
         if group in PHASE_X:
             for fp, (dx, y, r) in zip(fps, PHASE_CELL):
                 fp.SetOrientationDegrees(r)
@@ -303,6 +366,7 @@ def main(netfile, out):
         t.SetPosition(pcbnew.VECTOR2I(MM(OX + x), MM(OY + y)))
         board.Add(t)
 
+    place_test_points(board, placed.get("dtp", []))
     report_overlaps(board)
     board.Save(out)
     write_project(os.path.splitext(out)[0] + ".kicad_pro")
