@@ -150,21 +150,27 @@ int main(void)
     }
     fprintf(js, "\n ],\n");
 
-    /* ---- C. top speed (flat and 5 % grade) ---- */
-    printf("C) azami hız\n");
+    /* ---- C. top speed (flat) and climbing (3/4/5/6 % grade, full throttle from standstill) ----
+     * Climbs report the speed after 20 s (inside the 40 A boost window) and after 150 s (continuous
+     * 30 A limit).  A negative end speed means the car cannot hold the grade and rolls back. */
+    printf("C) azami hız ve eğim\n");
     fprintf(js, " \"top_speed\": [\n");
-    double slopes[2] = {0.0, atan(0.05)};
-    for (int i = 0; i < 2; i++) {
+    double grades[5] = {0, 3, 4, 5, 6};
+    for (int i = 0; i < 5; i++) {
         fresh();
-        P.slope = slopes[i];
+        P.slope = atan(grades[i] / 100.0);
         arm();
         cmd(SEM_MODE_TORQUE, SEM_DRV_FLAG_ENABLE, 1000);
-        run(150000);
+        run(20000);
+        double v20 = kmh(), i20 = mc.iq;
+        run(130000);
         double v = kmh();
-        fprintf(js, "%s  {\"grade_pct\": %.0f, \"kmh\": %.2f, \"motor_rpm\": %.0f, \"limited_by\": \"%s\", \"ibus_A\": %.2f}",
-                i ? ",\n" : "", tan(slopes[i]) * 100, v, mc.rpm,
-                fabs(mc.rpm) >= MC_RPM_MAX_DEFAULT - 30 ? "rpm limit" : (mc.duty_mag > 0.9 ? "voltage" : "torque"),
-                S.i_bus);
+        const char *lim = v < 0.5 ? "cannot hold (motor torque at 30 A)" :
+                          fabs(mc.rpm) >= MC_RPM_MAX_DEFAULT - 30 ? "rpm limit" :
+                          (mc.duty_mag > 0.9 ? "voltage" : "torque");
+        fprintf(js, "%s  {\"grade_pct\": %.0f, \"kmh_20s\": %.2f, \"iq_20s_A\": %.1f, \"kmh\": %.2f, \"iq_A\": %.1f, "
+                    "\"motor_rpm\": %.0f, \"limited_by\": \"%s\", \"ibus_A\": %.2f}",
+                i ? ",\n" : "", grades[i], v20, i20, v, mc.iq, mc.rpm, lim, S.i_bus);
     }
     fprintf(js, "\n ],\n");
 

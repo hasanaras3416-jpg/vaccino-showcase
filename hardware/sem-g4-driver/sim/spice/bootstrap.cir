@@ -1,11 +1,12 @@
-* SEM-G4 rev 0.3 high-side bootstrap supply at 97 % duty (worst case: shortest low-side time), 20 kHz.
-* IR2104 modelled behaviourally: HO switches to VB (~40 ohm incl. 10 ohm gate resistor, 210 mA source)
-* when IN is high, to VS (~25 ohm, 360 mA sink) otherwise.  IRFB4110 gate = 15 nF (Qg ~ 150 nC at 10 V).
-* VB quiescent + leakage = 0.15 mA.  XL7015 rail = 12.36 V.
+* SEM-G4 rev 0.3.1 high-side bootstrap supply at 97 % duty (worst case: shortest low-side time), 20 kHz.
+* IR2110S modelled behaviourally: HO switches to VB (~15 ohm: 10 ohm gate resistor + ~5 ohm driver)
+* when HIN is high, to VS (~7 ohm: 2.2 ohm + 1N4148W + driver) otherwise.  IRFB4110 gate = 15 nF
+* (Qg ~ 150 nC at 10 V).  VB load: IQBS 0.23 mA max + 10k gate-source resistor (1.2 mA while on).
+* Bootstrap 2.2 uF / 25 V X7R (~1.6 uF at 12 V bias).  XL7015 rail = 12.36 V.
 VBAT bat 0 54.6
 V12 v12 0 12.36
 VHI hi 0 PULSE(0 1 2u 10n 10n 48.0u 50u)
-* complementary low side with the IR2104's 520 ns dead time
+* complementary low side, TIM1 dead time 400 ns
 VLI li 0 PULSE(1 0 1.7u 10n 10n 48.6u 50u)
 * half bridge
 S1 bat sw g_hi_ref sw SWM
@@ -19,13 +20,14 @@ DBL 0 sw DBODY
 * bootstrap: ES1D from 12 V, 1 uF
 D1 v12 hb ES1D
 .model ES1D D(IS=1n RS=0.08 N=1.6 CJO=15p TT=25n BV=200)
-CB hb sw 1u
-IQ hb sw 0.15m
+CB hb sw 1.6u
+IQ hb sw 0.23m
+RGS g_hi_ref sw 10k
 * high-side gate drive
 SH hb g_hi_ref hi 0 SWG
-.model SWG sw(vt=0.5 vh=0.05 ron=40 roff=1e8)
+.model SWG sw(vt=0.5 vh=0.05 ron=15 roff=1e8)
 SL g_hi_ref sw 0 hi SWGN
-.model SWGN sw(vt=-0.5 vh=0.05 ron=25 roff=1e8)
+.model SWGN sw(vt=-0.5 vh=0.05 ron=7 roff=1e8)
 CG g_hi_ref sw 15n
 * motor phase: R-L to mid-bus, 30 A average
 L1 sw ph 250u IC=30

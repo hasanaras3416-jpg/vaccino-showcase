@@ -13,6 +13,15 @@ edilebilecek şekilde seçildi. Ana değişiklikler: STM32F407VGT6, IRFB4110 (TO
 alüminyum baraya vidalı), IR2104S, 5 mΩ şönt + harici TLV9062 kuvvetlendiriciler,
 LM393 ile donanım aşırı akım/gerilim kesmesi, XL7015 + MP1584 + AMS1117 besleme,
 SN65HVD230 + SM712 CAN, 2.54 mm konnektörler, 0805 pasifler, 2 katman PCB.
+
+rev 0.3.1 (2026-12): sürekli 20 A rms ve 40 A tepe için güçlendirme.
+  - IR2104S -> IR2110S (2 A / 2 A, ayrı HIN/LIN, dead-time TIM1'de): SPICE'ta düşük eşikli
+    (sıcak) MOSFET'lerde IR2104S kolunda kısmi kısa devre (shoot-through) görüldü.
+  - Kapı: açılış 10R, kapanış 1N4148W + 2.2R (hızlı kapanış, Miller tutma).
+  - RC snubber (2.2R + 2.2nF) artık takılı.
+  - 74HC08 -> 74HC00: IR2110'un SD girişi aktif yüksek.
+  - DC link 4x 470 uF / 100 V 16x31.5 mm.  Akım ölçüm kazancı 6.2 -> 4.7 (±66 A),
+    donanım aşırı akım eşiği ~60 A.  Fan çıkışı (MCU kontrollü) ve baraya kablolu NTC girişi.
 """
 
 POWER_NETS = {
@@ -78,9 +87,11 @@ c(S, "D", "Device:D_Zener", "SMBJ58A", "Diode_SMD:D_SMB", {"1": "+BATT", "2": "G
   mpn="SMBJ58A", mfr="STMicroelectronics / Littelfuse",
   note="TVS, 58 V standoff, 600 W (13S tam dolu 54.6 V). Yoksa P6KE68A (THT) aynı yere", group="in")
 for _ in range(4):
-    c(S, "C", "Device:C_Polarized", "220uF 100V", "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm",
-      {"1": "+BATT", "2": "GND"}, mpn="220uF 100V 13x21 mm", mfr="Lescon (direnc.net)",
-      note="DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir", group="bulk")
+    c(S, "C", "Device:C_Polarized", "470uF 100V", "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm",
+      {"1": "+BATT", "2": "GND"}, mpn="470uF 100V 105C 16x31.5 mm",
+      mfr="Yurt içi (Karaköy Elektronik, direnc.net); low-ESR seri tercih (Nichicon PW, Rubycon ZLH)",
+      note="DC link. 20 A rms sürekli yükte kondansatör başına ~2.9 A ripple: fan havası kondansatörlere de değmeli",
+      group="bulk")
 C(S, "100nF 100V", "+BATT", "GND", group="bulk")
 
 # XL7015 100 V buck: +BATT -> +12V (gate sürücü + 5 V zinciri)  [XLSEMI datasheet Rev 1.6]
@@ -140,25 +151,36 @@ for net in ["+BATT", "+12V", "+5V", "+3V3", "GND"]:
     c(S, "TP", "Connector:TestPoint", net, TP, {"1": net}, group="tp")
 
 # =====================================================================
-# 2) ÜÇ FAZLI GÜÇ KATI  (her faz: IR2104S + 2x IRFB4110 + 5 mΩ şönt)
-#    IR2104: IN yüksek = üst FET, düşük = alt FET; dahili 520 ns dead-time.
-#    ~SD düşük = iki çıkış da kapalı (donanım enable zinciri EN_HW buraya gelir).
+# 2) ÜÇ FAZLI GÜÇ KATI  (her faz: IR2110S + 2x IRFB4110 + 5 mΩ şönt)
+#    IR2110S: HIN = üst FET, LIN = alt FET (TIM1 CHx / CHxN, dead-time 400 ns TIM1'de).
+#    SD yüksek = iki çıkış da kapalı (donanım güvenlik zinciri SD_HW buraya gelir).
+#    Kapı: açılış 10R; kapanış 1N4148W + 2.2R paralel yol (hızlı kapanış, Miller tutma).
 # =====================================================================
 S = "bridge"
 for ph in "ABC":
     g = "ph" + ph
-    c(S, "U", "Driver_FET:IR2104", "IR2104S", SOIC8,
-      {"VCC": "+12V", "IN": f"PWM_{ph}", "~{SD}": "EN_HW", "COM": "GND",
-       "LO": f"LO_{ph}", "VS": f"SW_{ph}", "HO": f"HO_{ph}", "VB": f"HB_{ph}"},
-      mpn="IR2104STRPBF", mfr="Infineon", note="Yarım köprü sürücü, 600 V, dahili dead-time. IRS2104S de olur", group=g)
-    R(S, "10k", f"PWM_{ph}", "GND", note="Boot sırasında alt FET'te sabit; ~SD zaten düşük", group=g)
+    c(S, "U", "SEM_G4:IR2110S", "IR2110S", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+      {"VDD": "+3V3", "HIN": f"PWM_{ph}", "SD": "SD_HW", "LIN": f"PWMN_{ph}", "VSS": "GND",
+       "VB": f"HB_{ph}", "HO": f"HO_{ph}", "VS": f"SW_{ph}", "VCC": "+12V", "LO": f"LO_{ph}", "COM": "GND",
+       "NC": "NC"},
+      mpn="IR2110STRPBF", mfr="Infineon", note="Yüksek/alçak taraf sürücü, 2 A / 2 A, VDD = 3.3 V lojik (direnc.net stokta)",
+      group=g)
+    R(S, "10k", f"PWM_{ph}", "GND", note="MCU reset/boot sırasında üst FET kapalı", group=g)
+    R(S, "10k", f"PWMN_{ph}", "GND", note="MCU reset/boot sırasında alt FET kapalı", group=g)
     C(S, "1uF 25V", "+12V", "GND", group=g)
     C(S, "100nF", "+12V", "GND", group=g)
+    C(S, "100nF", "+3V3", "GND", note="VDD (lojik besleme)", group=g)
     c(S, "D", "Device:D", "ES1D", "Diode_SMD:D_SMA", {"K": f"HB_{ph}", "A": "+12V"},
       mpn="ES1D", mfr="Vishay", note="Bootstrap diyot, 200 V 1 A hızlı (yoksa US1M)", group=g)
-    C(S, "1uF 25V", f"HB_{ph}", f"SW_{ph}", note="Bootstrap: Qg 150 nC -> 0.15 V düşüş", group=g)
-    R(S, "10R", f"HO_{ph}", f"G_{ph}H", note="Gate direnci", group=g)
+    C(S, "2.2uF 25V", f"HB_{ph}", f"SW_{ph}", note="Bootstrap: Qg 150 nC; 12 V'ta ~1.2 uF efektif -> 0.13 V düşüş", group=g)
+    R(S, "10R", f"HO_{ph}", f"G_{ph}H", note="Açılış gate direnci", group=g)
+    c(S, "D", "Device:D", "1N4148W", "Diode_SMD:D_SOD-123", {"A": f"G_{ph}H", "K": f"GOFF_{ph}H"},
+      mpn="1N4148W", note="Kapanış yolu (hızlı kapanış)", group=g)
+    R(S, "2.2R", f"GOFF_{ph}H", f"HO_{ph}", group=g)
     R(S, "10R", f"LO_{ph}", f"G_{ph}L", group=g)
+    c(S, "D", "Device:D", "1N4148W", "Diode_SMD:D_SOD-123", {"A": f"G_{ph}L", "K": f"GOFF_{ph}L"},
+      mpn="1N4148W", group=g)
+    R(S, "2.2R", f"GOFF_{ph}L", f"LO_{ph}", group=g)
     R(S, "10k", f"G_{ph}H", f"SW_{ph}", group=g)
     R(S, "10k", f"G_{ph}L", f"SRC_{ph}", group=g)
     c(S, "Q", "Device:Q_NMOS_GDS", "IRFB4110PBF", "Package_TO_SOT_THT:TO-220-3_Vertical",
@@ -175,25 +197,25 @@ for ph in "ABC":
       note="Kelvin ölçüm, şönt pedinden", group=g)
     for _ in range(2):
         C(S, "1uF 100V", "+BATT", "GND", fp=C1206, note="Köprüye en yakın dekuplaj (X7R)", group=g)
-    R(S, "2.2R", f"SW_{ph}", f"SNB_{ph}", fp=R1206, note="RC snubber (opsiyonel)", dnp=True, group=g)
-    C(S, "2.2nF 100V", f"SNB_{ph}", f"SRC_{ph}", dnp=True, group=g)
+    R(S, "2.2R", f"SW_{ph}", f"SNB_{ph}", fp=R1206, note="RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W", group=g)
+    C(S, "2.2nF 100V", f"SNB_{ph}", f"SRC_{ph}", fp=C1206, note="C0G veya X7R", group=g)
     c(S, "J", "Connector_Generic:Conn_01x01", f"PHASE_{ph}", M4PAD, {"1": f"SW_{ph}"},
       note="M4 kablo pabucu, motor fazı", group=g)
 
 # =====================================================================
-# 3) ÖLÇÜM  (harici TLV9062 fark kuvvetlendiricisi G = 6.2; LM393 donanım kesmesi)
-#    5 mΩ x 6.2 = 31 mV/A;  ±50 A -> 1.65 V ± 1.55 V
+# 3) ÖLÇÜM  (harici TLV9062 fark kuvvetlendiricisi G = 4.7; LM393 donanım kesmesi)
+#    5 mΩ x 4.7 = 23.5 mV/A;  ±66 A -> 1.65 V ± 1.55 V  (rev 0.3.1: 40 A tepe akım için)
 # =====================================================================
 S = "sense"
 OPAMP = "Amplifier_Operational:TLV9062"
 for ph in "ABC":
     g = "is" + ph
     R(S, "1k", f"SH{ph}_P", f"IS{ph}_P", note="%1 (0.1% bulunursa daha iyi CMRR)", group=g)
-    R(S, "6.2k", f"IS{ph}_P", "VREF_IS", group=g)
+    R(S, "4.7k", f"IS{ph}_P", "VREF_IS", note="G = 4.7k/1k (%1)", group=g)
     R(S, "1k", f"SH{ph}_N", f"IS{ph}_N", group=g)
-    R(S, "6.2k", f"IS{ph}_N", f"IS{ph}_OUT", group=g)
+    R(S, "4.7k", f"IS{ph}_N", f"IS{ph}_OUT", group=g)
     C(S, "1nF", f"IS{ph}_P", f"IS{ph}_N", note="Fark filtresi ~80 kHz", group=g)
-    C(S, "47pF", f"IS{ph}_N", f"IS{ph}_OUT", group=g)
+    C(S, "47pF", f"IS{ph}_N", f"IS{ph}_OUT", note="~720 kHz", group=g)
 c(S, "U", OPAMP, "TLV9062IDR", SOIC8,
   {"3": "ISA_P", "2": "ISA_N", "1": "ISA_OUT", "5": "ISB_P", "6": "ISB_N", "7": "ISB_OUT",
    "8": "+3.3VA", "4": "GND"}, mpn="TLV9062IDR", mfr="Texas Instruments", note="10 MHz RRIO, faz A ve B", group="amp")
@@ -208,8 +230,8 @@ R(S, "10k", "VREF_DIV", "GND", group="amp")
 C(S, "100nF", "VREF_DIV", "GND", group="amp")
 
 # Donanım koruması: LM393 açık-kollektör çıkışları OCP_N'de birleşir (wired-OR, aktif düşük).
-#   akım > ~45 A (IS_OUT > 3.05 V) veya bara > ~57.5 V  ->  OCP_N = 0  ->  sürücüler kapanır (EN_HW)
-#   ve TIM1 break (BRK_N). LM393 giriş ortak mod aralığı VCC-1.5 V olduğu için 5 V ile beslenir.
+#   akım > ~60 A (IS_OUT > 3.05 V) veya bara > ~57.5 V  ->  OCP_N = 0  ->  sürücüler kapanır (SD_HW)
+#   ve TIM1 break (BRK_N).  (rev 0.3.1: sürücüler SD_HW ile kapanır) LM393 giriş ortak mod aralığı VCC-1.5 V olduğu için 5 V ile beslenir.
 CMP = "Comparator:LM393"
 c(S, "U", CMP, "LM393", SOIC8,
   {"2": "ISA_OUT", "3": "OCP_TH", "1": "OCP_N", "6": "ISB_OUT", "5": "OCP_TH", "7": "OCP_N",
@@ -219,7 +241,7 @@ c(S, "U", CMP, "LM393", SOIC8,
    "8": "+5V", "4": "GND"}, mpn="LM393DT", mfr="STMicroelectronics", note="Faz C aşırı akım + bara aşırı gerilim", group="ocp")
 for _ in range(2):
     C(S, "100nF", "+5V", "GND", group="ocp")
-R(S, "1k", "+3.3VA", "OCP_TH", note="3.3 x 12/13 = 3.05 V -> (3.05-1.65)/0.031 = 45 A", group="ocp")
+R(S, "1k", "+3.3VA", "OCP_TH", note="3.3 x 12/13 = 3.05 V -> (3.05-1.65)/0.0235 = 59.6 A", group="ocp")
 R(S, "12k", "OCP_TH", "GND", group="ocp")
 C(S, "100nF", "OCP_TH", "GND", group="ocp")
 R(S, "1.5k", "+3.3VA", "OV_TH", note="3.3 x 8.2/9.7 = 2.79 V -> 2.79 x 20.6 = 57.5 V", group="ocp")
@@ -239,7 +261,11 @@ for ph in "ABC":
 g = "ntc"
 R(S, "10k", "+3.3VA", "TEMP_FET", group=g)
 c(S, "TH", "Device:Thermistor_NTC", "10k B3950", R0805, {"1": "TEMP_FET", "2": "GND"},
-  note="MOSFET sırasının yanına; 10k B3950 0805", group=g)
+  note="Yedek: kart üstü NTC (bara sıcaklığını geç görür). Varsayılan kablolu bara NTC'si", dnp=True, group=g)
+c(S, "J", "Connector_Generic:Conn_01x02", "NTC BAR", kk(2), {"1": "TEMP_FET", "2": "GND"},
+  mpn="2 pin 2.54 mm tunik erkek, dik",
+  note="10k B3950 vidalı (M3 halka) NTC, bir MOSFET vidasının altına. Takılı değilse firmware sürmez (sensör açık hatası)",
+  group=g)
 C(S, "100nF", "TEMP_FET", "GND", group=g)
 
 # =====================================================================
@@ -257,8 +283,10 @@ mcu = {
     "PC3": "VA_SENSE", "PA0": "VB_SENSE", "PA1": "VC_SENSE",       # ADC123_IN13, IN0, IN1
     "PA4": "VBUS_SENSE", "PA5": "TEMP_FET", "PA6": "TEMP_MOTOR",   # ADC12_IN4..6
     "PA7": "THROTTLE", "PB0": "VREF_IS",                            # ADC12_IN7, IN8
-    # TIM1: 3 PWM (IR2104 IN) + break
+    # TIM1: CH1..3 (IR2110 HIN) + CH1N..3N (LIN, AF1 PE8/PE10/PE12) + break
     "PA8": "PWM_A", "PA9": "PWM_B", "PA10": "PWM_C", "PB12": "BRK_N",
+    "PE8": "PWMN_A", "PE10": "PWMN_B", "PE12": "PWMN_C",
+    "PD15": "FAN_PWM",                                              # TIM4_CH4
     "PB13": "ESTOP_OK", "PB14": "OCP_N", "PD14": "DRV_EN_MCU",
     # hall: TIM3_CH1..3
     "PC6": "HALL1", "PC7": "HALL2", "PC8": "HALL3", "PC9": "BRAKE", "PC10": "AUX_IN",
@@ -297,17 +325,18 @@ c(S, "J", "Connector_Generic:Conn_01x05", "SWD", "Connector_PinHeader_2.54mm:Pin
   {"1": "+3V3", "2": "SWDIO", "3": "SWCLK", "4": "GND", "5": "NRST"},
   note="ST-Link V2 (2.54 mm dişi-dişi jumper kablolarla); kart kenarında", group="swd")
 
-# --- Donanım enable / acil durdurma / aşırı akım (74HC08) ---
-#   BRK_N  = ESTOP_OK & OCP_N        -> TIM1 break (yazılım PWM'i kilitler)
-#   EN_HW  = BRK_N & DRV_EN_MCU      -> üç IR2104'ün ~SD girişi (donanım kesmesi, yazılımdan bağımsız)
-c(S, "U", "74xx:74LS08", "74HC08", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
-  {"1": "ESTOP_OK", "2": "OCP_N", "3": "BRK_N", "4": "BRK_N", "5": "DRV_EN_MCU", "6": "EN_HW",
-   "9": "GND", "10": "GND", "8": "NC", "12": "GND", "13": "GND", "11": "NC", "14": "+3V3", "7": "GND"},
-  mpn="74HC08D", mfr="Nexperia / TI", note="Dörtlü AND; 2 kapı kullanılıyor, boştakilerin girişleri GND",
+# --- Donanım enable / acil durdurma / aşırı akım (74HC00, dörtlü NAND) ---
+#   BRK    = NAND(ESTOP_OK, OCP_N)      arıza = 1
+#   BRK_N  = NAND(BRK, BRK)             -> TIM1 break (aktif düşük, yazılım PWM'i kilitler)
+#   SD_HW  = NAND(BRK_N, DRV_EN_MCU)    -> üç IR2110'un SD girişi (1 = kapalı, yazılımdan bağımsız)
+c(S, "U", "74xx:74LS00", "74HC00", "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+  {"1": "ESTOP_OK", "2": "OCP_N", "3": "BRK", "4": "BRK", "5": "BRK", "6": "BRK_N",
+   "9": "BRK_N", "10": "DRV_EN_MCU", "8": "SD_HW", "12": "GND", "13": "GND", "11": "NC", "14": "+3V3", "7": "GND"},
+  mpn="74HC00D", mfr="Nexperia / TI", note="Dörtlü NAND; 3 kapı kullanılıyor, boştakinin girişleri GND",
   group="safety")
 C(S, "100nF", "+3V3", "GND", group="safety")
-R(S, "10k", "DRV_EN_MCU", "GND", note="Reset sırasında sürücü kapalı", group="safety")
-R(S, "10k", "EN_HW", "GND", group="safety")
+R(S, "10k", "DRV_EN_MCU", "GND", note="Reset sırasında DRV_EN = 0 -> SD_HW = 1 (sürücü kapalı)", group="safety")
+R(S, "10k", "+3V3", "SD_HW", note="Kapı çıkışı her zaman sürülü; ek güvenlik", group="safety")
 
 R(S, "1k", "LED_STATUS", "LED_ST_A", group="led")
 c(S, "D", "Device:LED", "YEŞİL RUN", LED0805, {"K": "GND", "A": "LED_ST_A"}, group="led")
@@ -380,6 +409,17 @@ c(S, "J", "Connector_Generic:Conn_01x04", "I2C", kk(4),
   note="IMU / ek sensör", group="i2c")
 R(S, "4.7k", "+3V3", "I2C_SCL", group="i2c")
 R(S, "4.7k", "+3V3", "I2C_SDA", group="i2c")
+
+# Soğutma fanı (12 V, <= 0.2 A): MCU sıcaklığa göre açar.  XL7015 bütçesi: ~0.15 A + fan 0.2 A < 0.4 A
+c(S, "J", "Connector_Generic:Conn_01x02", "FAN 12V", kk(2), {"1": "+12V", "2": "FAN_N"},
+  mpn="2 pin 2.54 mm tunik erkek, dik", note="40-50 mm 12 V fan, en fazla 0.2 A; baraya ve DC link kondansatörlerine üflemeli",
+  group="fan")
+c(S, "Q", "Device:Q_NMOS_GSD", "AO3400A", "Package_TO_SOT_SMD:SOT-23", {"G": "FAN_G", "S": "GND", "D": "FAN_N"},
+  mpn="AO3400A", mfr="Alpha & Omega", note="30 V 5.7 A, 2.5 V kapı (3.3 V ile tam iletim)", group="fan")
+R(S, "100R", "FAN_PWM", "FAN_G", group="fan")
+R(S, "100k", "FAN_G", "GND", note="Reset sırasında fan kapalı", group="fan")
+c(S, "D", "Device:D", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "FAN_N", "K": "+12V"},
+  mpn="1N4148W", note="Fan bobini serbest geçiş diyodu", group="fan")
 
 for _ in range(4):
     c(S, "H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, group="mech")

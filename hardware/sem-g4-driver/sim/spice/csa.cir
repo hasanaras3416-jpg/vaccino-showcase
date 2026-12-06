@@ -1,4 +1,4 @@
-* SEM-G4 rev 0.3 current-sense amplifiers: 3x TLV9062 + 1k/6.2k difference network (G = 6.2),
+* SEM-G4 rev 0.3.1 current-sense amplifiers: 3x TLV9062 + 1k/4.7k difference network (G = 4.7),
 * VREF_IS = 10k/10k divider from +3.3VA, buffered by the 4th TLV9062 amplifier.  Shunt 5 mOhm, low side.
 * V(SRC_x) = -I_x * 5m  (current into the motor positive).  OCP_TH = 3.3 V x 12k / 13k (LM393).
 .param ia=0
@@ -19,9 +19,9 @@ VSB shb 0 {-ib*0.005}
 VSC shc 0 {-ic*0.005}
 .subckt AMP shp shn ref out
 R1 shp inp 1k
-R2 inp ref 6.2k
+R2 inp ref 4.7k
 R3 shn inm 1k
-R4 inm out 6.2k
+R4 inm out 4.7k
 C1 inp inm 1n
 C2 inm out 47p
 * TLV9062: 10 MHz GBW, rail-to-rail output 0.02..3.28 V at 3.3 V
@@ -48,7 +48,7 @@ dowhile i <= 80
   alterparam ic = -$&i/2
   reset
   op
-  let est = (off0 - v(outa)) / 0.020
+  let est = (off0 - v(outa)) / 0.0235
   let err = abs(est - i)
   if abs(i) <= 75
     if err > worst_lin
@@ -64,7 +64,7 @@ alterparam ib = 0
 alterparam ic = 0
 reset
 op
-let xtalk_A = abs((off0 - v(outb)) / 0.020)
+let xtalk_A = abs((off0 - v(outb)) / 0.0235)
 print xtalk_A
 * gain at small signal
 alterparam ia = 10
@@ -89,7 +89,7 @@ reset
 alter VSA ac = 1m
 ac dec 50 100 10Meg
 let mag = abs(v(outa)) / 1e-3
-meas ac f3db when mag = 14.14 fall=1
+meas ac f3db when mag = 3.323 fall=1
 echo "RESULT csa off0" $&off0
 echo "RESULT csa worst_lin_A" $&worst_lin
 echo "RESULT csa xtalk_A" $&xtalk_A

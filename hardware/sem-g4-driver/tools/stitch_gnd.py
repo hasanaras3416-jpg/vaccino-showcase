@@ -58,9 +58,110 @@ def main(path):
                 added += 1
             x += PITCH
         y += PITCH
+    # second pass: pour islands the 3 mm grid missed (e.g. the copper inside the LQFP-100 ring, where
+    # the bottom layer is busy) get one via on a 0.25 mm search grid
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    extra = 0
+    for z in zf + zb:
+        other = zb if z in zf else zf
+        polys = z.GetFilledPolysList(z.GetLayer())
+        for i in range(polys.OutlineCount()):
+            outline = polys.Outline(i)
+            if outline.Area() < pcbnew.FromMM(1.5) ** 2:
+                continue
+            if any(outline.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))) for vx, vy in vias):
+                continue
+            ob = outline.BBox()
+            done = False
+            yy = pcbnew.ToMM(ob.GetTop())
+            while yy <= pcbnew.ToMM(ob.GetBottom()) and not done:
+                xx = pcbnew.ToMM(ob.GetLeft())
+                while xx <= pcbnew.ToMM(ob.GetRight()) and not done:
+                    if (all(math.hypot(xx - hx, yy - hy) - (hd + VIA[1]) / 2 >= 0.6 for hx, hy, hd in holes)
+                            and covered([z], xx, yy) and covered(other, xx, yy)):
+                        v = pcbnew.PCB_VIA(b)
+                        v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(xx), pcbnew.FromMM(yy)))
+                        v.SetWidth(pcbnew.FromMM(VIA[0]))
+                        v.SetDrill(pcbnew.FromMM(VIA[1]))
+                        v.SetNet(gnd)
+                        b.Add(v)
+                        vias.append((xx, yy))
+                        holes.append((xx, yy, VIA[1]))
+                        extra += 1
+                        done = True
+                    xx += 0.25
+                yy += 0.25
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+
+    # third pass: groups of pour pieces that are tied to each other but not to the main pour (the
+    # LQFP island and its bottom spokes can end up fenced in by signal tracks on both layers).  Pieces
+    # are joined by GND vias and THT pads; for each group that is not the largest, look for a spot where
+    # one of its pieces lies over a piece of the main group on the other layer and drop a via there.
+    def pieces():
+        out = []
+        for z in zf + zb:
+            fp = z.GetFilledPolysList(z.GetLayer())
+            for i in range(fp.OutlineCount()):
+                out.append((z.GetLayer(), fp.Outline(i)))
+        return out
+    joins = [v.GetPosition() for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T and v.GetNetCode() == gnd.GetNetCode()]
+    joins += [p.GetPosition() for p in b.GetPads()
+              if p.GetNetCode() == gnd.GetNetCode() and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    pc = pieces()
+    par = list(range(len(pc)))
+
+    def find(a):
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+    for pt in joins:
+        hit = [k for k, (_, o) in enumerate(pc) if o.PointInside(pt)]
+        for h in hit[1:]:
+            par[find(h)] = find(hit[0])
+    groups = {}
+    for k in range(len(pc)):
+        groups.setdefault(find(k), []).append(k)
+    main_g = max(groups.values(), key=lambda ks: sum(pc[k][1].Area() for k in ks))
+    bridged = 0
+    for ks in groups.values():
+        if ks is main_g or sum(pc[k][1].Area() for k in ks) < pcbnew.FromMM(20) ** 2 / 4:
+            continue
+        done = False
+        for k in ks:
+            lay, o = pc[k]
+            mains = [pc[m][1] for m in main_g if pc[m][0] != lay]
+            ob = o.BBox()
+            yy = pcbnew.ToMM(ob.GetTop())
+            while yy <= pcbnew.ToMM(ob.GetBottom()) and not done:
+                xx = pcbnew.ToMM(ob.GetLeft())
+                while xx <= pcbnew.ToMM(ob.GetRight()) and not done:
+                    ring = [(xx, yy)] + [(xx + r * math.cos(a), yy + r * math.sin(a))
+                                         for a in [j * math.pi / 4 for j in range(8)]]
+                    if (all(o.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py))) for px, py in ring)
+                            and any(all(m.PointInside(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
+                                        for px, py in ring) for m in mains)
+                            and all(math.hypot(xx - hx, yy - hy) - (hd + VIA[1]) / 2 >= 0.6 for hx, hy, hd in holes)):
+                        v = pcbnew.PCB_VIA(b)
+                        v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(xx), pcbnew.FromMM(yy)))
+                        v.SetWidth(pcbnew.FromMM(VIA[0]))
+                        v.SetDrill(pcbnew.FromMM(VIA[1]))
+                        v.SetNet(gnd)
+                        b.Add(v)
+                        holes.append((xx, yy, VIA[1]))
+                        bridged += 1
+                        done = True
+                    xx += 0.25
+                yy += 0.25
+            if done:
+                break
+        if not done:
+            bb = pc[ks[0]][1].BBox()
+            print("stitch_gnd: UYARI: GND bölgesi ana döküme bağlanamadı, (%.1f, %.1f) mm" %
+                  (pcbnew.ToMM(bb.GetCenter().x), pcbnew.ToMM(bb.GetCenter().y)))
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(path)
-    print("stitch_gnd: %d GND stitching vias" % added)
+    print("stitch_gnd: %d GND stitching vias (+%d for islands, +%d bridges)" % (added, extra, bridged))
 
 
 if __name__ == "__main__":

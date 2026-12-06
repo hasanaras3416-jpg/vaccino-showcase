@@ -11,7 +11,7 @@ check against all copper of other nets.
 """
 import math, sys
 import pcbnew
-from gen_pcb import OX, OY, BOARD_W, BOARD_H, PHASE_X, FINGERS, CELL_W
+from gen_pcb import OX, OY, BOARD_W, BOARD_H, PHASE_X, FINGERS, CELL_W, BULK_Y
 
 MM = pcbnew.FromMM
 POWER_VIA = (0.8, 0.4)    # diameter, drill (mm)
@@ -242,7 +242,7 @@ def main(path):
     band = [(0.6, 0.6), (102.0, 0.6), (102.0, 12.6), (13.4, 12.6), (13.4, 19.0), (0.6, 19.0)]
     zone("+BATT", pcbnew.B_Cu, band, priority=2, clearance=HV_CLEAR)
     for f in FINGERS:
-        zone("+BATT", pcbnew.B_Cu, rect(f - 1.15, 12.0, f + 1.15, 50.6), priority=2, clearance=HV_CLEAR)
+        zone("+BATT", pcbnew.B_Cu, rect(f - 1.15, 12.0, f + 1.15, BULK_Y + 1.35), priority=2, clearance=HV_CLEAR)
 
     # --- F.Cu per-phase pours (coordinates relative to the cell, see gen_pcb.PHASE_CELL) ---
     for g, X in PHASE_X.items():
@@ -251,8 +251,9 @@ def main(path):
         T = lambda pts: [(X + x, y) for x, y in pts]
         # SW: tongue on the high-side source pin, tongue on the low-side drain pin, joined below
         # the low-side gate pin; the phase lug sits in the middle
+        # (rev 0.3.1: a lobe at the bottom left carries the snubber resistor's SW pad)
         swp = [(6.5, 10.4), (9.0, 10.4), (9.0, 14.0), (16.1, 14.0), (16.1, 10.4), (18.0, 10.4),
-               (18.0, 26.0), (6.5, 26.0)]
+               (18.0, 26.0), (8.4, 26.0), (8.4, 28.9), (6.5, 28.9)]
         # SRC: low-side source pin down to the upper (SRC) pad of the vertical shunt
         srcp = [(18.7, 10.4), (21.0, 10.4), (21.0, 13.6), (23.3, 13.6), (23.3, 22.9), (18.7, 22.9)]
         zone(sw, pcbnew.F_Cu, T(swp), priority=3, clearance=HV_CLEAR)
@@ -261,6 +262,10 @@ def main(path):
         via_grid("GND", X + 19.6, 29.6, X + 22.1, 31.0, pitch=1.2)
         for vy in (26.9, 28.1):
             via("GND", X + 19.25, vy, SMALL_VIA)
+        # snubber capacitor SRC pad -> SRC pour (between the SW pour and the shunt return vias)
+        for (x1, y1), (x2, y2) in zip([(15.26, 27.8), (18.35, 27.8), (18.35, 23.0)],
+                                      [(18.35, 27.8), (18.35, 23.0), (19.3, 22.4)]):
+            track(src, X + x1, y1, X + x2, y2, 0.6, pcbnew.F_Cu)
         # Kelvin taps: from the inner edge of each shunt pad to pad 1 of its net tie
         shunt = tie_p = tie_n = None
         for fp in board.GetFootprints():
@@ -374,8 +379,8 @@ def main(path):
                pcbnew.ToMM(v.GetWidth()) / 2)
               for v in board.GetTracks() if v.Type() == pcbnew.PCB_VIA_T and v.GetNetname() != "+BATT"]
     for f in FINGERS:
-        y, y_end, start = 12.6, 49.0, 12.6
-        blocked = sorted((vy, r) for vx, vy, r in others if abs(vx - f) < W / 2 + r + HV_CLEAR and 12.6 < vy < 49.0)
+        y, y_end, start = 12.6, BULK_Y, 12.6
+        blocked = sorted((vy, r) for vx, vy, r in others if abs(vx - f) < W / 2 + r + HV_CLEAR and 12.6 < vy < BULK_Y)
         for vy, r in blocked:
             stop = vy - (W / 2 + r + HV_CLEAR)
             if stop > start + 0.5:

@@ -34,7 +34,15 @@ def P(x, y):
 
 
 # ------------------------------------------------------------------ occupancy
+def frange(a, b, st):
+    n = int(round((b - a) / st))
+    return [a + i * st for i in range(n + 1)]
+
+
 def build_occupancy():
+    global BW, BH
+    bb = board.GetBoardEdgesBoundingBox()          # the board grew past the old 140 x 100 constant
+    BW, BH = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
     nx, ny = int(BW / G), int(BH / G)
     for side, cu, silk, crt in (("F", pcbnew.F_Cu, pcbnew.F_SilkS, pcbnew.F_CrtYd),
                                 ("B", pcbnew.B_Cu, pcbnew.B_SilkS, pcbnew.B_CrtYd)):
@@ -258,8 +266,81 @@ LABELS = {  # reference value -> silkscreen label
     "BATT+": "BAT +", "BATT-": "BAT -", "HALL/TEMP": "HALL", "THROTTLE": "GAZ/FREN", "CAN": "CAN",
     "UART": "UART", "I2C": "I2C", "ESTOP": "ESTOP", "SWD": "SWD",
     "RESET": "RST", "YEŞİL PWR": "PWR", "YEŞİL RUN": "RUN", "KIRMIZI FAULT": "FAULT",
-    "CAN TERM": "120R",
+    "CAN TERM": "120R", "FAN 12V": "FAN", "NTC BAR": "NTC",
 }
+
+
+def trim_silk_lines_at_circles():
+    """Large radial capacitors: their silkscreen circle cuts across the outline of neighbouring parts
+    (rev 0.3.1, 16 mm caps next to the IR2110S).  Shorten other footprints' straight silk lines so
+    they stop 0.15 mm outside each circle; lines wholly inside are dropped."""
+    circles = []
+    for fp in board.GetFootprints():
+        for it in fp.GraphicalItems():
+            if it.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS) and getattr(it, "GetShape", None) \
+                    and it.GetShape() == pcbnew.SHAPE_T_CIRCLE:
+                c = it.GetCenter()
+                circles.append((fp, it.GetLayer(), pcbnew.ToMM(c.x), pcbnew.ToMM(c.y),
+                                pcbnew.ToMM(it.GetRadius()) + pcbnew.ToMM(it.GetWidth()) / 2 + 0.15))
+    n = 0
+    todo = []
+    for fp in board.GetFootprints():
+        for it in fp.GraphicalItems():
+            todo.append((fp, it))
+    removes, adds = [], []
+    for fp, it in todo:
+        if True:
+            if not (getattr(it, "GetShape", None) and it.GetShape() == pcbnew.SHAPE_T_SEGMENT):
+                continue
+            for cfp, lay, cx, cy, r in circles:
+                if cfp is fp or lay != it.GetLayer():
+                    continue
+                w = pcbnew.ToMM(it.GetWidth()) / 2
+                ax, ay = pcbnew.ToMM(it.GetStart().x), pcbnew.ToMM(it.GetStart().y)
+                bx, by = pcbnew.ToMM(it.GetEnd().x), pcbnew.ToMM(it.GetEnd().y)
+                R = r + w
+                dx, dy = bx - ax, by - ay
+                A = dx * dx + dy * dy
+                if A == 0:
+                    continue
+                B = 2 * (dx * (ax - cx) + dy * (ay - cy))
+                C = (ax - cx) ** 2 + (ay - cy) ** 2 - R * R
+                disc = B * B - 4 * A * C
+                if disc <= 0:
+                    continue
+                t1, t2 = (-B - disc ** 0.5) / (2 * A), (-B + disc ** 0.5) / (2 * A)
+                if t2 <= 0 or t1 >= 1:
+                    continue
+                keep = []
+                if t1 > 0:
+                    keep.append((0.0, t1))
+                if t2 < 1:
+                    keep.append((t2, 1.0))
+                pt = lambda t: pcbnew.VECTOR2I(pcbnew.FromMM(ax + dx * t), pcbnew.FromMM(ay + dy * t))
+                if not keep:
+                    removes.append((fp, it))
+                elif len(keep) == 1:
+                    it.SetStart(pt(keep[0][0]))
+                    it.SetEnd(pt(keep[0][1]))
+                    it.SetLocalCoord()
+                else:
+                    it.SetEnd(pt(keep[0][1]))
+                    it.SetLocalCoord()
+                    adds.append((fp, it, pt(keep[1][0]), pt(1.0)))
+                n += 1
+                break
+    for fp, it, a, b in adds:
+        dup = pcbnew.FP_SHAPE(fp, pcbnew.SHAPE_T_SEGMENT)
+        dup.SetLayer(it.GetLayer())
+        dup.SetWidth(it.GetWidth())
+        dup.SetStart(a)
+        dup.SetEnd(b)
+        dup.SetLocalCoord()
+        fp.Add(dup)
+    for fp, it in removes:          # wholly inside a capacitor outline: shrink to nothing visible
+        it.SetEnd(it.GetStart())
+        it.SetWidth(0)
+    return n
 
 
 def main(path):
@@ -295,11 +376,21 @@ def main(path):
     for d in board.GetDrawings():
         if isinstance(d, pcbnew.PCB_TEXT) and d.GetLayer() == pcbnew.F_SilkS:
             d.SetTextThickness(MM(max(TXT_T, pcbnew.ToMM(d.GetTextThickness()))))
+    # trim_silk_lines_at_circles()   # not needed after the rev 0.3.1 logo move; kept for reference
     build_occupancy()
-    # logo areas are drawn later; keep labels out of them
-    for side, size, cx, cy in (("F", 9.0, 30.0, 49.0), ("F", 9.0, 56.0, 49.0),
-                               ("B", 20.0, 13.0, 78.0), ("B", 20.0, 51.0, 84.0)):
-        reserve(side, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2)
+    # logo areas are drawn later; keep labels out of them.  rev 0.3.1: the front logos look for a free
+    # square in the 10 mm columns between the 16 mm DC-link capacitors (pads avoided; vias are tented)
+    logo_pos = {}
+    cols = [(x, y) for x in (27.6, 53.6, 79.6) for y in frange(42, 56, 0.25)]
+    for key, side, size, cands in (("shell_F", "F", 7.0, cols), ("lion_F", "F", 7.0, cols),
+                                   ("shell_B", "B", 20.0, [(13.0, 78.0)]), ("lion_B", "B", 20.0, [(51.0, 84.0)])):
+        for cx, cy in cands:
+            if side == "B" or free(side, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2):
+                logo_pos[key] = (size, cx, cy)
+                reserve(side, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2)
+                break
+        else:
+            print("UYARI: %s logosu için boş yer yok, atlandı" % key)
 
     # 2. fiducials first (they need copper-free space), then labels
     fids = fiducials()
@@ -312,7 +403,7 @@ def main(path):
         v = fp.GetValue()
         if v in LABELS:
             size = 2.0 if v.startswith("BATT") else TXT_H
-            if not label_near(fp, LABELS[v], size):
+            if not label_near(fp, LABELS[v], size) and not label_near(fp, LABELS[v], size, "B"):
                 missing.append(fp.GetReference())
         elif fp.GetReference().startswith("TP"):
             if not label_near(fp, v.replace("+BATT", "BAT"), 1.0):
@@ -321,15 +412,19 @@ def main(path):
     # 3. logos and board info
     shell_png = os.path.join(BRAND, "shell-logo.png")
     lion_png = os.path.join(BRAND, "vaccino-logo.png")
-    nf = logo(shell_png, shell_mask, 9.0, 30.0, 49.0, "F")
-    nf += logo(lion_png, vaccino_mask, 9.0, 56.0, 49.0, "F")
-    place_text("SEM-G4  48V 1kW  rev0.3", 43.0, 57.5, 1.2, "F",
+    # rev 0.3.1: front logos in the 10 mm gaps between the 16 mm DC-link capacitors (centre line y 44.25)
+    nf = 0
+    if "shell_F" in logo_pos:
+        nf += logo(shell_png, shell_mask, *logo_pos["shell_F"], "F")
+    if "lion_F" in logo_pos:
+        nf += logo(lion_png, vaccino_mask, *logo_pos["lion_F"], "F")
+    place_text("SEM-G4  48V 1kW  rev0.3.1", 43.0, 57.5, 1.2, "F",
                also=((110.0, 32.0), (110.0, 45.0), (70.0, 92.0), (30.0, 80.0)))
     nb = logo(shell_png, shell_mask, 20.0, 13.0, 78.0, "B")
     nb += logo(lion_png, vaccino_mask, 20.0, 51.0, 84.0, "B")
     place_text("VACCINO", 51.0, 96.2, 2.0, "B", bold=True)
     place_text("SHELL ECO-MARATHON", 13.0, 90.0, 1.4, "B")
-    place_text("SEM-G4 MOTOR DRIVER  rev0.3  2026", 90.0, 96.2, 1.4, "B")
+    place_text("SEM-G4 MOTOR DRIVER  rev0.3.1  2026", 90.0, 96.2, 1.4, "B")
     place_text("48 V NOM / 60 V MAX", 20.0, 33.0, 1.4, "B", bold=True)
     place_text("HIGH CURRENT", 20.0, 36.0, 1.4, "B", bold=True)
 

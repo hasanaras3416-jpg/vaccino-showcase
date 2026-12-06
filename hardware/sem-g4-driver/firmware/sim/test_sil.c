@@ -24,6 +24,7 @@ typedef struct {
     int estop_ok;
     double t_motor;
     double force_t_fet;            /* >0: override FET temperature */
+    int fet_ntc_open;              /* 1: bar NTC unplugged (ADC reads the open-circuit value) */
     int vc_in_loop;                /* 0: test injects DRIVE frames itself */
     /* stats */
     double iq_err_acc; long iq_err_n;
@@ -84,7 +85,7 @@ static void world_ms(void)
     for (int k = 0; k < 20; k++)
         world_pwm_tick();
     W.ms++;
-    mc_slow_in_t si = {(float)(W.force_t_fet > 0 ? W.force_t_fet : W.ps.t_fet), (float)W.t_motor, (uint8_t)W.estop_ok};
+    mc_slow_in_t si = {(float)(W.fet_ntc_open ? -60.0 : W.force_t_fet > 0 ? W.force_t_fet : W.ps.t_fet), (float)W.t_motor, (uint8_t)W.estop_ok};
     mc_slow(W.ms, &si);
     if (W.vc_in_loop)
         vc_tick(&W.vc, W.ms);
@@ -458,6 +459,72 @@ static void t16_drive_cycle(void)
     CHECK(eff > 80.0, "drive efficiency %.1f %%", eff);
 }
 
+
+/* rev 0.3.1: 40 A boost for MC_I2T_BOOST_S, then fold-back to the 30 A continuous limit (motor held
+ * at 300 rpm by a dynamometer so the current is not limited by back-EMF or the battery limit) */
+static void t17_i2t_boost(void)
+{
+    SECTION("T17 I2t boost: 40 A peak, fold-back to 30 A continuous, recovery");
+    bringup();
+    W.ps.dyno_omega = 300.0 * 2.0 * PI / 60.0;
+    mc.ibus_max = 30.0f;
+    pedal(1.0);
+    run_ms(3000);
+    double i3 = mc.iq;
+    int fan3 = mc.fan;
+    run_ms(17000);
+    double i20 = mc.iq;
+    double t_fold = -1;
+    for (int i = 0; i < 30000; i++) {
+        world_ms();
+        if (t_fold < 0 && mc.i_lim < MC_I_PEAK - 0.5f) t_fold = 20.0 + i / 1000.0;
+    }
+    double i50 = mc.iq, lim50 = mc.i_lim;
+    printf("  iq at 3 s %.1f A, 20 s %.1f A, fold-back starts at %.1f s, iq at 50 s %.1f A (limit %.1f A), fan %d\n",
+           i3, i20, t_fold, i50, lim50, fan3);
+    double t80 = 0.8 * MC_I2T_BOOST_S;
+    CHECK(i3 > 38.0 && i20 > 38.0, "boost current not delivered (%.1f / %.1f A)", i3, i20);
+    CHECK(t_fold > t80 && t_fold < MC_I2T_BOOST_S + 2.0, "fold-back time %.1f s", t_fold);
+    CHECK(fabs(i50 - MC_I_CONT) < 1.5 && fabs(lim50 - MC_I_CONT) < 0.3, "continuous limit %.1f A", i50);
+    CHECK(fan3 == 1, "fan not started under high current");
+    CHECK(mc.state == SEM_ST_RUN && mc.faults == 0, "faults %x", mc.faults);
+    /* lift off for 60 s (I2t budget refills at 900 A^2 per s), the boost comes back */
+    pedal(0.0);
+    run_ms(60000);
+    CHECK(mc.i_lim > MC_I_PEAK - 0.1f, "boost not restored after rest (limit %.1f A)", mc.i_lim);
+}
+
+static void t18_fan_and_ntc(void)
+{
+    SECTION("T18 heat-sink fan thermostat + bar NTC unplugged");
+    bringup();
+    pedal(0.0);
+    W.force_t_fet = 35.0;
+    run_ms(200);
+    int f35 = mc.fan;
+    W.force_t_fet = 50.0;
+    run_ms(10);
+    int f50 = mc.fan;
+    W.force_t_fet = 42.0;                           /* inside the hysteresis band: stays on */
+    run_ms(15000);
+    int f42 = mc.fan;
+    W.force_t_fet = 38.0;
+    run_ms(11000);
+    int f38 = mc.fan;
+    printf("  fan at 35 C %d, 50 C %d, 42 C %d, 38 C (after hold) %d\n", f35, f50, f42, f38);
+    CHECK(!f35 && f50 && f42 && !f38, "thermostat sequence %d %d %d %d", f35, f50, f42, f38);
+    /* bar NTC unplugged while driving: fan forced on, current limited to MC_I_SENSOR_OPEN */
+    W.force_t_fet = 0;
+    W.ps.dyno_omega = 300.0 * 2.0 * PI / 60.0;
+    pedal(1.0);
+    run_ms(2000);
+    W.fet_ntc_open = 1;
+    run_ms(1000);
+    printf("  NTC open: iq %.1f A (limit %.1f A), fan %d\n", mc.iq, mc.i_lim, mc.fan);
+    CHECK(mc.fan && mc.i_lim <= MC_I_SENSOR_OPEN + 0.01f && fabs(mc.iq) < MC_I_SENSOR_OPEN + 1.5,
+          "open NTC not handled (iq %.1f, fan %d)", mc.iq, mc.fan);
+}
+
 int main(void)
 {
     t01_calibration();
@@ -476,5 +543,7 @@ int main(void)
     t14_stall();
     t15_noisy_uart();
     t16_drive_cycle();
+    t17_i2t_boost();
+    t18_fan_and_ntc();
     return TEST_SUMMARY("test_sil");
 }

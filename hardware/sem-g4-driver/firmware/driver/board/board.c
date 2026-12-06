@@ -1,14 +1,19 @@
 /*
- * SEM-G4 rev 0.3 board layer for STM32F407VGT6 (LL drivers).
+ * SEM-G4 rev 0.3.1 board layer for STM32F407VGT6 (LL drivers).
  *
  * Pin map (tools/design.py, sheet "mcu"):
- *   PA8/PA9/PA10  TIM1_CH1/2/3 (AF1) -> PWM_A/B/C -> IR2104 IN (high = high-side FET on)
- *                 IR2104 makes the 520 ns dead-time itself, so only the three main channels are used
+ *   PA8/PA9/PA10  TIM1_CH1/2/3  (AF1) -> PWM_A/B/C  -> IR2110S HIN (high = high-side FET on)
+ *   PE8/PE10/PE12 TIM1_CH1N/2N/3N (AF1) -> PWMN_A/B/C -> IR2110S LIN (high = low-side FET on)
+ *                 The IR2110S has NO internal dead time: TIM1 BDTR inserts MC_DEADTIME_NS (400 ns)
+ *                 between the two edges.  10k pull-downs hold HIN/LIN low while the pins are Hi-Z.
  *   PB12          TIM1_BKIN (AF1) <- BRK_N = ESTOP_OK & OCP_N   (active low)
  *   PB13          ESTOP_OK input      PB14  OCP_N input (EXTI falling edge latches a hardware trip)
- *   PD14          DRV_EN_MCU output -> 74HC08 -> EN_HW -> IR2104 ~SD (all six FETs off when low)
- *   PC0/PC1/PC2   ISA/ISB/ISC_OUT  ADC123_IN10/11/12  (TLV9062, 1.65 V +- 31 mV/A)
- *   PA4  VBUS_SENSE ADC12_IN4      PA5 TEMP_FET ADC12_IN5      PA6 TEMP_MOTOR ADC12_IN6
+ *   PD14          DRV_EN_MCU output -> 74HC00 -> SD_HW -> IR2110S SD (high = all six FETs off)
+ *                 SD_HW = NOT(DRV_EN_MCU AND ESTOP_OK AND OCP_N); 10k pull-down on DRV_EN_MCU and
+ *                 10k pull-up on SD_HW keep the bridge off while the MCU is in reset / unprogrammed
+ *   PD15          FAN_PWM output -> AO3400A -> 12 V heat-sink fan (on/off thermostat in mc_slow)
+ *   PC0/PC1/PC2   ISA/ISB/ISC_OUT  ADC123_IN10/11/12  (TLV9062, 1.65 V +- 23.5 mV/A, +-66 A)
+ *   PA4  VBUS_SENSE ADC12_IN4      PA5 TEMP_FET ADC12_IN5 (M3 ring NTC on the heat-sink bar, J "NTC BAR")      PA6 TEMP_MOTOR ADC12_IN6
  *   PB0  VREF_IS ADC12_IN8 (1.65 V reference of the current amplifiers, diagnostics)
  *   PC6/PC7/PC8   hall 1/2/3 (GPIO input, external pull-ups)
  *   PB10/PB11     USART3 TX/RX (AF7) vehicle controller link, sem_proto
@@ -40,6 +45,9 @@
 #define APB1_HZ        (SYSCLK_HZ / 4u)                 /* 42 MHz: USART3 */
 #define TIM1_HZ        SYSCLK_HZ                        /* APB2 = 84 MHz, timer clock x2 */
 #define PWM_ARR        (TIM1_HZ / (2u * 20000u))        /* center-aligned 20 kHz -> 4200 */
+#define MC_DEADTIME_NS 400u                              /* IR2110S: ton 120 / toff 94 ns + FET Miller tail */
+#define PWM_DTG        ((MC_DEADTIME_NS * (TIM1_HZ / 1000000u)) / 1000u)   /* 67 -> 399 ns, must be < 128 */
+_Static_assert(PWM_DTG < 128u, "dead time needs the DTG[7:5] ranges");
 #define HALL_FLASH_ADDR   0x080E0000u                   /* sector 11 (128 KB), kept out of the image */
 #define HALL_FLASH_SECTOR 11u
 
@@ -89,22 +97,27 @@ static void gpio_af(GPIO_TypeDef *port, uint32_t pin, uint32_t af)
 static void gpio_init(void)
 {
     LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA | LL_AHB1_GRP1_PERIPH_GPIOB |
-                             LL_AHB1_GRP1_PERIPH_GPIOC | LL_AHB1_GRP1_PERIPH_GPIOD);
+                             LL_AHB1_GRP1_PERIPH_GPIOC | LL_AHB1_GRP1_PERIPH_GPIOD |
+                             LL_AHB1_GRP1_PERIPH_GPIOE);
     /* outputs first set low: driver enable off, LEDs off */
     LL_GPIO_ResetOutputPin(GPIOD, LL_GPIO_PIN_12 | LL_GPIO_PIN_13 | LL_GPIO_PIN_14);
     LL_GPIO_SetPinMode(GPIOD, LL_GPIO_PIN_12, LL_GPIO_MODE_OUTPUT);
     LL_GPIO_SetPinMode(GPIOD, LL_GPIO_PIN_13, LL_GPIO_MODE_OUTPUT);
     LL_GPIO_SetPinMode(GPIOD, LL_GPIO_PIN_14, LL_GPIO_MODE_OUTPUT);
+    LL_GPIO_SetPinMode(GPIOD, LL_GPIO_PIN_15, LL_GPIO_MODE_OUTPUT);   /* FAN_PWM */
     /* halls, ESTOP_OK, OCP_N: inputs (external pull-ups / dividers) */
     LL_GPIO_SetPinMode(GPIOC, LL_GPIO_PIN_6, LL_GPIO_MODE_INPUT);
     LL_GPIO_SetPinMode(GPIOC, LL_GPIO_PIN_7, LL_GPIO_MODE_INPUT);
     LL_GPIO_SetPinMode(GPIOC, LL_GPIO_PIN_8, LL_GPIO_MODE_INPUT);
     LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_13, LL_GPIO_MODE_INPUT);
     LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_14, LL_GPIO_MODE_INPUT);
-    /* TIM1 CH1..3 + BKIN */
+    /* TIM1 CH1..3, CH1N..3N + BKIN */
     gpio_af(GPIOA, LL_GPIO_PIN_8, LL_GPIO_AF_1);
     gpio_af(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_1);
     gpio_af(GPIOA, LL_GPIO_PIN_10, LL_GPIO_AF_1);
+    gpio_af(GPIOE, LL_GPIO_PIN_8, LL_GPIO_AF_1);
+    gpio_af(GPIOE, LL_GPIO_PIN_10, LL_GPIO_AF_1);
+    gpio_af(GPIOE, LL_GPIO_PIN_12, LL_GPIO_AF_1);
     gpio_af(GPIOB, LL_GPIO_PIN_12, LL_GPIO_AF_1);
     /* USART3 */
     gpio_af(GPIOB, LL_GPIO_PIN_10, LL_GPIO_AF_7);
@@ -121,8 +134,8 @@ static void gpio_init(void)
     LL_GPIO_SetPinMode(GPIOB, LL_GPIO_PIN_0, LL_GPIO_MODE_ANALOG);
 }
 
-/* OCP_N (PB14) falling edge: the LM393 saw > ~45 A or > ~57.5 V.  The hardware has already cut the
- * drivers (EN_HW) and TIM1 (BKIN); this only remembers the cause for the fault report. */
+/* OCP_N (PB14) falling edge: the LM393 saw > ~60 A or > ~57.5 V.  The hardware has already cut the
+ * drivers (SD_HW) and TIM1 (BKIN); this only remembers the cause for the fault report. */
 static void ocp_exti_init(void)
 {
     LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_SYSCFG);
@@ -153,12 +166,17 @@ static void tim1_init(void)
     LL_TIM_SetRepetitionCounter(TIM1, 1);                     /* update once per PWM period (at the top) */
     LL_TIM_EnableARRPreload(TIM1);
     const uint32_t ch[3] = {LL_TIM_CHANNEL_CH1, LL_TIM_CHANNEL_CH2, LL_TIM_CHANNEL_CH3};
+    const uint32_t chn[3] = {LL_TIM_CHANNEL_CH1N, LL_TIM_CHANNEL_CH2N, LL_TIM_CHANNEL_CH3N};
     for (int i = 0; i < 3; i++) {
         LL_TIM_OC_SetMode(TIM1, ch[i], LL_TIM_OCMODE_PWM1);
         LL_TIM_OC_EnablePreload(TIM1, ch[i]);
         LL_TIM_OC_SetPolarity(TIM1, ch[i], LL_TIM_OCPOLARITY_HIGH);
         LL_TIM_OC_SetIdleState(TIM1, ch[i], LL_TIM_OCIDLESTATE_LOW);
+        LL_TIM_OC_SetPolarity(TIM1, chn[i], LL_TIM_OCPOLARITY_HIGH);       /* CHxN: LIN, active high */
+        LL_TIM_OC_SetIdleState(TIM1, chn[i], LL_TIM_OCIDLESTATE_LOW);
     }
+    /* dead time: tDTS = 1/168 MHz = 5.95 ns, DTG < 128 -> DT = DTG * tDTS */
+    LL_TIM_OC_SetDeadTime(TIM1, PWM_DTG);
     LL_TIM_OC_SetCompareCH1(TIM1, PWM_ARR / 2);
     LL_TIM_OC_SetCompareCH2(TIM1, PWM_ARR / 2);
     LL_TIM_OC_SetCompareCH3(TIM1, PWM_ARR / 2);
@@ -166,13 +184,15 @@ static void tim1_init(void)
     LL_TIM_OC_SetMode(TIM1, LL_TIM_CHANNEL_CH4, LL_TIM_OCMODE_PWM2);
     LL_TIM_OC_SetCompareCH4(TIM1, PWM_ARR - 60);
     LL_TIM_SetTriggerOutput(TIM1, LL_TIM_TRGO_OC4REF);
-    /* MOE = 0: outputs Hi-Z (OSSI = 0), 10k pull-downs hold IN low, ~SD is low anyway (EN_HW) */
+    /* MOE = 0: all six outputs Hi-Z (OSSI = 0), 10k pull-downs hold HIN/LIN low, and SD_HW is high
+     * because DRV_EN_MCU is low.  OSSR = 1: with MOE = 1 a disabled channel drives its idle level. */
     LL_TIM_SetOffStates(TIM1, LL_TIM_OSSI_DISABLE, LL_TIM_OSSR_ENABLE);
     /* break: BRK_N = ESTOP_OK & OCP_N, active low */
     LL_TIM_DisableAutomaticOutput(TIM1);
     LL_TIM_ConfigBRK(TIM1, LL_TIM_BREAK_POLARITY_LOW);
     LL_TIM_EnableBRK(TIM1);
-    LL_TIM_CC_EnableChannel(TIM1, LL_TIM_CHANNEL_CH1 | LL_TIM_CHANNEL_CH2 | LL_TIM_CHANNEL_CH3 |
+    LL_TIM_CC_EnableChannel(TIM1, LL_TIM_CHANNEL_CH1 | LL_TIM_CHANNEL_CH1N | LL_TIM_CHANNEL_CH2 |
+                                      LL_TIM_CHANNEL_CH2N | LL_TIM_CHANNEL_CH3 | LL_TIM_CHANNEL_CH3N |
                                       LL_TIM_CHANNEL_CH4);
     LL_TIM_GenerateEvent_UPDATE(TIM1);
     LL_TIM_EnableCounter(TIM1);
@@ -283,7 +303,7 @@ static inline void bridge(int on)
 {
     if (on) {
         if (!LL_TIM_IsEnabledAllOutputs(TIM1) && !LL_TIM_IsActiveFlag_BRK(TIM1) && !ocp_latched) {
-            LL_GPIO_SetOutputPin(GPIOD, LL_GPIO_PIN_14);       /* DRV_EN_MCU -> 74HC08 -> IR2104 ~SD */
+            LL_GPIO_SetOutputPin(GPIOD, LL_GPIO_PIN_14);       /* DRV_EN_MCU -> 74HC00 -> SD_HW low */
             LL_TIM_EnableAllOutputs(TIM1);
         }
     } else {
@@ -319,13 +339,18 @@ void board_read_slow(mc_slow_in_t *s)
 {
     float vf = adc_read_regular(ADC2, LL_ADC_CHANNEL_5);
     float vm = adc_read_regular(ADC2, LL_ADC_CHANNEL_6);
-    s->temp_fet_C = ntc_temp_c(vf, 3.3f, 10000.0f, 10000.0f, 3950.0f);    /* 10k B3950 0805 on the board */
+    s->temp_fet_C = ntc_temp_c(vf, 3.3f, 10000.0f, 10000.0f, 3950.0f);    /* 10k B3950 ring NTC on the bar */
     s->temp_motor_C = ntc_temp_c(vm, 3.3f, 10000.0f, 10000.0f, 3950.0f);  /* motor NTC beta: check datasheet */
     s->estop_ok = (uint8_t)(LL_GPIO_IsInputPinSet(GPIOB, LL_GPIO_PIN_13) ? 1 : 0);
     /* clear the TIM1 break once its causes are gone; the core decides whether to re-enable */
     if (ocp_latched && !(mc.faults & SEM_F_OVERCURRENT_HW) && LL_GPIO_IsInputPinSet(GPIOB, LL_GPIO_PIN_14))
         ocp_latched = 0;
     if (LL_TIM_IsActiveFlag_BRK(TIM1) && s->estop_ok && !ocp_latched) LL_TIM_ClearFlag_BRK(TIM1);
+}
+
+void board_fan(uint8_t on)
+{
+    if (on) LL_GPIO_SetOutputPin(GPIOD, LL_GPIO_PIN_15); else LL_GPIO_ResetOutputPin(GPIOD, LL_GPIO_PIN_15);
 }
 
 void board_leds(uint8_t state, uint32_t ms)

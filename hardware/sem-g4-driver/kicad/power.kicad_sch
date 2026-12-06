@@ -2097,13 +2097,13 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "220uF 100V"
+    (property "Value" "470uF 100V"
       (at 74.93 52.07 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
       (at 71.12 50.8 0)
       (effects
         (font
@@ -2113,17 +2113,17 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "MPN" "220uF 100V 13x21 mm"
+    (property "MPN" "470uF 100V 105C 16x31.5 mm"
       (at 71.12 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Manufacturer" "Lescon (direnc.net)"
+    (property "Manufacturer" "Yurt içi (Karaköy Elektronik, direnc.net); low-ESR seri tercih (Nichicon PW, Rubycon ZLH)"
       (at 71.12 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir"
+    (property "Note" "DC link. 20 A rms sürekli yükte kondansatör başına ~2.9 A ripple: fan havası kondansatörlere de değmeli"
       (at 71.12 50.8 0)
       (effects
         (font
@@ -2237,13 +2237,13 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "220uF 100V"
+    (property "Value" "470uF 100V"
       (at 74.93 87.63 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
       (at 71.12 86.36 0)
       (effects
         (font
@@ -2253,17 +2253,17 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "MPN" "220uF 100V 13x21 mm"
+    (property "MPN" "470uF 100V 105C 16x31.5 mm"
       (at 71.12 86.36 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Manufacturer" "Lescon (direnc.net)"
+    (property "Manufacturer" "Yurt içi (Karaköy Elektronik, direnc.net); low-ESR seri tercih (Nichicon PW, Rubycon ZLH)"
       (at 71.12 86.36 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir"
+    (property "Note" "DC link. 20 A rms sürekli yükte kondansatör başına ~2.9 A ripple: fan havası kondansatörlere de değmeli"
       (at 71.12 86.36 0)
       (effects
         (font
@@ -2377,13 +2377,13 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "220uF 100V"
+    (property "Value" "470uF 100V"
       (at 74.93 123.19 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
       (at 71.12 121.92 0)
       (effects
         (font
@@ -2393,17 +2393,17 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "MPN" "220uF 100V 13x21 mm"
+    (property "MPN" "470uF 100V 105C 16x31.5 mm"
       (at 71.12 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Manufacturer" "Lescon (direnc.net)"
+    (property "Manufacturer" "Yurt içi (Karaköy Elektronik, direnc.net); low-ESR seri tercih (Nichicon PW, Rubycon ZLH)"
       (at 71.12 121.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir"
+    (property "Note" "DC link. 20 A rms sürekli yükte kondansatör başına ~2.9 A ripple: fan havası kondansatörlere de değmeli"
       (at 71.12 121.92 0)
       (effects
         (font
@@ -2517,13 +2517,13 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "220uF 100V"
+    (property "Value" "470uF 100V"
       (at 110.49 52.07 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_THT:CP_Radial_D13.0mm_P5.00mm"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm"
       (at 106.68 50.8 0)
       (effects
         (font
@@ -2533,17 +2533,17 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "MPN" "220uF 100V 13x21 mm"
+    (property "MPN" "470uF 100V 105C 16x31.5 mm"
       (at 106.68 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Manufacturer" "Lescon (direnc.net)"
+    (property "Manufacturer" "Yurt içi (Karaköy Elektronik, direnc.net); low-ESR seri tercih (Nichicon PW, Rubycon ZLH)"
       (at 106.68 50.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "DC link elektrolitik. 105 °C / low-ESR serisi tercih edilir"
+    (property "Note" "DC link. 20 A rms sürekli yükte kondansatör başına ~2.9 A ripple: fan havası kondansatörlere de değmeli"
       (at 106.68 50.8 0)
       (effects
         (font

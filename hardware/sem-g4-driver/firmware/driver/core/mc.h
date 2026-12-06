@@ -71,6 +71,11 @@ typedef struct {
     float vd, vq, duty_mag;
     float kp, ki;
     float derate;
+    float i_lim;              /* present positive current limit after I2t fold-back (A) */
+    float i2t;                /* I2t accumulator above MC_I_CONT^2 (A^2 s) */
+    float i_avg;              /* 1 s average phase current magnitude, fan decision (A) */
+    uint8_t fan;              /* heat-sink fan request, the board drives FAN_PWM (PD15) */
+    uint32_t fan_on_ms;       /* time the fan was last switched on */
 
     /* hall tracking */
     uint8_t hall_prev;

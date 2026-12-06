@@ -30,34 +30,44 @@ OX, OY = 50.0, 50.0  # page offset
 # capacitors through bottom-layer fingers between the phase cells.
 # Phase cell, component order as in design.py (dx from cell origin, absolute y, rotation).
 PHASE_CELL = [
-    (10.0, 37.0, 0),    # 0  IR2104S
-    (5.0, 40.8, 0),     # 1  PWM pulldown
-    (4.6, 36.0, 90),    # 2  VCC 1uF (gap to the IR2104 pins fits a 0.2 mm track)
-    (2.4, 36.0, 90),    # 3  VCC 100nF
-    (16.6, 36.5, 90),   # 4  bootstrap diode
-    (14.0, 32.0, 0),    # 5  bootstrap cap
-    (2.0, 18.2, 90),    # 6  gate R high
-    (19.6, 35.6, 90),   # 7  gate R low
-    (4.0, 18.2, 90),    # 8  G-S pulldown high
-    (21.6, 35.6, 90),   # 9  G-S pulldown low
-    (2.5, 12.0, 0),     # 10 high-side FET (pins G D S, tab to the top edge)
-    (14.5, 12.0, 0),    # 11 low-side FET
-    (21.5, 25.0, 270),  # 12 shunt, vertical: SRC pad on top
-    (24.5, 22.4, 0),    # 13 Kelvin + net tie (right of the SRC pad)
-    (24.5, 27.6, 0),    # 14 Kelvin - net tie (right of the GND pad)
-    (24.6, 32.2, 90),   # 15 MLCC +BATT/GND over the bottom +BATT finger
-    (24.6, 37.2, 90),   # 16 MLCC
-    (1.5, 29.5, 90),    # 17 snubber R (DNP)
-    (4.0, 29.5, 90),    # 18 snubber C (DNP)
-    (12.0, 20.0, 0),    # 19 phase M4 pad
+    # rev 0.3.1: IR2110S (SOIC-16W, rot 270: power pins 1..8 on the top row facing the FETs, LO on the
+    # right / HO on the left; logic pins 9..16 on the bottom row facing the MCU)
+    (10.0, 36.0, 270),  # 0  IR2110S
+    (11.6, 43.6, 0),    # 1  HIN pulldown
+    (15.1, 43.6, 0),    # 2  LIN pulldown
+    (17.4, 38.2, 90),   # 3  VCC 1uF
+    (19.5, 38.8, 90),   # 4  VCC 100nF
+    (8.1, 43.6, 0),     # 5  VDD 100nF (pin 11 above it)
+    (1.5, 35.9, 90),    # 6  bootstrap diode (clear of the DC-link cap circle below)
+    (3.6, 30.6, 90),    # 7  bootstrap cap (VB/VS pins 7/6 on the top-left)
+    (1.0, 17.0, 90),    # 8  gate R on, high
+    (3.1, 17.6, 90),    # 9  turn-off diode, high
+    (5.2, 17.0, 90),    # 10 turn-off R, high
+    (17.4, 33.4, 90),   # 11 gate R on, low
+    (19.5, 34.0, 90),   # 12 turn-off diode, low
+    (21.6, 33.4, 90),   # 13 turn-off R, low
+    (1.0, 21.4, 90),    # 14 G-S pulldown high
+    (21.6, 37.6, 90),   # 15 G-S pulldown low
+    (2.5, 12.0, 0),     # 16 high-side FET (pins G D S, tab to the top edge)
+    (14.5, 12.0, 0),    # 17 low-side FET
+    (21.5, 25.0, 270),  # 18 shunt, vertical: SRC pad on top
+    (24.5, 22.4, 0),    # 19 Kelvin + net tie (right of the SRC pad)
+    (24.5, 27.6, 0),    # 20 Kelvin - net tie (right of the GND pad)
+    (24.6, 32.2, 90),   # 21 MLCC +BATT/GND over the bottom +BATT finger
+    (24.6, 37.2, 90),   # 22 MLCC
+    (8.8, 27.8, 0),     # 23 snubber R: SW pad on a lobe of the SW pour
+    (13.8, 27.8, 0),    # 24 snubber C: SRC pad tied to the SRC pour by a locked track
+    (12.0, 20.0, 0),    # 25 phase M4 pad
 ]
 PHASE_X = {"phA": 16.0, "phB": 42.0, "phC": 68.0}
 CELL_W = 26.0
 FINGERS = [14.6, 40.6, 66.6, 92.6]     # x of the bottom +BATT fingers = DC-link capacitor + pads
+BULK_Y = 44.25                          # y of the DC-link capacitor + pads (finger ends here)
 FIXED = {  # group -> list of (x, y, rot) in component order
     "in": [(8, 14, 0), (8, 27, 0), (4, 36, 90)],
-    "bulk": [(FINGERS[0], 49, 0), (FINGERS[1], 49, 0), (FINGERS[2], 49, 0), (FINGERS[3], 49, 0),
-             (7.5, 44, 90)],
+    # 16 mm caps, + pad on the finger end (y 44.25), GND pad 7.5 mm below; body centre y 48
+    "bulk": [(FINGERS[0], BULK_Y, 270), (FINGERS[1], BULK_Y, 270), (FINGERS[2], BULK_Y, 270),
+             (FINGERS[3], BULK_Y, 270), (4.0, 44, 90)],
     "mcu": [(118, 70, 0)],
     # crystal right next to PH0/PH1 (pins 12/13, left side of the LQFP-100), load caps beside it
     "clk": [(105.0, 70.0, 90), (105.0, 64.6, 0), (105.0, 75.4, 0)],
@@ -69,7 +79,7 @@ FIXED = {  # group -> list of (x, y, rot) in component order
 FIXED_MEMBERS = {("can", "J"): [(146.0, 48.0, 270), (146.0, 57.0, 270)]}
 # functional regions for auto-packed groups (x, y, w, h)
 REGIONS = {
-    "b12":   (1, 56, 37, 26),
+    "b12":   (1, 56.6, 37, 25.4),
     "b5":    (9, 82, 27, 17),
     "ldo":   (37, 86, 17, 13),
     "tp":    (39, 79.5, 16, 6),
@@ -77,7 +87,8 @@ REGIONS = {
     "amp":   (52, 57, 22, 8),
     "ocp":   (56, 79, 23, 20),
     "vbus":  (79, 57, 8, 10), "vA": (79, 68, 8, 10), "vB": (88, 57, 8, 10), "vC": (88, 68, 8, 10),
-    "ntc":   (103, 12, 9, 10),
+    "ntc":   (99, 9, 11, 13),
+    "fan":   (99, 23, 11, 15),
     "dec":   (108, 80, 24, 7), "deca": (104, 51, 14, 7),
     "rst":   (121, 86, 17, 12),
     "led":   (80, 90, 18, 8),
@@ -128,7 +139,7 @@ def write_project(path):
                     netclass("Power", 0.25, 0.5, 0.8, 0.4)],   # supply rails (GND: pours + default)
         "meta": {"version": 3},
         "netclass_patterns": [{"netclass": "HV", "pattern": p} for p in
-                              ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "SNB_*", "BUCK12_SW"]] +
+                              ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "GOFF_?H", "SNB_*", "BUCK12_SW"]] +
                              [{"netclass": "Power", "pattern": p} for p in ["+12V", "+5V"]],
     }
     pro["board"] = {"design_settings": {"rules": {

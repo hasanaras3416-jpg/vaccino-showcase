@@ -15,7 +15,7 @@ void plant_default(plant_param_t *p)
     p->mass = 170.0; p->wheel_r = 0.254; p->gear = 6.67; p->gear_eff = 0.95;
     p->crr = 0.0060; p->cda = 0.30; p->rho = 1.2; p->slope = 0.0;
     p->v_oc = 50.4; p->r_batt = 0.12;          /* 13S, ~3.9 V/cell */
-    p->deadtime = 520e-9; p->r_ds_on = 0.0055; p->f_pwm = 20000; p->t_sw = 200e-9;  /* rev0.3: IR2104 internal dead-time, IRFB4110 hot Rds(on), slower IR2104 edges */
+    p->deadtime = 400e-9; p->r_ds_on = 0.0055; p->f_pwm = 20000; p->t_sw = 120e-9;  /* rev0.3.1: TIM1 dead time 400 ns, IRFB4110 hot Rds(on), IR2110S edges (SPICE: ~100 ns) */
     p->rth_fet = 2.5; p->cth_fet = 15.0; p->t_amb = 30.0;
     p->csa_offset[0] = 0.012; p->csa_offset[1] = -0.008; p->csa_offset[2] = 0.004;
     p->csa_gain_err[0] = 0.004; p->csa_gain_err[1] = -0.003; p->csa_gain_err[2] = 0.002;

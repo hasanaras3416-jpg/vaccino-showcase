@@ -28,6 +28,7 @@ int main(void)
             board_read_slow(&s);
             mc_slow(last, &s);
             board_leds(mc.state, last);
+            board_fan(mc.fan);
             if (mc.hall_table_updated) {
                 mc.hall_table_updated = 0;
                 board_save_hall_table(&mc.hall_tab);

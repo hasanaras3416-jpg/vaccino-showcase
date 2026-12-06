@@ -1062,6 +1062,93 @@
           (number "2"
             (effects
               (font
+                (size 1.27 1.27)))))))
+    (symbol "Connector_Generic:Conn_01x02"
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Conn_01x02"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Conn_01x02_1_1"
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke
+            (width 0.1524)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start -1.27 1.27)
+          (end 1.27 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
                 (size 1.27 1.27))))))))
   (text "[isA]"
     (at 25.4 31.75 0)
@@ -1140,8 +1227,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "7447cb94-9ea7-5523-960a-e4dc164e426c")
-    (property "Reference" "R31"
+    (uuid "2b77d8bc-a40b-5061-952a-87cb4e2cbad2")
+    (property "Reference" "R40"
       (at 31.75 49.53 0)
       (effects
         (font
@@ -1169,13 +1256,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "83722ebd-b91e-5d6b-af35-4815e639097e"))
+      (uuid "fc982009-d890-592e-8f37-2be8c8af978b"))
     (pin "2"
-      (uuid "3109167e-12d3-5140-8512-e496bbd6432f"))
+      (uuid "20d32bf3-9ede-5797-a6ac-1f08c61ca706"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R31")
+          (reference "R40")
           (unit 1)))))
   (wire
     (pts
@@ -1184,7 +1271,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "28396c91-485d-560e-b80f-bfe09a0c465f"))
+    (uuid "81e5a296-7a10-5fee-9c1a-49ac79fff8a3"))
   (global_label "SHA_P"
     (shape bidirectional)
     (at 27.94 41.91 90)
@@ -1193,7 +1280,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "4066b756-2c54-5c64-958c-2b0bb4cfd624")
+    (uuid "6c6d8eb1-1b80-5e8f-a315-bbd453d6f645")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 27.94 41.91 0)
       (effects
@@ -1206,7 +1293,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "290454fb-b50c-5696-9831-ce3c71c22b13"))
+    (uuid "7947ac42-af3f-5d6e-83ca-3332f685f3d0"))
   (label "ISA_P"
     (at 27.94 59.69 270)
     (fields_autoplaced)
@@ -1214,7 +1301,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "50e38537-d2ef-52c1-8473-bf98ed6a9be8"))
+    (uuid "4c65c52f-11a6-5391-b7ca-248676c96d67"))
   (symbol
     (lib_id "Device:R")
     (at 27.94 93.98 0)
@@ -1222,14 +1309,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2dfbf319-8ee9-58a2-b002-8e7d5524bfee")
-    (property "Reference" "R32"
+    (uuid "dbf16172-b483-5e2e-aa94-7c2589e91b18")
+    (property "Reference" "R41"
       (at 31.75 92.71 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 31.75 95.25 0)
       (effects
         (font
@@ -1245,14 +1332,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "G = 4.7k/1k (%1)"
+      (at 27.94 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "c5f581de-c286-5aae-803c-086e68c70f2a"))
+      (uuid "0300cab9-62c1-51da-adda-d78b132dc015"))
     (pin "2"
-      (uuid "fb1dcb3f-eb4c-5243-a7e3-469754071e17"))
+      (uuid "00687367-93ce-5ba7-8319-9fcfe12da599"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R32")
+          (reference "R41")
           (unit 1)))))
   (wire
     (pts
@@ -1261,7 +1353,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "047c16ad-5e01-568a-86a6-8048bb6c7abd"))
+    (uuid "58623669-6c17-51fb-8a61-04e50c34a376"))
   (label "ISA_P"
     (at 27.94 85.09 90)
     (fields_autoplaced)
@@ -1269,7 +1361,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "0e0acc4a-7e7e-55b4-b230-cb49abfb065b"))
+    (uuid "fe2a946c-16a8-5357-9be9-098766714e37"))
   (wire
     (pts
       (xy 27.94 97.79)
@@ -1277,7 +1369,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "389fd0c2-d88f-56c0-a34e-d7c555c68308"))
+    (uuid "993efbf7-157a-59ac-a927-99f45461d655"))
   (global_label "VREF_IS"
     (shape bidirectional)
     (at 27.94 102.87 270)
@@ -1286,7 +1378,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "736d7650-4eed-5e79-82c0-46fa4a4e1f7e")
+    (uuid "91ddf49f-e681-5067-bbba-a135cc35cd60")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 27.94 102.87 0)
       (effects
@@ -1299,8 +1391,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "09dbc43b-cd34-50fa-a159-c75aa1431abb")
-    (property "Reference" "R33"
+    (uuid "040ade96-671a-577a-a94a-a1fd15a10ec9")
+    (property "Reference" "R42"
       (at 31.75 135.89 0)
       (effects
         (font
@@ -1323,13 +1415,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "22e9283c-d1e6-5837-9cb8-351460200fa0"))
+      (uuid "a84d523e-7357-5b7d-8634-6e41f18c0a81"))
     (pin "2"
-      (uuid "7d349f47-3392-5036-b7e9-7f9cff4edda9"))
+      (uuid "0fd60a7e-6685-5cb5-966a-d04247032aff"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R33")
+          (reference "R42")
           (unit 1)))))
   (wire
     (pts
@@ -1338,7 +1430,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "6343fcde-d26b-5f11-babc-662be4cb9f2f"))
+    (uuid "1f52af05-0f17-50b0-a539-614ee9946fe7"))
   (global_label "SHA_N"
     (shape bidirectional)
     (at 27.94 128.27 90)
@@ -1347,7 +1439,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "b93757d3-4808-58c5-a16b-fde5d13654f5")
+    (uuid "49dbe5f6-f6de-533a-9133-89a83d45a810")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 27.94 128.27 0)
       (effects
@@ -1360,7 +1452,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "47e4fd33-e861-50c7-931f-f51fffeb6657"))
+    (uuid "c76f8577-fe96-583e-bad2-0e2d28e1e35a"))
   (label "ISA_N"
     (at 27.94 146.05 270)
     (fields_autoplaced)
@@ -1368,7 +1460,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "ab8f611a-c9aa-5449-a852-b3407e104815"))
+    (uuid "268bdec9-a321-5f76-b7ae-7ba02890849a"))
   (symbol
     (lib_id "Device:R")
     (at 50.8 50.8 0)
@@ -1376,14 +1468,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d2051472-6705-55d5-9ff4-71fa5bf67b8e")
-    (property "Reference" "R34"
+    (uuid "c4800cde-56f8-5d77-8e6b-950a0b97e6da")
+    (property "Reference" "R43"
       (at 54.61 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 54.61 52.07 0)
       (effects
         (font
@@ -1400,13 +1492,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "abc9ba58-bd47-5810-9637-60c1fbc24ae6"))
+      (uuid "93c26a35-af7e-58d6-b262-c1d73b9c5b51"))
     (pin "2"
-      (uuid "84febd50-3198-5640-bcd2-b7053a8b2f49"))
+      (uuid "d0956abb-dccd-53ec-8415-50492e5431a7"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R34")
+          (reference "R43")
           (unit 1)))))
   (wire
     (pts
@@ -1415,7 +1507,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "c2d2f3d9-6099-5847-aee0-485738bf5806"))
+    (uuid "85e145dc-0401-5eea-b2f5-cf04b67da522"))
   (label "ISA_N"
     (at 50.8 41.91 90)
     (fields_autoplaced)
@@ -1423,7 +1515,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "55512bbf-708e-5537-9593-8bc9dd5d8cc5"))
+    (uuid "2f8f0c29-acc7-5f44-8765-37607f1441c7"))
   (wire
     (pts
       (xy 50.8 54.61)
@@ -1431,7 +1523,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "a8589676-e490-5149-af95-c883ea618bd1"))
+    (uuid "f5646bd0-dfd5-5235-bcde-fb361b2b0579"))
   (global_label "ISA_OUT"
     (shape bidirectional)
     (at 50.8 59.69 270)
@@ -1440,7 +1532,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "fe9dc65e-998d-533c-8720-bdef1480f2fd")
+    (uuid "c18ac82f-3597-59ed-ad32-d0c6e9a9495e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 50.8 59.69 0)
       (effects
@@ -1453,8 +1545,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "670a8d18-91b6-5f58-8032-844fcae6b6ef")
-    (property "Reference" "C37"
+    (uuid "3ce26181-6cab-51d6-9ae1-3c76c32a07d2")
+    (property "Reference" "C40"
       (at 54.61 95.25 0)
       (effects
         (font
@@ -1482,13 +1574,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "d5582637-7680-5578-b538-ad42636bfa80"))
+      (uuid "b5f030cf-449a-53d3-b699-31338bc60a77"))
     (pin "2"
-      (uuid "c04bbe26-6142-5758-8a18-5f8656effc3d"))
+      (uuid "1de8880c-e206-5da9-9783-a7fe8ce13062"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C37")
+          (reference "C40")
           (unit 1)))))
   (wire
     (pts
@@ -1497,7 +1589,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "63fec446-0e41-5da9-8de2-82211cecca9a"))
+    (uuid "00ec7570-1299-5733-a765-b525f2ed4192"))
   (label "ISA_P"
     (at 50.8 87.63 90)
     (fields_autoplaced)
@@ -1505,7 +1597,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "02cc04e9-30fa-552d-a873-b1d4f7d70ee6"))
+    (uuid "330ac054-f1f2-50b6-b8d4-e96f02dfef4b"))
   (wire
     (pts
       (xy 50.8 100.33)
@@ -1513,7 +1605,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "423382ed-acfc-5073-8712-9c85e1660874"))
+    (uuid "ff63d784-1080-5c53-93b7-1cc24f397f97"))
   (label "ISA_N"
     (at 50.8 105.41 270)
     (fields_autoplaced)
@@ -1521,7 +1613,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "5baf68d3-7a99-52aa-85e2-f874baef1db6"))
+    (uuid "da6f98ec-39b6-5539-8602-eb1b6efa6778"))
   (symbol
     (lib_id "Device:C")
     (at 50.8 137.16 0)
@@ -1529,8 +1621,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3a448b87-ca1f-51a0-beec-afc33b788854")
-    (property "Reference" "C38"
+    (uuid "a777b976-6466-5d71-a1f1-7bae0874356a")
+    (property "Reference" "C41"
       (at 54.61 135.89 0)
       (effects
         (font
@@ -1552,14 +1644,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "~720 kHz"
+      (at 50.8 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "6c4dcd56-6892-56cb-8501-664f68fb9513"))
+      (uuid "00198642-6426-576a-8365-08b1610f68b3"))
     (pin "2"
-      (uuid "5c2e0167-6d8f-5bc7-8a7d-92fc20521ddd"))
+      (uuid "ed4d0c44-97d7-54b1-aaab-ce5554beed2c"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C38")
+          (reference "C41")
           (unit 1)))))
   (wire
     (pts
@@ -1568,7 +1665,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "bd556af3-6b36-5b83-bfc0-24b26ffb6cda"))
+    (uuid "e2e6ca46-ca98-59f5-9650-8848a538cc83"))
   (label "ISA_N"
     (at 50.8 128.27 90)
     (fields_autoplaced)
@@ -1576,7 +1673,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "c19f0d4f-9720-52cc-8ccb-746d2b05f7f2"))
+    (uuid "0b1b600b-b333-51c0-9cfa-84f6673ee606"))
   (wire
     (pts
       (xy 50.8 140.97)
@@ -1584,7 +1681,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b5afe3c4-6585-5b4c-9587-a6b4effb968a"))
+    (uuid "dbaa0cc2-f27b-519d-b0bf-39c2ae603be6"))
   (global_label "ISA_OUT"
     (shape bidirectional)
     (at 50.8 146.05 270)
@@ -1593,7 +1690,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "c6178a20-59b7-527d-a6fd-762c9bbf3832")
+    (uuid "38b2d910-c1ca-54a6-8bb8-d3e341e62c51")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 50.8 146.05 0)
       (effects
@@ -1606,8 +1703,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a4fd4d3e-5bc9-54b4-919d-86af68da7042")
-    (property "Reference" "R35"
+    (uuid "e6d3c560-a3be-50ff-a1b0-bceece863da0")
+    (property "Reference" "R44"
       (at 80.01 49.53 0)
       (effects
         (font
@@ -1635,13 +1732,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "c9bedc2b-274e-5936-b8e3-52905de1c36d"))
+      (uuid "45c261db-bd6f-530c-9c88-9b3835295262"))
     (pin "2"
-      (uuid "92547a08-696f-543f-bec8-2cd79b28fd7b"))
+      (uuid "da3c7b09-0307-5bd2-8f38-155e48035b5e"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R35")
+          (reference "R44")
           (unit 1)))))
   (wire
     (pts
@@ -1650,7 +1747,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "3fc78397-a32f-5d40-b50c-78644a285a76"))
+    (uuid "cb9e3bfc-082f-5c1b-bf1d-e326a1d0878f"))
   (global_label "SHB_P"
     (shape bidirectional)
     (at 76.2 41.91 90)
@@ -1659,7 +1756,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "4ee1bfdd-5d2b-5e02-bd1b-4ca1699a4ead")
+    (uuid "52b6c22f-b895-5b89-9cd8-d3b7eaa1eb32")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 76.2 41.91 0)
       (effects
@@ -1672,7 +1769,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b0a59ec4-e8f8-52b5-b395-52415a8bd7c1"))
+    (uuid "e9fb6440-b3aa-5f34-a79d-dda111764e39"))
   (label "ISB_P"
     (at 76.2 59.69 270)
     (fields_autoplaced)
@@ -1680,7 +1777,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "cfdc9a02-6061-5b51-a43b-30c23a27b72f"))
+    (uuid "69246fc6-9907-5c34-9901-fe1ef081dc35"))
   (symbol
     (lib_id "Device:R")
     (at 76.2 93.98 0)
@@ -1688,14 +1785,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "1d6b467f-8b57-55ec-aad6-d0bf15f9fa35")
-    (property "Reference" "R36"
+    (uuid "928806d4-431d-5738-ae25-d4fe8dc63656")
+    (property "Reference" "R45"
       (at 80.01 92.71 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 80.01 95.25 0)
       (effects
         (font
@@ -1711,14 +1808,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "G = 4.7k/1k (%1)"
+      (at 76.2 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "9f0834ea-6b04-51e8-89b5-d355430cedf8"))
+      (uuid "ad27c6b7-de76-52cc-bd19-351570940b41"))
     (pin "2"
-      (uuid "8ee62fc5-a324-5e66-a8e8-a70d404be0ab"))
+      (uuid "11fd0e35-fd70-5647-b013-064cd2a78865"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R36")
+          (reference "R45")
           (unit 1)))))
   (wire
     (pts
@@ -1727,7 +1829,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ee1093ed-14bd-51ef-90a5-f94fd88c10be"))
+    (uuid "28122317-7124-5e43-9340-07eb47730dfb"))
   (label "ISB_P"
     (at 76.2 85.09 90)
     (fields_autoplaced)
@@ -1735,7 +1837,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "e97aea5d-26c2-55a4-b668-d41f2165857a"))
+    (uuid "8e0cdd94-9ae9-575f-b257-e8e5bb890e58"))
   (wire
     (pts
       (xy 76.2 97.79)
@@ -1743,7 +1845,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "26559b02-fe2e-57a0-a182-b6e5a1c99ef8"))
+    (uuid "8962ffd9-c1f6-519c-b808-20b1ee985270"))
   (global_label "VREF_IS"
     (shape bidirectional)
     (at 76.2 102.87 270)
@@ -1752,7 +1854,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "62c74487-bef9-578b-b877-f95f698c472f")
+    (uuid "447d4c9f-766f-5ea1-b709-cd269401d7dd")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 76.2 102.87 0)
       (effects
@@ -1765,8 +1867,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "7b4498b8-66f9-5b67-b343-5249d22457e7")
-    (property "Reference" "R37"
+    (uuid "a62a0efc-b6e6-5d29-a4fb-729bcc34ad73")
+    (property "Reference" "R46"
       (at 80.01 135.89 0)
       (effects
         (font
@@ -1789,13 +1891,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "780e4e10-ee5d-5992-a3e5-f4f963cf0073"))
+      (uuid "1df769a6-1b95-525e-a750-a8cf998daa77"))
     (pin "2"
-      (uuid "589f0352-b366-5cf6-a89e-5a138dd1b239"))
+      (uuid "01d8ce15-95fb-5b5a-b7ae-07c3393b00c0"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R37")
+          (reference "R46")
           (unit 1)))))
   (wire
     (pts
@@ -1804,7 +1906,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "57f1d8be-cb72-5453-98c8-d97589b91f90"))
+    (uuid "25b201e8-7eb4-50e2-9901-e0a9f83fe0fe"))
   (global_label "SHB_N"
     (shape bidirectional)
     (at 76.2 128.27 90)
@@ -1813,7 +1915,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "4ee196e4-ab70-5947-8b7d-0f6fa46ec5cb")
+    (uuid "33ed946c-929b-5bf3-9f8f-4cacae3be82f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 76.2 128.27 0)
       (effects
@@ -1826,7 +1928,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "83c0e46d-4e43-5d9d-828a-787a09ef3482"))
+    (uuid "7fe39e3c-f9ba-57bd-ad44-366d28bbd3dd"))
   (label "ISB_N"
     (at 76.2 146.05 270)
     (fields_autoplaced)
@@ -1834,7 +1936,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "c1d30504-ee63-5efc-b7b6-b6f775089509"))
+    (uuid "011df22e-7fff-5bfe-b89c-90bc9001cf47"))
   (symbol
     (lib_id "Device:R")
     (at 99.06 50.8 0)
@@ -1842,14 +1944,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "b262734d-86bd-5bec-99df-5717eae295ac")
-    (property "Reference" "R38"
+    (uuid "8861004d-d8a0-5261-8ef9-5add99bfa39e")
+    (property "Reference" "R47"
       (at 102.87 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 102.87 52.07 0)
       (effects
         (font
@@ -1866,13 +1968,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "c51a4873-02f9-5ccd-b395-dcf980699072"))
+      (uuid "62e390fa-18ef-5154-b165-d667f9cd8347"))
     (pin "2"
-      (uuid "2eeedcdc-2c96-54ff-8a07-3570f7d98dd9"))
+      (uuid "6d616a8c-2948-5f7a-84e0-8a95bcbd840d"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R38")
+          (reference "R47")
           (unit 1)))))
   (wire
     (pts
@@ -1881,7 +1983,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "a86873d6-f65a-5759-8722-8ae5d4d3584f"))
+    (uuid "7e53318d-d743-57db-abea-29da3f880e00"))
   (label "ISB_N"
     (at 99.06 41.91 90)
     (fields_autoplaced)
@@ -1889,7 +1991,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "57f3d25d-c9df-52b5-b049-ec09c7e527df"))
+    (uuid "89874d49-aa1c-5bb3-851a-777136561ca2"))
   (wire
     (pts
       (xy 99.06 54.61)
@@ -1897,7 +1999,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "4d0b4da1-5d40-5def-bd6d-47f19013880e"))
+    (uuid "9c784ff7-d15d-5a49-a2c7-e25bc73e6a8f"))
   (global_label "ISB_OUT"
     (shape bidirectional)
     (at 99.06 59.69 270)
@@ -1906,7 +2008,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "6080ebf0-4711-5e42-8a14-4d8cd38e17f6")
+    (uuid "f653a785-f982-5bee-b6a4-f0f457293439")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 99.06 59.69 0)
       (effects
@@ -1919,8 +2021,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "10333dc3-1fae-500a-9491-4273f06dfbc4")
-    (property "Reference" "C39"
+    (uuid "aa2d9f75-8ecf-525e-8a3c-dce2b95613c6")
+    (property "Reference" "C42"
       (at 102.87 95.25 0)
       (effects
         (font
@@ -1948,13 +2050,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "3565fe1c-0fe1-5f07-aca0-c70cdfcbb9c7"))
+      (uuid "ae100a7d-b68f-58e8-9d7c-fea0c9c40de1"))
     (pin "2"
-      (uuid "b77e79b0-7839-5592-9019-5f3ed65e8ab9"))
+      (uuid "398edae3-3152-58ca-b46c-09c92439c4d8"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C39")
+          (reference "C42")
           (unit 1)))))
   (wire
     (pts
@@ -1963,7 +2065,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e5aa2541-a47a-5459-b7b8-02b5c638f844"))
+    (uuid "c96635b9-29d0-5973-96c8-4896fda42b9d"))
   (label "ISB_P"
     (at 99.06 87.63 90)
     (fields_autoplaced)
@@ -1971,7 +2073,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "888e268f-1d8f-5bc1-8f3c-65af650e5564"))
+    (uuid "35b185fe-2478-5977-8c38-5343d35c1f95"))
   (wire
     (pts
       (xy 99.06 100.33)
@@ -1979,7 +2081,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "185f8177-353d-5141-84d2-184fbad10ec7"))
+    (uuid "b950ca06-f7cc-5a0b-8c0b-cd1fbd4ca9b6"))
   (label "ISB_N"
     (at 99.06 105.41 270)
     (fields_autoplaced)
@@ -1987,7 +2089,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "b6a6a393-fa44-55cf-a126-1aaba42ed197"))
+    (uuid "b9c1ff76-b4fc-56af-bd8a-eed28b1341ae"))
   (symbol
     (lib_id "Device:C")
     (at 99.06 137.16 0)
@@ -1995,8 +2097,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3ce26181-6cab-51d6-9ae1-3c76c32a07d2")
-    (property "Reference" "C40"
+    (uuid "cbda58ed-585c-574d-8efa-d13dcd028bdc")
+    (property "Reference" "C43"
       (at 102.87 135.89 0)
       (effects
         (font
@@ -2018,14 +2120,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "~720 kHz"
+      (at 99.06 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "b5f030cf-449a-53d3-b699-31338bc60a77"))
+      (uuid "80e99e1d-d193-5c9d-90d1-a6fb62afc08e"))
     (pin "2"
-      (uuid "1de8880c-e206-5da9-9783-a7fe8ce13062"))
+      (uuid "93e96a39-e656-504f-9b4a-a8b5633b9143"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C40")
+          (reference "C43")
           (unit 1)))))
   (wire
     (pts
@@ -2034,7 +2141,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "00ec7570-1299-5733-a765-b525f2ed4192"))
+    (uuid "e80258b8-928c-5585-a004-b3e165add76f"))
   (label "ISB_N"
     (at 99.06 128.27 90)
     (fields_autoplaced)
@@ -2042,7 +2149,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "330ac054-f1f2-50b6-b8d4-e96f02dfef4b"))
+    (uuid "48e98c18-1e16-530c-b95f-a494f824efbe"))
   (wire
     (pts
       (xy 99.06 140.97)
@@ -2050,7 +2157,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "ff63d784-1080-5c53-93b7-1cc24f397f97"))
+    (uuid "fe5b0bbd-08ac-55e9-aca9-1a5489eab60b"))
   (global_label "ISB_OUT"
     (shape bidirectional)
     (at 99.06 146.05 270)
@@ -2059,7 +2166,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "43f4960d-9b3c-5ba9-b40a-e29dc9d2db88")
+    (uuid "3d06831b-1ff5-5f3c-a969-cf6dab671ebb")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 99.06 146.05 0)
       (effects
@@ -2072,8 +2179,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2b03bbee-247f-5139-ba1c-114e08b03730")
-    (property "Reference" "R39"
+    (uuid "0dec9692-46fd-58f5-8108-781a24bd5176")
+    (property "Reference" "R48"
       (at 130.81 49.53 0)
       (effects
         (font
@@ -2101,13 +2208,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "40c0afac-ea53-56ac-960c-a1e12d99129b"))
+      (uuid "0da18d94-9c21-5094-b63d-5108f4f33e86"))
     (pin "2"
-      (uuid "7b1c136e-ef93-5168-90c7-0fc6dd6aa2c1"))
+      (uuid "b34abd79-47b5-5557-9273-3106b5e19825"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R39")
+          (reference "R48")
           (unit 1)))))
   (wire
     (pts
@@ -2116,7 +2223,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "34c4202d-5287-54a6-ab6a-a832de8d432f"))
+    (uuid "87f3efdf-7c3c-5293-adc2-423b320dbe75"))
   (global_label "SHC_P"
     (shape bidirectional)
     (at 127 41.91 90)
@@ -2125,7 +2232,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "66d5cebe-e96f-5fef-9ec4-17c66ed1f0c8")
+    (uuid "d6925412-b960-5f83-bc3c-b4c2dbd3b7a1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 127 41.91 0)
       (effects
@@ -2138,7 +2245,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b9c2c34f-0ea7-51d7-ba92-099f6a876d3c"))
+    (uuid "7a32669d-74e1-5f0d-bfc6-8d9118489517"))
   (label "ISC_P"
     (at 127 59.69 270)
     (fields_autoplaced)
@@ -2146,7 +2253,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "10054d65-69ad-5400-9183-aa527e177dd6"))
+    (uuid "3b542b75-6dfc-5ea5-a4c9-cec40989a683"))
   (symbol
     (lib_id "Device:R")
     (at 127 93.98 0)
@@ -2154,14 +2261,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2b77d8bc-a40b-5061-952a-87cb4e2cbad2")
-    (property "Reference" "R40"
+    (uuid "35aee259-214c-59f0-9139-6f82bb8c3297")
+    (property "Reference" "R49"
       (at 130.81 92.71 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 130.81 95.25 0)
       (effects
         (font
@@ -2177,14 +2284,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "G = 4.7k/1k (%1)"
+      (at 127 93.98 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "fc982009-d890-592e-8f37-2be8c8af978b"))
+      (uuid "ce5b426f-6b52-55c4-9d8f-ada830f9df21"))
     (pin "2"
-      (uuid "20d32bf3-9ede-5797-a6ac-1f08c61ca706"))
+      (uuid "5c4d40c0-1538-57d6-a804-983f2094555d"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R40")
+          (reference "R49")
           (unit 1)))))
   (wire
     (pts
@@ -2193,7 +2305,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "81e5a296-7a10-5fee-9c1a-49ac79fff8a3"))
+    (uuid "1420e011-ebd3-5f86-85c1-52de665480f0"))
   (label "ISC_P"
     (at 127 85.09 90)
     (fields_autoplaced)
@@ -2201,7 +2313,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "494c835f-e80e-5f63-a2da-98746c17926a"))
+    (uuid "624dac56-8316-57f4-bb94-d15afbe16ffd"))
   (wire
     (pts
       (xy 127 97.79)
@@ -2209,7 +2321,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7947ac42-af3f-5d6e-83ca-3332f685f3d0"))
+    (uuid "b5883d67-833a-5b35-abcb-f1b16f57a1c7"))
   (global_label "VREF_IS"
     (shape bidirectional)
     (at 127 102.87 270)
@@ -2218,7 +2330,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "69d2c545-0e09-51e9-a263-b9ff85a23357")
+    (uuid "8155d5a1-4b85-5337-8bfa-4358e59c3f3f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 127 102.87 0)
       (effects
@@ -2231,8 +2343,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "dbf16172-b483-5e2e-aa94-7c2589e91b18")
-    (property "Reference" "R41"
+    (uuid "8cdd4536-27b5-5a19-9cda-ad4223df41ca")
+    (property "Reference" "R50"
       (at 130.81 135.89 0)
       (effects
         (font
@@ -2255,13 +2367,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "0300cab9-62c1-51da-adda-d78b132dc015"))
+      (uuid "1ef06525-f45b-5d83-b8a5-23f66fd6698e"))
     (pin "2"
-      (uuid "00687367-93ce-5ba7-8319-9fcfe12da599"))
+      (uuid "3e705dbc-ebd8-5bcf-9c99-6b6c20d5a87a"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R41")
+          (reference "R50")
           (unit 1)))))
   (wire
     (pts
@@ -2270,7 +2382,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "58623669-6c17-51fb-8a61-04e50c34a376"))
+    (uuid "83dc9cee-3b62-5fbb-a6e2-fde09ea877cb"))
   (global_label "SHC_N"
     (shape bidirectional)
     (at 127 128.27 90)
@@ -2279,7 +2391,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "ad34d4d4-9efb-5fed-a446-4afa1f740c0e")
+    (uuid "2a3ed41b-b17a-563b-9cf3-d00594408775")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 127 128.27 0)
       (effects
@@ -2292,7 +2404,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "993efbf7-157a-59ac-a927-99f45461d655"))
+    (uuid "cccfa15e-8c0e-502f-8745-bbe4098e2670"))
   (label "ISC_N"
     (at 127 146.05 270)
     (fields_autoplaced)
@@ -2300,7 +2412,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "6aa04e90-2f54-5fa7-9d41-a59178441155"))
+    (uuid "bf2f0698-d77b-5223-97cd-eb842e229a21"))
   (symbol
     (lib_id "Device:R")
     (at 147.32 50.8 0)
@@ -2308,14 +2420,14 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "040ade96-671a-577a-a94a-a1fd15a10ec9")
-    (property "Reference" "R42"
+    (uuid "7670d244-3887-5932-81e2-556ff20be84d")
+    (property "Reference" "R51"
       (at 151.13 49.53 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "6.2k"
+    (property "Value" "4.7k"
       (at 151.13 52.07 0)
       (effects
         (font
@@ -2332,13 +2444,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "a84d523e-7357-5b7d-8634-6e41f18c0a81"))
+      (uuid "2fe9281e-6353-5f12-84d2-f7390cb66f9a"))
     (pin "2"
-      (uuid "0fd60a7e-6685-5cb5-966a-d04247032aff"))
+      (uuid "90a752f8-30cc-531b-ac54-4c0d100495a9"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R42")
+          (reference "R51")
           (unit 1)))))
   (wire
     (pts
@@ -2347,7 +2459,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "1f52af05-0f17-50b0-a539-614ee9946fe7"))
+    (uuid "43e2195c-9bf6-55a9-b283-66d3e8743e01"))
   (label "ISC_N"
     (at 147.32 41.91 90)
     (fields_autoplaced)
@@ -2355,7 +2467,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "156637e1-1549-50c9-a282-bd72a832c9e1"))
+    (uuid "22edf8c3-2757-538f-94a2-795b18dff346"))
   (wire
     (pts
       (xy 147.32 54.61)
@@ -2363,7 +2475,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "c76f8577-fe96-583e-bad2-0e2d28e1e35a"))
+    (uuid "526731bb-252c-5b15-ab55-244a7a882605"))
   (global_label "ISC_OUT"
     (shape bidirectional)
     (at 147.32 59.69 270)
@@ -2372,7 +2484,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "d5f300fd-05d5-5770-8c0a-556ac8540ce4")
+    (uuid "4a9412f0-2fd6-58b1-86bf-02f4f77e6f4a")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 147.32 59.69 0)
       (effects
@@ -2385,8 +2497,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a777b976-6466-5d71-a1f1-7bae0874356a")
-    (property "Reference" "C41"
+    (uuid "74c8bdaf-2a23-5f4c-94cd-eaeb813c6e15")
+    (property "Reference" "C44"
       (at 151.13 95.25 0)
       (effects
         (font
@@ -2414,13 +2526,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "00198642-6426-576a-8365-08b1610f68b3"))
+      (uuid "f40c6b55-8bdc-555e-9465-27f67db1ae82"))
     (pin "2"
-      (uuid "ed4d0c44-97d7-54b1-aaab-ce5554beed2c"))
+      (uuid "25070f66-8fad-58e4-b368-0761d94f19c9"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C41")
+          (reference "C44")
           (unit 1)))))
   (wire
     (pts
@@ -2429,7 +2541,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e2e6ca46-ca98-59f5-9650-8848a538cc83"))
+    (uuid "43d81b1f-6c52-5cee-a10a-49578a030f84"))
   (label "ISC_P"
     (at 147.32 87.63 90)
     (fields_autoplaced)
@@ -2437,7 +2549,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "0b1b600b-b333-51c0-9cfa-84f6673ee606"))
+    (uuid "045a90eb-652b-5081-8abc-06063671a803"))
   (wire
     (pts
       (xy 147.32 100.33)
@@ -2445,7 +2557,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "dbaa0cc2-f27b-519d-b0bf-39c2ae603be6"))
+    (uuid "b4349895-b90c-5d87-8838-d2fc74ffd7b5"))
   (label "ISC_N"
     (at 147.32 105.41 270)
     (fields_autoplaced)
@@ -2453,7 +2565,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "98da615f-bf40-5a57-a323-3f9f4116c4e2"))
+    (uuid "64832a59-f236-57c8-9164-0a2cee3884b6"))
   (symbol
     (lib_id "Device:C")
     (at 147.32 137.16 0)
@@ -2461,8 +2573,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "aa2d9f75-8ecf-525e-8a3c-dce2b95613c6")
-    (property "Reference" "C42"
+    (uuid "e1c027cd-8a95-5ef3-b0f9-733d10223237")
+    (property "Reference" "C45"
       (at 151.13 135.89 0)
       (effects
         (font
@@ -2484,14 +2596,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
+    (property "Note" "~720 kHz"
+      (at 147.32 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "ae100a7d-b68f-58e8-9d7c-fea0c9c40de1"))
+      (uuid "1d70c76a-e9a6-5eaf-a847-3a466fbc9a90"))
     (pin "2"
-      (uuid "398edae3-3152-58ca-b46c-09c92439c4d8"))
+      (uuid "ea4a310e-8933-5a94-a070-f6672b5fd5bd"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C42")
+          (reference "C45")
           (unit 1)))))
   (wire
     (pts
@@ -2500,7 +2617,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "c96635b9-29d0-5973-96c8-4896fda42b9d"))
+    (uuid "7f16efc6-54b0-565c-8e44-848c8213694c"))
   (label "ISC_N"
     (at 147.32 128.27 90)
     (fields_autoplaced)
@@ -2508,7 +2625,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "35b185fe-2478-5977-8c38-5343d35c1f95"))
+    (uuid "e610386a-e9ef-5c6a-8ac5-cccb3227d941"))
   (wire
     (pts
       (xy 147.32 140.97)
@@ -2516,7 +2633,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b950ca06-f7cc-5a0b-8c0b-cd1fbd4ca9b6"))
+    (uuid "252154cb-3bd9-519d-9b3a-a31a4d5c8f5c"))
   (global_label "ISC_OUT"
     (shape bidirectional)
     (at 147.32 146.05 270)
@@ -2525,7 +2642,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "c161ab96-c15f-51fe-bf73-01891fb138a4")
+    (uuid "6b6e948c-7400-55a5-a2e9-7517042b3742")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 147.32 146.05 0)
       (effects
@@ -3256,8 +3373,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "cbda58ed-585c-574d-8efa-d13dcd028bdc")
-    (property "Reference" "C43"
+    (uuid "d16b3652-fb8a-51de-adaa-42b5db18be4a")
+    (property "Reference" "C46"
       (at 232.41 90.17 0)
       (effects
         (font
@@ -3280,13 +3397,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "80e99e1d-d193-5c9d-90d1-a6fb62afc08e"))
+      (uuid "1985da81-5202-515d-8eb3-3b6c7734e088"))
     (pin "2"
-      (uuid "93e96a39-e656-504f-9b4a-a8b5633b9143"))
+      (uuid "2bf73c2f-0ab0-52a8-8e89-0c15b5367e1e"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C43")
+          (reference "C46")
           (unit 1)))))
   (wire
     (pts
@@ -3295,7 +3412,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e80258b8-928c-5585-a004-b3e165add76f"))
+    (uuid "932c143d-42b9-53ff-b767-f93abe747542"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 228.6 82.55 0)
@@ -3338,7 +3455,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "fe5b0bbd-08ac-55e9-aca9-1a5489eab60b"))
+    (uuid "64d0c386-6f24-574d-9559-e549d549d7f8"))
   (symbol
     (lib_id "power:GND")
     (at 228.6 100.33 0)
@@ -3381,8 +3498,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "74c8bdaf-2a23-5f4c-94cd-eaeb813c6e15")
-    (property "Reference" "C44"
+    (uuid "5d6f27d5-19c5-5bca-95df-8b55f9623f1d")
+    (property "Reference" "C47"
       (at 232.41 125.73 0)
       (effects
         (font
@@ -3405,13 +3522,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "f40c6b55-8bdc-555e-9465-27f67db1ae82"))
+      (uuid "b00fc48c-faac-56ec-b974-9c8680aef9a6"))
     (pin "2"
-      (uuid "25070f66-8fad-58e4-b368-0761d94f19c9"))
+      (uuid "207640f9-7db5-535d-b629-b5dbcea6ba05"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C44")
+          (reference "C47")
           (unit 1)))))
   (wire
     (pts
@@ -3420,7 +3537,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "43d81b1f-6c52-5cee-a10a-49578a030f84"))
+    (uuid "dee98cba-f8fe-5028-a3f6-59ae4148a8bb"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 228.6 118.11 0)
@@ -3463,7 +3580,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b4349895-b90c-5d87-8838-d2fc74ffd7b5"))
+    (uuid "8feff378-fb72-5bf8-9026-b9c07701301c"))
   (symbol
     (lib_id "power:GND")
     (at 228.6 135.89 0)
@@ -3506,8 +3623,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "c4800cde-56f8-5d77-8e6b-950a0b97e6da")
-    (property "Reference" "R43"
+    (uuid "3d4b07ed-e135-5f3f-bfd2-8e321d117f3b")
+    (property "Reference" "R52"
       (at 267.97 49.53 0)
       (effects
         (font
@@ -3530,13 +3647,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "93c26a35-af7e-58d6-b262-c1d73b9c5b51"))
+      (uuid "951ab113-f3a9-57c8-aba2-edc17e345395"))
     (pin "2"
-      (uuid "d0956abb-dccd-53ec-8415-50492e5431a7"))
+      (uuid "5c7448b3-0994-5810-bdd2-d45d892507f9"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R43")
+          (reference "R52")
           (unit 1)))))
   (wire
     (pts
@@ -3545,7 +3662,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "85e145dc-0401-5eea-b2f5-cf04b67da522"))
+    (uuid "70cfa9fe-ee10-511e-8f54-277c68bb724c"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 264.16 41.91 0)
@@ -3588,7 +3705,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "f5646bd0-dfd5-5235-bcde-fb361b2b0579"))
+    (uuid "acd08ee5-08e3-5caf-a5bf-1e6e3f95eaa8"))
   (label "VREF_DIV"
     (at 264.16 59.69 270)
     (fields_autoplaced)
@@ -3596,7 +3713,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "43bd8c84-0ef3-5d22-b083-053390318a6d"))
+    (uuid "f7e1de2b-86ad-5ba3-b1df-e3ffdd1f4888"))
   (symbol
     (lib_id "Device:R")
     (at 264.16 96.52 0)
@@ -3604,8 +3721,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e6d3c560-a3be-50ff-a1b0-bceece863da0")
-    (property "Reference" "R44"
+    (uuid "48f16692-3c6b-5361-a9a9-35687b09be40")
+    (property "Reference" "R53"
       (at 267.97 95.25 0)
       (effects
         (font
@@ -3628,13 +3745,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "45c261db-bd6f-530c-9c88-9b3835295262"))
+      (uuid "7cdf4bd9-e49e-5138-93ce-4c5ebef4d7a5"))
     (pin "2"
-      (uuid "da3c7b09-0307-5bd2-8f38-155e48035b5e"))
+      (uuid "85ec7ef0-d966-5299-8831-86992d6cc900"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R44")
+          (reference "R53")
           (unit 1)))))
   (wire
     (pts
@@ -3643,7 +3760,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "cb9e3bfc-082f-5c1b-bf1d-e326a1d0878f"))
+    (uuid "e5d11693-09af-577c-b97a-83c4535eebe3"))
   (label "VREF_DIV"
     (at 264.16 87.63 90)
     (fields_autoplaced)
@@ -3651,7 +3768,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "8bc835c6-cd55-5e97-bc88-dfc4edc394a0"))
+    (uuid "ae48dd26-f0d8-513e-b856-399b359b8fec"))
   (wire
     (pts
       (xy 264.16 100.33)
@@ -3659,7 +3776,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e9fb6440-b3aa-5f34-a79d-dda111764e39"))
+    (uuid "6493be58-a76e-5a82-987d-ac966d198b53"))
   (symbol
     (lib_id "power:GND")
     (at 264.16 105.41 0)
@@ -3702,8 +3819,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "e1c027cd-8a95-5ef3-b0f9-733d10223237")
-    (property "Reference" "C45"
+    (uuid "56fa0aab-49c2-5d3a-aa6c-226f723d69f9")
+    (property "Reference" "C48"
       (at 267.97 135.89 0)
       (effects
         (font
@@ -3726,13 +3843,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1d70c76a-e9a6-5eaf-a847-3a466fbc9a90"))
+      (uuid "abb83ed6-78ff-51e9-a638-4d060ede27d8"))
     (pin "2"
-      (uuid "ea4a310e-8933-5a94-a070-f6672b5fd5bd"))
+      (uuid "bebcd2c1-e9a6-5ccf-a122-efe719134d38"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C45")
+          (reference "C48")
           (unit 1)))))
   (wire
     (pts
@@ -3741,7 +3858,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7f16efc6-54b0-565c-8e44-848c8213694c"))
+    (uuid "b5211b7e-3cb2-5ece-b2f6-ad9e4d05c56a"))
   (label "VREF_DIV"
     (at 264.16 128.27 90)
     (fields_autoplaced)
@@ -3749,7 +3866,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "e610386a-e9ef-5c6a-8ac5-cccb3227d941"))
+    (uuid "5945c52c-a480-51b2-a481-89ea73535a33"))
   (wire
     (pts
       (xy 264.16 140.97)
@@ -3757,7 +3874,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "252154cb-3bd9-519d-9b3a-a31a4d5c8f5c"))
+    (uuid "9ccf4f30-d85f-55f2-a289-1b623a592a77"))
   (symbol
     (lib_id "power:GND")
     (at 264.16 146.05 0)
@@ -4536,8 +4653,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "d16b3652-fb8a-51de-adaa-42b5db18be4a")
-    (property "Reference" "C46"
+    (uuid "95c1f58e-794e-5b26-989f-f60327d6118b")
+    (property "Reference" "C49"
       (at 85.09 232.41 0)
       (effects
         (font
@@ -4560,13 +4677,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1985da81-5202-515d-8eb3-3b6c7734e088"))
+      (uuid "2ea229a5-a34d-5e15-b9a7-b64c3961175f"))
     (pin "2"
-      (uuid "2bf73c2f-0ab0-52a8-8e89-0c15b5367e1e"))
+      (uuid "e6740f2b-3de8-5daf-a8be-0564b7808cfa"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C46")
+          (reference "C49")
           (unit 1)))))
   (wire
     (pts
@@ -4575,7 +4692,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "932c143d-42b9-53ff-b767-f93abe747542"))
+    (uuid "c9fe0147-f758-5a26-96e5-2f2b79387281"))
   (symbol
     (lib_id "power:+5V")
     (at 81.28 224.79 0)
@@ -4618,7 +4735,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "64d0c386-6f24-574d-9559-e549d549d7f8"))
+    (uuid "9ad36fd0-b082-52ab-9d38-8797ad0cc3b5"))
   (symbol
     (lib_id "power:GND")
     (at 81.28 242.57 0)
@@ -4661,8 +4778,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "5d6f27d5-19c5-5bca-95df-8b55f9623f1d")
-    (property "Reference" "C47"
+    (uuid "b754d701-0575-5abf-aae6-f5090e6582f4")
+    (property "Reference" "C50"
       (at 85.09 267.97 0)
       (effects
         (font
@@ -4685,13 +4802,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "b00fc48c-faac-56ec-b974-9c8680aef9a6"))
+      (uuid "25d55a07-59a8-5683-9ed5-446232cc1c0c"))
     (pin "2"
-      (uuid "207640f9-7db5-535d-b629-b5dbcea6ba05"))
+      (uuid "6393c408-fb83-5e47-a031-fc1502ab8a07"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C47")
+          (reference "C50")
           (unit 1)))))
   (wire
     (pts
@@ -4700,7 +4817,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "dee98cba-f8fe-5028-a3f6-59ae4148a8bb"))
+    (uuid "b239193a-2843-5e89-b351-99e1b8617303"))
   (symbol
     (lib_id "power:+5V")
     (at 81.28 260.35 0)
@@ -4743,7 +4860,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "8feff378-fb72-5bf8-9026-b9c07701301c"))
+    (uuid "47660b9f-889e-5af8-b65f-81e76f061081"))
   (symbol
     (lib_id "power:GND")
     (at 81.28 278.13 0)
@@ -4786,8 +4903,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "928806d4-431d-5738-ae25-d4fe8dc63656")
-    (property "Reference" "R45"
+    (uuid "871c996b-7946-52a6-b727-1d0656aca262")
+    (property "Reference" "R54"
       (at 107.95 186.69 0)
       (effects
         (font
@@ -4809,19 +4926,19 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "3.3 x 12/13 = 3.05 V -> (3.05-1.65)/0.031 = 45 A"
+    (property "Note" "3.3 x 12/13 = 3.05 V -> (3.05-1.65)/0.0235 = 59.6 A"
       (at 104.14 187.96 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "ad27c6b7-de76-52cc-bd19-351570940b41"))
+      (uuid "269b82b8-b6c2-571a-bdbb-e55044630354"))
     (pin "2"
-      (uuid "11fd0e35-fd70-5647-b013-064cd2a78865"))
+      (uuid "ae3b161c-8965-52d1-9be9-e4c8536aca31"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R45")
+          (reference "R54")
           (unit 1)))))
   (wire
     (pts
@@ -4830,7 +4947,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "28122317-7124-5e43-9340-07eb47730dfb"))
+    (uuid "f209dfbc-15a0-5460-b587-b9443686d038"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 104.14 179.07 0)
@@ -4873,7 +4990,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "8962ffd9-c1f6-519c-b808-20b1ee985270"))
+    (uuid "e636dd54-2e6d-55c4-83dd-266372c08f1f"))
   (label "OCP_TH"
     (at 104.14 196.85 270)
     (fields_autoplaced)
@@ -4881,7 +4998,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "9385fdbc-b731-56bd-8dca-c812d318cfc4"))
+    (uuid "04eed431-2c5a-5aaf-b7b8-bae0c670fb2b"))
   (symbol
     (lib_id "Device:R")
     (at 104.14 233.68 0)
@@ -4889,8 +5006,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "a62a0efc-b6e6-5d29-a4fb-729bcc34ad73")
-    (property "Reference" "R46"
+    (uuid "c8a99ea8-a108-565a-bb16-4dd26ac72a90")
+    (property "Reference" "R55"
       (at 107.95 232.41 0)
       (effects
         (font
@@ -4913,13 +5030,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1df769a6-1b95-525e-a750-a8cf998daa77"))
+      (uuid "1b6aa76d-8431-5225-b1bf-1db69a270552"))
     (pin "2"
-      (uuid "01d8ce15-95fb-5b5a-b7ae-07c3393b00c0"))
+      (uuid "4f6ddc12-d07e-5a58-892f-83bf17497c6b"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R46")
+          (reference "R55")
           (unit 1)))))
   (wire
     (pts
@@ -4928,7 +5045,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "25b201e8-7eb4-50e2-9901-e0a9f83fe0fe"))
+    (uuid "261b14c5-023b-53ea-b18a-2c1e7067d771"))
   (label "OCP_TH"
     (at 104.14 224.79 90)
     (fields_autoplaced)
@@ -4936,7 +5053,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "2e214978-272c-572c-ac53-39df11ff00d2"))
+    (uuid "84bf0cdb-6123-56a4-8f30-29735d55ca7a"))
   (wire
     (pts
       (xy 104.14 237.49)
@@ -4944,7 +5061,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7fe39e3c-f9ba-57bd-ad44-366d28bbd3dd"))
+    (uuid "664691fd-cae2-5aad-b1f5-4bfe16bcc279"))
   (symbol
     (lib_id "power:GND")
     (at 104.14 242.57 0)
@@ -4987,8 +5104,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "56fa0aab-49c2-5d3a-aa6c-226f723d69f9")
-    (property "Reference" "C48"
+    (uuid "39c03676-da3c-52c8-a8f5-202ec273f2a1")
+    (property "Reference" "C51"
       (at 107.95 270.51 0)
       (effects
         (font
@@ -5011,13 +5128,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "abb83ed6-78ff-51e9-a638-4d060ede27d8"))
+      (uuid "3bcaa602-d906-5135-8691-839b56b593d8"))
     (pin "2"
-      (uuid "bebcd2c1-e9a6-5ccf-a122-efe719134d38"))
+      (uuid "0dd87d86-9b66-5071-aba2-eb199ec7654e"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C48")
+          (reference "C51")
           (unit 1)))))
   (wire
     (pts
@@ -5026,7 +5143,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b5211b7e-3cb2-5ece-b2f6-ad9e4d05c56a"))
+    (uuid "54ef1ef1-60a9-5c29-93e9-b89a14a895b3"))
   (label "OCP_TH"
     (at 104.14 262.89 90)
     (fields_autoplaced)
@@ -5034,7 +5151,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "5945c52c-a480-51b2-a481-89ea73535a33"))
+    (uuid "a63f2949-4f43-5055-9fbb-778f787db378"))
   (wire
     (pts
       (xy 104.14 275.59)
@@ -5042,7 +5159,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "9ccf4f30-d85f-55f2-a289-1b623a592a77"))
+    (uuid "80f9505f-31c0-5f42-89f2-9181f0aa2367"))
   (symbol
     (lib_id "power:GND")
     (at 104.14 280.67 0)
@@ -5085,8 +5202,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "8861004d-d8a0-5261-8ef9-5add99bfa39e")
-    (property "Reference" "R47"
+    (uuid "4ae56df9-a52b-59d9-9f51-8b0c78a10dd4")
+    (property "Reference" "R56"
       (at 130.81 186.69 0)
       (effects
         (font
@@ -5114,13 +5231,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "62e390fa-18ef-5154-b165-d667f9cd8347"))
+      (uuid "fa27be14-dd94-566a-af1a-5c6bbca2bb24"))
     (pin "2"
-      (uuid "6d616a8c-2948-5f7a-84e0-8a95bcbd840d"))
+      (uuid "46b18572-fccb-5c8b-a341-4ef7681ac615"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R47")
+          (reference "R56")
           (unit 1)))))
   (wire
     (pts
@@ -5129,7 +5246,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7e53318d-d743-57db-abea-29da3f880e00"))
+    (uuid "b5dfd6ab-65e8-572e-b007-3c0fae11a848"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 127 179.07 0)
@@ -5172,7 +5289,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "9c784ff7-d15d-5a49-a2c7-e25bc73e6a8f"))
+    (uuid "5370770d-6b7d-5299-ac05-e8492b3cee12"))
   (label "OV_TH"
     (at 127 196.85 270)
     (fields_autoplaced)
@@ -5180,7 +5297,7 @@
       (font
         (size 1.27 1.27))
       (justify right bottom))
-    (uuid "22442a43-e36e-5496-9278-6873177889b9"))
+    (uuid "5e4d71a9-c548-58af-a92e-44a4cd9d09a4"))
   (symbol
     (lib_id "Device:R")
     (at 127 228.6 0)
@@ -5188,8 +5305,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "0dec9692-46fd-58f5-8108-781a24bd5176")
-    (property "Reference" "R48"
+    (uuid "acc0d93d-ca77-5e84-9115-b6640480f4b4")
+    (property "Reference" "R57"
       (at 130.81 227.33 0)
       (effects
         (font
@@ -5212,13 +5329,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "0da18d94-9c21-5094-b63d-5108f4f33e86"))
+      (uuid "e7f5225b-9d19-5288-99a2-82a080572c1e"))
     (pin "2"
-      (uuid "b34abd79-47b5-5557-9273-3106b5e19825"))
+      (uuid "13e46db7-4088-54cb-9432-0af8c4f77d9a"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R48")
+          (reference "R57")
           (unit 1)))))
   (wire
     (pts
@@ -5227,7 +5344,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "87f3efdf-7c3c-5293-adc2-423b320dbe75"))
+    (uuid "46def581-e70f-5d54-8d0c-92bb19578885"))
   (label "OV_TH"
     (at 127 219.71 90)
     (fields_autoplaced)
@@ -5235,7 +5352,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "56e56d61-813b-5b2f-81e4-4c9003ce29cc"))
+    (uuid "f98586f8-82a4-5be3-826c-b2c6781ef4b9"))
   (wire
     (pts
       (xy 127 232.41)
@@ -5243,7 +5360,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "7a32669d-74e1-5f0d-bfc6-8d9118489517"))
+    (uuid "b2c89310-5c32-5114-8d94-3e96c1d9c27c"))
   (symbol
     (lib_id "power:GND")
     (at 127 237.49 0)
@@ -5286,8 +5403,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "95c1f58e-794e-5b26-989f-f60327d6118b")
-    (property "Reference" "C49"
+    (uuid "66b40b5b-7289-5212-9e7c-fa61036cae8b")
+    (property "Reference" "C52"
       (at 130.81 267.97 0)
       (effects
         (font
@@ -5310,13 +5427,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "2ea229a5-a34d-5e15-b9a7-b64c3961175f"))
+      (uuid "6298b7d7-78d3-5196-ba95-31f153776300"))
     (pin "2"
-      (uuid "e6740f2b-3de8-5daf-a8be-0564b7808cfa"))
+      (uuid "860f3cbc-a321-5260-9ce0-d3a72e5a11e4"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C49")
+          (reference "C52")
           (unit 1)))))
   (wire
     (pts
@@ -5325,7 +5442,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "c9fe0147-f758-5a26-96e5-2f2b79387281"))
+    (uuid "b13aa48e-2f2a-52ef-a6a8-44c61e1b2b55"))
   (label "OV_TH"
     (at 127 260.35 90)
     (fields_autoplaced)
@@ -5333,7 +5450,7 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
-    (uuid "e177d26f-b45d-5bef-99f2-bf37e1f99e63"))
+    (uuid "ebeb4f95-875e-5f0e-9fdf-0a03c188b301"))
   (wire
     (pts
       (xy 127 273.05)
@@ -5341,7 +5458,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "9ad36fd0-b082-52ab-9d38-8797ad0cc3b5"))
+    (uuid "78e96d26-d8f1-516f-8d96-a3b06ef027c9"))
   (symbol
     (lib_id "power:GND")
     (at 127 278.13 0)
@@ -5384,8 +5501,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "35aee259-214c-59f0-9139-6f82bb8c3297")
-    (property "Reference" "R49"
+    (uuid "aac0d024-7bfb-5c40-9387-f6fff1dc8f14")
+    (property "Reference" "R58"
       (at 153.67 186.69 0)
       (effects
         (font
@@ -5413,13 +5530,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "ce5b426f-6b52-55c4-9d8f-ada830f9df21"))
+      (uuid "8980819c-7f28-543e-b8a5-15cfece00e55"))
     (pin "2"
-      (uuid "5c4d40c0-1538-57d6-a804-983f2094555d"))
+      (uuid "fcd2dfec-ace8-5b3b-8cac-4991ee9700c8"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R49")
+          (reference "R58")
           (unit 1)))))
   (wire
     (pts
@@ -5428,7 +5545,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "1420e011-ebd3-5f86-85c1-52de665480f0"))
+    (uuid "f9076c20-c685-5d36-9f67-41b82d7505a9"))
   (symbol
     (lib_id "power:+3V3")
     (at 149.86 179.07 0)
@@ -5471,7 +5588,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b5883d67-833a-5b35-abcb-f1b16f57a1c7"))
+    (uuid "b39792c7-3a4f-52b2-a6a3-a5e966f3a8e2"))
   (global_label "OCP_N"
     (shape bidirectional)
     (at 149.86 196.85 270)
@@ -5480,7 +5597,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "8155d5a1-4b85-5337-8bfa-4358e59c3f3f")
+    (uuid "728fd7ae-1933-51a7-ac1d-acd7f891dda3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 149.86 196.85 0)
       (effects
@@ -5493,8 +5610,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "b754d701-0575-5abf-aae6-f5090e6582f4")
-    (property "Reference" "C50"
+    (uuid "3f5990e5-99ca-5d84-87ef-a966f66c130b")
+    (property "Reference" "C53"
       (at 153.67 227.33 0)
       (effects
         (font
@@ -5522,13 +5639,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "25d55a07-59a8-5683-9ed5-446232cc1c0c"))
+      (uuid "10ceb2f0-fc56-5690-871d-069b79fb042c"))
     (pin "2"
-      (uuid "6393c408-fb83-5e47-a031-fc1502ab8a07"))
+      (uuid "d3d9deb3-70a7-56a3-9d6f-c5c63ac0f42e"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C50")
+          (reference "C53")
           (unit 1)))))
   (wire
     (pts
@@ -5537,7 +5654,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b239193a-2843-5e89-b351-99e1b8617303"))
+    (uuid "d07f3fee-28ba-521c-b126-b34b044e38fe"))
   (global_label "OCP_N"
     (shape bidirectional)
     (at 149.86 219.71 90)
@@ -5546,7 +5663,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "0e28443f-f659-5efb-ab74-64b3bc48b060")
+    (uuid "881a0ad1-a2a2-52b4-832e-09375bb1ddc5")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 149.86 219.71 0)
       (effects
@@ -5559,7 +5676,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "47660b9f-889e-5af8-b65f-81e76f061081"))
+    (uuid "2b5143fc-5a58-506c-8500-efda74f10a35"))
   (symbol
     (lib_id "power:GND")
     (at 149.86 237.49 0)
@@ -5602,8 +5719,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "8cdd4536-27b5-5a19-9cda-ad4223df41ca")
-    (property "Reference" "R50"
+    (uuid "f4410658-7d53-5bff-8048-bfebcf842a17")
+    (property "Reference" "R59"
       (at 184.15 186.69 0)
       (effects
         (font
@@ -5626,13 +5743,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1ef06525-f45b-5d83-b8a5-23f66fd6698e"))
+      (uuid "c7e31479-75e1-5cf3-861c-9c7909874316"))
     (pin "2"
-      (uuid "3e705dbc-ebd8-5bcf-9c99-6b6c20d5a87a"))
+      (uuid "781138d1-489f-5bfa-b886-d56da319124c"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R50")
+          (reference "R59")
           (unit 1)))))
   (wire
     (pts
@@ -5641,7 +5758,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "83dc9cee-3b62-5fbb-a6e2-fde09ea877cb"))
+    (uuid "7ee3a593-e04f-50be-aec7-7cf57e86f5ea"))
   (symbol
     (lib_id "power:+BATT")
     (at 180.34 179.07 0)
@@ -5684,7 +5801,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "cccfa15e-8c0e-502f-8745-bbe4098e2670"))
+    (uuid "291811e7-8d4c-5dfb-a718-9246bb54bef8"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
     (at 180.34 196.85 270)
@@ -5693,7 +5810,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "7f569f2f-c9aa-5341-af39-2eaee879cc61")
+    (uuid "42dc1d44-f619-5a73-9693-576ab4c5697f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 180.34 196.85 0)
       (effects
@@ -5706,8 +5823,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "7670d244-3887-5932-81e2-556ff20be84d")
-    (property "Reference" "R51"
+    (uuid "80b8ad97-47bf-50ce-bd3d-001c70c97a9c")
+    (property "Reference" "R60"
       (at 184.15 237.49 0)
       (effects
         (font
@@ -5730,13 +5847,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "2fe9281e-6353-5f12-84d2-f7390cb66f9a"))
+      (uuid "11123c51-2002-56b4-97e8-6eb2858ef0c0"))
     (pin "2"
-      (uuid "90a752f8-30cc-531b-ac54-4c0d100495a9"))
+      (uuid "de7fbe56-5290-5557-ae0c-23b48c87099c"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R51")
+          (reference "R60")
           (unit 1)))))
   (wire
     (pts
@@ -5745,7 +5862,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "43e2195c-9bf6-55a9-b283-66d3e8743e01"))
+    (uuid "d403cb45-afbf-5ff0-87be-f4090c0b3314"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
     (at 180.34 229.87 90)
@@ -5754,7 +5871,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "8292ff12-f73b-5237-971f-f136d6368db6")
+    (uuid "c644a988-97e8-56ee-9d8d-a8544beba613")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 180.34 229.87 0)
       (effects
@@ -5767,7 +5884,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "526731bb-252c-5b15-ab55-244a7a882605"))
+    (uuid "395b2aa3-a039-5256-ac2c-7731a80af61f"))
   (symbol
     (lib_id "power:GND")
     (at 180.34 247.65 0)
@@ -5810,8 +5927,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "39c03676-da3c-52c8-a8f5-202ec273f2a1")
-    (property "Reference" "C51"
+    (uuid "4d5c2fda-f3be-5c2a-98f6-7796750e1149")
+    (property "Reference" "C54"
       (at 207.01 196.85 0)
       (effects
         (font
@@ -5834,13 +5951,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "3bcaa602-d906-5135-8691-839b56b593d8"))
+      (uuid "a834e4b5-0f2c-59d2-8288-7a2a00fc2b86"))
     (pin "2"
-      (uuid "0dd87d86-9b66-5071-aba2-eb199ec7654e"))
+      (uuid "3c99c15a-e8ff-57f8-afac-21dd7cf2f1fe"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C51")
+          (reference "C54")
           (unit 1)))))
   (wire
     (pts
@@ -5849,7 +5966,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "54ef1ef1-60a9-5c29-93e9-b89a14a895b3"))
+    (uuid "20fb5fd5-9842-568a-ad46-c555537b20d2"))
   (global_label "VBUS_SENSE"
     (shape bidirectional)
     (at 203.2 189.23 90)
@@ -5858,7 +5975,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "f646c661-c9b9-51a8-aec1-c010bb0c47b1")
+    (uuid "159fcb0c-c6f6-5061-94c8-014add9bc565")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 203.2 189.23 0)
       (effects
@@ -5871,7 +5988,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "80f9505f-31c0-5f42-89f2-9181f0aa2367"))
+    (uuid "1f8d18ea-bb44-5642-a32c-52582cc9d40c"))
   (symbol
     (lib_id "power:GND")
     (at 203.2 207.01 0)
@@ -5914,8 +6031,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3d4b07ed-e135-5f3f-bfd2-8e321d117f3b")
-    (property "Reference" "R52"
+    (uuid "4e047254-8c65-53d4-bf7b-4cf7062946f9")
+    (property "Reference" "R61"
       (at 232.41 189.23 0)
       (effects
         (font
@@ -5938,13 +6055,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "951ab113-f3a9-57c8-aba2-edc17e345395"))
+      (uuid "01eaa8b5-79ca-5c02-8570-1079f82044bd"))
     (pin "2"
-      (uuid "5c7448b3-0994-5810-bdd2-d45d892507f9"))
+      (uuid "9f74c09c-5948-502d-9ebd-1b7291358002"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R52")
+          (reference "R61")
           (unit 1)))))
   (wire
     (pts
@@ -5953,7 +6070,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "70cfa9fe-ee10-511e-8f54-277c68bb724c"))
+    (uuid "146c99e6-b6b7-5fb1-ae75-d9c497c88d5d"))
   (global_label "SW_A"
     (shape bidirectional)
     (at 228.6 181.61 90)
@@ -5962,7 +6079,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "9db348d9-9b08-54d6-94d5-4f101bcaf964")
+    (uuid "10509ac2-eec4-5a65-bbc4-732653183974")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 228.6 181.61 0)
       (effects
@@ -5975,7 +6092,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "acd08ee5-08e3-5caf-a5bf-1e6e3f95eaa8"))
+    (uuid "4347f18a-c4a0-54c0-823f-fc2d933f319e"))
   (global_label "VA_SENSE"
     (shape bidirectional)
     (at 228.6 199.39 270)
@@ -5984,7 +6101,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "26f0ae18-2d4e-581b-b046-4da6c1798758")
+    (uuid "27187ef8-d2af-5e9c-826c-641145c1afff")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 228.6 199.39 0)
       (effects
@@ -5997,8 +6114,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "48f16692-3c6b-5361-a9a9-35687b09be40")
-    (property "Reference" "R53"
+    (uuid "00f45456-45da-5dda-b319-693d1edf27c1")
+    (property "Reference" "R62"
       (at 232.41 237.49 0)
       (effects
         (font
@@ -6021,13 +6138,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "7cdf4bd9-e49e-5138-93ce-4c5ebef4d7a5"))
+      (uuid "536e478a-a59a-5961-8d6c-dc2d0cbd6e38"))
     (pin "2"
-      (uuid "85ec7ef0-d966-5299-8831-86992d6cc900"))
+      (uuid "4601c010-30db-5707-8903-340befaab17e"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R53")
+          (reference "R62")
           (unit 1)))))
   (wire
     (pts
@@ -6036,7 +6153,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e5d11693-09af-577c-b97a-83c4535eebe3"))
+    (uuid "36dfc369-c5c0-5e71-8fa6-25aaa413803a"))
   (global_label "VA_SENSE"
     (shape bidirectional)
     (at 228.6 229.87 90)
@@ -6045,7 +6162,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "3d34867d-cc6a-596e-8c52-858026a20203")
+    (uuid "628de85f-fa35-5c16-8ea0-029cccd89c6e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 228.6 229.87 0)
       (effects
@@ -6058,7 +6175,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "6493be58-a76e-5a82-987d-ac966d198b53"))
+    (uuid "200d7f1f-c75a-5732-a6ca-a7f02eb54e97"))
   (symbol
     (lib_id "power:GND")
     (at 228.6 247.65 0)
@@ -6101,8 +6218,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "66b40b5b-7289-5212-9e7c-fa61036cae8b")
-    (property "Reference" "C52"
+    (uuid "b0061ff5-b21f-59f9-bee3-aa465c8ec234")
+    (property "Reference" "C55"
       (at 232.41 278.13 0)
       (effects
         (font
@@ -6125,13 +6242,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "6298b7d7-78d3-5196-ba95-31f153776300"))
+      (uuid "7485552f-efa8-5601-ba69-671b2e962544"))
     (pin "2"
-      (uuid "860f3cbc-a321-5260-9ce0-d3a72e5a11e4"))
+      (uuid "39cb5aac-c32f-5d8c-b4d0-dda7b3db1c0a"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C52")
+          (reference "C55")
           (unit 1)))))
   (wire
     (pts
@@ -6140,7 +6257,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b13aa48e-2f2a-52ef-a6a8-44c61e1b2b55"))
+    (uuid "dd43ce13-e790-5607-a77a-8a0757c1d30a"))
   (global_label "VA_SENSE"
     (shape bidirectional)
     (at 228.6 270.51 90)
@@ -6149,7 +6266,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "1e1d5640-e810-5f3c-bfa8-da420b54de98")
+    (uuid "1eafee27-1a21-590d-8df9-0ce1b40196f1")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 228.6 270.51 0)
       (effects
@@ -6162,7 +6279,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "78e96d26-d8f1-516f-8d96-a3b06ef027c9"))
+    (uuid "c24a76d2-5f6e-5c64-af3d-77830b37a362"))
   (symbol
     (lib_id "power:GND")
     (at 228.6 288.29 0)
@@ -6205,8 +6322,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "871c996b-7946-52a6-b727-1d0656aca262")
-    (property "Reference" "R54"
+    (uuid "c57ddcba-92a5-5a8c-b987-8f2b989e77e6")
+    (property "Reference" "R63"
       (at 262.89 189.23 0)
       (effects
         (font
@@ -6229,13 +6346,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "269b82b8-b6c2-571a-bdbb-e55044630354"))
+      (uuid "7b661732-2556-5fbe-9f4a-4db51d10f484"))
     (pin "2"
-      (uuid "ae3b161c-8965-52d1-9be9-e4c8536aca31"))
+      (uuid "7b8633e9-1c87-5dc5-a343-381bba852cfd"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R54")
+          (reference "R63")
           (unit 1)))))
   (wire
     (pts
@@ -6244,7 +6361,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "f209dfbc-15a0-5460-b587-b9443686d038"))
+    (uuid "07e7a3b0-246c-5764-b068-eda15d3e7a0f"))
   (global_label "SW_B"
     (shape bidirectional)
     (at 259.08 181.61 90)
@@ -6253,7 +6370,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "f1ea73f3-ff61-5726-93a8-2351fc74d328")
+    (uuid "10744a44-ee85-5101-9250-6790787fa79e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 259.08 181.61 0)
       (effects
@@ -6266,7 +6383,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "e636dd54-2e6d-55c4-83dd-266372c08f1f"))
+    (uuid "84b3c4ff-aaf0-52e7-a329-8edb2dd23982"))
   (global_label "VB_SENSE"
     (shape bidirectional)
     (at 259.08 199.39 270)
@@ -6275,7 +6392,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "a60f6d1f-7dff-5d00-a061-6183aff3ee1a")
+    (uuid "24de2539-c44f-5495-a1fd-0fe4d5f4b43c")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 259.08 199.39 0)
       (effects
@@ -6288,8 +6405,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "c8a99ea8-a108-565a-bb16-4dd26ac72a90")
-    (property "Reference" "R55"
+    (uuid "2cc63f08-1a81-5837-8a52-35319f1974b7")
+    (property "Reference" "R64"
       (at 262.89 237.49 0)
       (effects
         (font
@@ -6312,13 +6429,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "1b6aa76d-8431-5225-b1bf-1db69a270552"))
+      (uuid "6353d163-aaa7-5444-b24d-47e65af796a8"))
     (pin "2"
-      (uuid "4f6ddc12-d07e-5a58-892f-83bf17497c6b"))
+      (uuid "7f887bed-f33a-50f5-8607-d484e945b51c"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R55")
+          (reference "R64")
           (unit 1)))))
   (wire
     (pts
@@ -6327,7 +6444,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "261b14c5-023b-53ea-b18a-2c1e7067d771"))
+    (uuid "da7a8b74-8377-5f7e-a53e-3e274b8ca81a"))
   (global_label "VB_SENSE"
     (shape bidirectional)
     (at 259.08 229.87 90)
@@ -6336,7 +6453,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "f047890f-b359-5b40-a04f-a654bf357ee0")
+    (uuid "665f288e-bd3b-54e3-b26f-a318cc107fcd")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 259.08 229.87 0)
       (effects
@@ -6349,7 +6466,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "664691fd-cae2-5aad-b1f5-4bfe16bcc279"))
+    (uuid "60dd1414-ff5f-594d-a12a-dfdbe5073e7a"))
   (symbol
     (lib_id "power:GND")
     (at 259.08 247.65 0)
@@ -6392,8 +6509,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "3f5990e5-99ca-5d84-87ef-a966f66c130b")
-    (property "Reference" "C53"
+    (uuid "b3a668be-dcf0-5ea0-a677-55cbfc1f35d7")
+    (property "Reference" "C56"
       (at 262.89 278.13 0)
       (effects
         (font
@@ -6416,13 +6533,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "10ceb2f0-fc56-5690-871d-069b79fb042c"))
+      (uuid "8956c187-a81c-5710-8d70-05c9f4c53177"))
     (pin "2"
-      (uuid "d3d9deb3-70a7-56a3-9d6f-c5c63ac0f42e"))
+      (uuid "bcee1996-8ac3-5502-8340-6f800dc97068"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C53")
+          (reference "C56")
           (unit 1)))))
   (wire
     (pts
@@ -6431,7 +6548,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "d07f3fee-28ba-521c-b126-b34b044e38fe"))
+    (uuid "14711a03-0be9-5894-a1d4-e47c60ee7d13"))
   (global_label "VB_SENSE"
     (shape bidirectional)
     (at 259.08 270.51 90)
@@ -6440,7 +6557,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "881a0ad1-a2a2-52b4-832e-09375bb1ddc5")
+    (uuid "5ebc46ea-b24e-5f82-bbc8-b86ae80732bb")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 259.08 270.51 0)
       (effects
@@ -6453,7 +6570,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "2b5143fc-5a58-506c-8500-efda74f10a35"))
+    (uuid "b4329d97-5093-54c9-9fda-c838892f27f7"))
   (symbol
     (lib_id "power:GND")
     (at 259.08 288.29 0)
@@ -6496,8 +6613,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "4ae56df9-a52b-59d9-9f51-8b0c78a10dd4")
-    (property "Reference" "R56"
+    (uuid "f5a25095-b5c4-5445-82f7-dbe55d169b5e")
+    (property "Reference" "R65"
       (at 293.37 189.23 0)
       (effects
         (font
@@ -6520,13 +6637,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "fa27be14-dd94-566a-af1a-5c6bbca2bb24"))
+      (uuid "3e6d7501-c5d5-5262-910c-f6595efd97fc"))
     (pin "2"
-      (uuid "46b18572-fccb-5c8b-a341-4ef7681ac615"))
+      (uuid "7104c432-06a2-538b-8880-a383db600545"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R56")
+          (reference "R65")
           (unit 1)))))
   (wire
     (pts
@@ -6535,7 +6652,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b5dfd6ab-65e8-572e-b007-3c0fae11a848"))
+    (uuid "3f2a5a8e-0097-5530-b2ea-ecd0b5e3b28b"))
   (global_label "SW_C"
     (shape bidirectional)
     (at 289.56 181.61 90)
@@ -6544,7 +6661,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "7d1ea690-40e2-5d24-938d-b6c1b14c1428")
+    (uuid "f9028924-eb2d-558f-a45b-cb05fdd8781d")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 289.56 181.61 0)
       (effects
@@ -6557,7 +6674,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "5370770d-6b7d-5299-ac05-e8492b3cee12"))
+    (uuid "3a81c1b3-e148-5741-919f-4d9a2b4c0b12"))
   (global_label "VC_SENSE"
     (shape bidirectional)
     (at 289.56 199.39 270)
@@ -6566,7 +6683,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "9e7ec878-3844-5f47-8615-86a2cbab54b7")
+    (uuid "11d90df2-247a-52f3-9ed2-9f7ce45ebb79")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 289.56 199.39 0)
       (effects
@@ -6579,8 +6696,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "acc0d93d-ca77-5e84-9115-b6640480f4b4")
-    (property "Reference" "R57"
+    (uuid "933dc0b7-9d58-532f-8ef5-0e8ac2c0e659")
+    (property "Reference" "R66"
       (at 293.37 237.49 0)
       (effects
         (font
@@ -6603,13 +6720,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "e7f5225b-9d19-5288-99a2-82a080572c1e"))
+      (uuid "c5c691e5-fe55-5ede-9e25-63083bc0b758"))
     (pin "2"
-      (uuid "13e46db7-4088-54cb-9432-0af8c4f77d9a"))
+      (uuid "50fa1638-08f6-5c3b-806c-207664596e08"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R57")
+          (reference "R66")
           (unit 1)))))
   (wire
     (pts
@@ -6618,7 +6735,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "46def581-e70f-5d54-8d0c-92bb19578885"))
+    (uuid "b34d478f-bbed-502c-8c1e-e9481e492da7"))
   (global_label "VC_SENSE"
     (shape bidirectional)
     (at 289.56 229.87 90)
@@ -6627,7 +6744,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "30d15be0-d968-5030-9342-dd198564eaa0")
+    (uuid "02203850-c758-5d92-a1d9-f4d4725f4d15")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 289.56 229.87 0)
       (effects
@@ -6640,7 +6757,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b2c89310-5c32-5114-8d94-3e96c1d9c27c"))
+    (uuid "dcabfad6-a5be-56a8-a49c-765d5da4fe9f"))
   (symbol
     (lib_id "power:GND")
     (at 289.56 247.65 0)
@@ -6683,8 +6800,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "4d5c2fda-f3be-5c2a-98f6-7796750e1149")
-    (property "Reference" "C54"
+    (uuid "5cb62244-8928-5c99-b616-e2fbd145890b")
+    (property "Reference" "C57"
       (at 293.37 278.13 0)
       (effects
         (font
@@ -6707,13 +6824,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "a834e4b5-0f2c-59d2-8288-7a2a00fc2b86"))
+      (uuid "50deb7b5-87a3-5287-91b6-61c13c4bfe07"))
     (pin "2"
-      (uuid "3c99c15a-e8ff-57f8-afac-21dd7cf2f1fe"))
+      (uuid "ce667cd6-b65f-504c-ab82-b05620677e3d"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C54")
+          (reference "C57")
           (unit 1)))))
   (wire
     (pts
@@ -6722,7 +6839,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "20fb5fd5-9842-568a-ad46-c555537b20d2"))
+    (uuid "9a83557a-8549-597e-b263-8455af82270d"))
   (global_label "VC_SENSE"
     (shape bidirectional)
     (at 289.56 270.51 90)
@@ -6731,7 +6848,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid "159fcb0c-c6f6-5061-94c8-014add9bc565")
+    (uuid "6dcb3969-4ea5-5528-b7c5-375f3b929037")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 289.56 270.51 0)
       (effects
@@ -6744,7 +6861,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "1f8d18ea-bb44-5642-a32c-52582cc9d40c"))
+    (uuid "f512e263-e8ce-5338-bda4-e217300bedb9"))
   (symbol
     (lib_id "power:GND")
     (at 289.56 288.29 0)
@@ -6787,8 +6904,8 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "aac0d024-7bfb-5c40-9387-f6fff1dc8f14")
-    (property "Reference" "R58"
+    (uuid "41f2d0a7-5393-53e7-9010-6444e00dd104")
+    (property "Reference" "R67"
       (at 318.77 186.69 0)
       (effects
         (font
@@ -6811,13 +6928,13 @@
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "8980819c-7f28-543e-b8a5-15cfece00e55"))
+      (uuid "99f41d32-8fd8-5005-a1f2-61f9ca806891"))
     (pin "2"
-      (uuid "fcd2dfec-ace8-5b3b-8cac-4991ee9700c8"))
+      (uuid "1ae2f9a2-651c-57c9-844e-391651844581"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "R58")
+          (reference "R67")
           (unit 1)))))
   (wire
     (pts
@@ -6826,7 +6943,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "f9076c20-c685-5d36-9f67-41b82d7505a9"))
+    (uuid "e433e182-ab25-5fea-aeb7-fba2d51acbd9"))
   (symbol
     (lib_id "power:+3.3VA")
     (at 314.96 179.07 0)
@@ -6869,7 +6986,7 @@
     (stroke
       (width 0)
       (type default))
-    (uuid "b39792c7-3a4f-52b2-a6a3-a5e966f3a8e2"))
+    (uuid "d7ed698f-754a-5d31-bf12-fe7fcd2874e4"))
   (global_label "TEMP_FET"
     (shape bidirectional)
     (at 314.96 196.85 270)
@@ -6878,7 +6995,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid "728fd7ae-1933-51a7-ac1d-acd7f891dda3")
+    (uuid "e6e04ea0-b59c-5d10-ac34-5e2122f2f40e")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
       (at 314.96 196.85 0)
       (effects
@@ -6890,7 +7007,7 @@
     (unit 1)
     (in_bom yes)
     (on_board yes)
-    (dnp no)
+    (dnp yes)
     (uuid "cdd70e44-09a4-5c19-bbab-1c6a45ba81d6")
     (property "Reference" "TH1"
       (at 318.77 234.95 0)
@@ -6914,7 +7031,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "MOSFET sırasının yanına; 10k B3950 0805"
+    (property "Note" "Yedek: kart üstü NTC (bara sıcaklığını geç görür). Varsayılan kablolu bara NTC'si"
       (at 314.96 236.22 0)
       (effects
         (font
@@ -6994,99 +7111,107 @@
           (reference "#PWR4038")
           (unit 1)))))
   (symbol
-    (lib_id "Device:C")
-    (at 314.96 279.4 0)
+    (lib_id "Connector_Generic:Conn_01x02")
+    (at 337.82 259.08 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "b0061ff5-b21f-59f9-bee3-aa465c8ec234")
-    (property "Reference" "C55"
-      (at 318.77 278.13 0)
+    (uuid "b0ee809c-b6b4-5aec-9c69-9df83e1762bc")
+    (property "Reference" "J6"
+      (at 337.82 256.54 0)
       (effects
         (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "100nF"
-      (at 318.77 280.67 0)
+          (size 1.27 1.27))))
+    (property "Value" "NTC BAR"
+      (at 337.82 264.16 0)
       (effects
         (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 314.96 279.4 0)
+          (size 1.27 1.27))))
+    (property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-02A_1x02_P2.54mm_Vertical"
+      (at 337.82 259.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 314.96 279.4 0)
+      (at 337.82 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "2 pin 2.54 mm tunik erkek, dik"
+      (at 337.82 259.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Note" "10k B3950 vidalı (M3 halka) NTC, bir MOSFET vidasının altına. Takılı değilse firmware sürmez (sensör açık hatası)"
+      (at 337.82 259.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "7485552f-efa8-5601-ba69-671b2e962544"))
+      (uuid "b59d442a-2c78-5b2f-8e99-01c7c1d3807c"))
     (pin "2"
-      (uuid "39cb5aac-c32f-5d8c-b4d0-dda7b3db1c0a"))
+      (uuid "ad161874-120a-5a61-a082-fe9b5c263f8d"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
-          (reference "C55")
+          (reference "J6")
           (unit 1)))))
   (wire
     (pts
-      (xy 314.96 275.59)
-      (xy 314.96 270.51))
+      (xy 332.74 259.08)
+      (xy 327.66 259.08))
     (stroke
       (width 0)
       (type default))
-    (uuid "dd43ce13-e790-5607-a77a-8a0757c1d30a"))
+    (uuid "229ad034-5649-596e-8de1-6234761b8de6"))
   (global_label "TEMP_FET"
     (shape bidirectional)
-    (at 314.96 270.51 90)
+    (at 327.66 259.08 180)
     (fields_autoplaced)
     (effects
       (font
         (size 1.27 1.27))
-      (justify left))
-    (uuid "1eafee27-1a21-590d-8df9-0ce1b40196f1")
+      (justify right))
+    (uuid "1f3b54ec-e68c-5a21-83a3-b60cab5219e8")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 314.96 270.51 0)
+      (at 327.66 259.08 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (wire
     (pts
-      (xy 314.96 283.21)
-      (xy 314.96 288.29))
+      (xy 332.74 261.62)
+      (xy 327.66 261.62))
     (stroke
       (width 0)
       (type default))
-    (uuid "c24a76d2-5f6e-5c64-af3d-77830b37a362"))
+    (uuid "a6140ceb-b2ea-58ec-9530-0dcbc66432e1"))
   (symbol
     (lib_id "power:GND")
-    (at 314.96 288.29 0)
+    (at 327.66 261.62 270)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "71198c57-2f1a-5245-90b1-bcf481e022f4")
     (property "Reference" "#PWR4039"
-      (at 314.96 288.29 0)
+      (at 327.66 261.62 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 314.96 293.37 0)
+      (at 324.66 261.62 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 314.96 288.29 0)
+      (at 327.66 261.62 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 314.96 288.29 0)
+      (at 327.66 261.62 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7096,4 +7221,108 @@
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
           (reference "#PWR4039")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 347.98 193.04 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9f6d2403-680c-563c-984b-9245941a8469")
+    (property "Reference" "C58"
+      (at 351.79 191.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF"
+      (at 351.79 194.31 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 347.98 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 347.98 193.04 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3642c64d-683b-5693-91d1-551b93e689f4"))
+    (pin "2"
+      (uuid "2134f35a-118c-58b3-9274-2b49fd9f88ec"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
+          (reference "C58")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 347.98 189.23)
+      (xy 347.98 184.15))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "829316f5-5bf0-59ec-85dd-1f0ca7cf67b7"))
+  (global_label "TEMP_FET"
+    (shape bidirectional)
+    (at 347.98 184.15 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "0cbac5d8-e182-55a5-84d5-0bdc57b4b0ba")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 347.98 184.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide)))
+  (wire
+    (pts
+      (xy 347.98 196.85)
+      (xy 347.98 201.93))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "42efcc4d-9ff0-56c5-949f-31b48b7e2b36"))
+  (symbol
+    (lib_id "power:GND")
+    (at 347.98 201.93 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "950f80b5-f55b-5ad5-b190-b634f7159f82")
+    (property "Reference" "#PWR4040"
+      (at 347.98 201.93 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 347.98 207.01 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 347.98 201.93 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 347.98 201.93 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2c17eeea-2d5f-5b93-8921-b17913c18815"))
+    (instances
+      (project "sem-g4-driver"
+        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/ed93f4d1-6e0a-5854-9170-a86c34f5ed3e"
+          (reference "#PWR4040")
           (unit 1))))))

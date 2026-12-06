@@ -266,6 +266,10 @@
       },
       {
         "netclass": "HV",
+        "pattern": "GOFF_?H"
+      },
+      {
+        "netclass": "HV",
         "pattern": "SNB_*"
       },
       {

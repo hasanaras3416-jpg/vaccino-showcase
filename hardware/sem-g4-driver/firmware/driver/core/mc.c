@@ -84,6 +84,7 @@ void mc_init(void)
     mc.ki = MC_R_PHASE * wc;
     mc.state = SEM_ST_CALIB;
     mc.derate = 1.0f;
+    mc.i_lim = MC_I_MAX_DEFAULT;
     mc.temp_fet = mc.temp_mot = 25.0f;
 }
 
@@ -373,7 +374,7 @@ void mc_on_packet(const sem_packet_t *pkt, uint32_t now_ms)
         a.ok = 1;
         float v = (float)p.value;
         switch (p.id) {
-        case SEM_P_MAX_PHASE_CURRENT_mA: mc.i_max = clampf(v * 0.001f, 0, 60.0f); a.value = (int32_t)(mc.i_max * 1000); break;
+        case SEM_P_MAX_PHASE_CURRENT_mA: mc.i_max = clampf(v * 0.001f, 0, MC_I_PEAK); a.value = (int32_t)(mc.i_max * 1000); break;
         case SEM_P_MAX_REGEN_CURRENT_mA: mc.i_regen = clampf(v * 0.001f, 0, 30.0f); a.value = (int32_t)(mc.i_regen * 1000); break;
         case SEM_P_MAX_BUS_CURRENT_mA:   mc.ibus_max = clampf(v * 0.001f, 0, 30.0f); a.value = (int32_t)(mc.ibus_max * 1000); break;
         case SEM_P_RAMP_mA_PER_MS:       mc.ramp = clampf(v, 1.0f, 2000.0f); a.value = (int32_t)mc.ramp; break;
@@ -423,7 +424,7 @@ void mc_slow(uint32_t now_ms, const mc_slow_in_t *in)
     if (mc.state == SEM_ST_RUN && now_ms - mc.last_cmd_ms > SEM_COMM_TIMEOUT_MS)
         f |= SEM_F_COMM_TIMEOUT;
     /* stall: high torque, no rotation */
-    if (mc.state == SEM_ST_RUN && fabsf(mc.iq) > 0.8f * mc.i_max && fabsf(mc.rpm) < 10.0f) {
+    if (mc.state == SEM_ST_RUN && fabsf(mc.iq) > 0.75f * mc.i_lim && fabsf(mc.rpm) < 10.0f) {
         if (++mc.stall_ms > MC_STALL_MS)
             f |= SEM_F_STALL;
     } else {
@@ -446,6 +447,41 @@ void mc_slow(uint32_t now_ms, const mc_slow_in_t *in)
     if (d < 1.0f) mc.warnings |= SEM_W_DERATE_TEMP;
     if (dv < 1.0f) mc.warnings |= SEM_W_DERATE_VOLTAGE;
     mc.derate = fminf(d, dv);
+
+    /* ---- I2t boost limiter ----
+     * The FETs, the DC-link capacitors and the motor take MC_I_CONT continuously (with the fan).
+     * Above it the excess i^2 is integrated; MC_I_PEAK is allowed for MC_I2T_BOOST_S from cold, then
+     * the limit folds back linearly (over the last 20 % of the budget) to MC_I_CONT.  Below MC_I_CONT
+     * the budget refills.  Regen current counts as well: it heats the same parts. */
+    {
+        float imag = sqrtf(mc.id * mc.id + mc.iq * mc.iq);
+        const float budget = (MC_I_PEAK * MC_I_PEAK - MC_I_CONT * MC_I_CONT) * MC_I2T_BOOST_S;
+        mc.i2t = clampf(mc.i2t + (imag * imag - MC_I_CONT * MC_I_CONT) * 0.001f, 0, budget);
+        float frac = mc.i2t / budget;
+        float lim = frac < 0.8f ? MC_I_PEAK : MC_I_CONT + (MC_I_PEAK - MC_I_CONT) * (1.0f - frac) / 0.2f;
+        int fet_sensor = mc.temp_fet > MC_T_SENSOR_OPEN;
+        if (!fet_sensor) {
+            lim = fminf(lim, MC_I_SENSOR_OPEN);      /* bar NTC unplugged: no thermal protection left */
+            mc.warnings |= SEM_W_DERATE_TEMP;
+        }
+        mc.i_lim = fminf(mc.i_max, lim);
+        if (mc.i_lim < mc.i_max) mc.warnings |= SEM_W_CURRENT_LIMIT;
+
+        /* ---- heat-sink fan: thermostat with hysteresis + early start on high current ---- */
+        mc.i_avg += (imag - mc.i_avg) * 0.001f;       /* 1 s time constant */
+        int want = !fet_sensor || mc.temp_fet > MC_FAN_ON_C || mc.i_avg > MC_FAN_ON_A ||
+                   (mc.faults & SEM_F_OVERTEMP_FET);
+        int may_stop = fet_sensor && mc.temp_fet < MC_FAN_OFF_C && mc.i_avg < 0.7f * MC_FAN_ON_A &&
+                       now_ms - mc.fan_on_ms > MC_FAN_HOLD_MS;
+        if (want && !mc.fan) {
+            mc.fan = 1;
+            mc.fan_on_ms = now_ms;
+        } else if (want) {
+            mc.fan_on_ms = now_ms;                     /* keep the hold timer running while needed */
+        } else if (mc.fan && may_stop) {
+            mc.fan = 0;
+        }
+    }
 
     /* ---- state machine ---- */
     if (mc.state == SEM_ST_CALIB)
@@ -479,12 +515,12 @@ void mc_slow(uint32_t now_ms, const mc_slow_in_t *in)
             target = (float)mc.setpoint * 0.001f * mc.i_max;
         } else if (mc.mode == SEM_MODE_SPEED) {
             float err = (float)mc.setpoint - mc.rpm;
-            mc.spd_int = clampf(mc.spd_int + mc.spd_ki * err * 0.001f, -mc.i_regen, mc.i_max);
+            mc.spd_int = clampf(mc.spd_int + mc.spd_ki * err * 0.001f, -mc.i_regen, mc.i_lim);
             target = mc.spd_kp * err + mc.spd_int;
         }
         if (target < 0 && !(mc.flags & SEM_DRV_FLAG_REGEN))
             target = 0;
-        target = clampf(target, -mc.i_regen, mc.i_max);
+        target = clampf(target, -fminf(mc.i_regen, mc.i_lim), mc.i_lim);
         /* speed limit */
         if (fabsf(mc.rpm) > mc.rpm_max && target * mc.rpm > 0)
             target *= clampf(1.0f - (fabsf(mc.rpm) - mc.rpm_max) / 200.0f, 0, 1);

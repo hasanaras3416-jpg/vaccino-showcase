@@ -1,13 +1,13 @@
-* SEM-G4 DC link under worst-case continuous load: 30 A RMS phase current (42 A peak), 20 kHz SVPWM.
-* rev 0.3: battery 13S (50.4 V, 0.12 ohm, 1 uH cable) -> 4x 220 uF / 100 V general-purpose electrolytic
-* (Lescon 13x21 mm, assumed ESR 0.12 ohm each) -> PCB -> 6x 1 uF / 100 V 1206 X7R -> TO-220 bridge
+* SEM-G4 DC link, 20 kHz SVPWM, phase current set by run_spice.py.
+* rev 0.3.1: battery 13S (50.4 V, 0.12 ohm, 1 uH cable) -> 4x 470 uF / 100 V 105 C electrolytic
+* (16x31.5 mm, ESR 0.10 ohm each at 20 kHz assumed) -> PCB -> 6x 1 uF / 100 V 1206 X7R -> TO-220 bridge
 .param fe=200 vamp=25 phi=0 emf=20
 VBAT batt 0 50.4
 RB batt b1 0.12
 LB b1 bus_e 1u
-* electrolytic bank: 4 x (220 uF, 120 mOhm, 15 nH)
-CE bus_e e1 880u IC=50
-RE e1 e2 0.030
+* electrolytic bank: 4 x (470 uF, 100 mOhm, 15 nH)
+CE bus_e e1 1880u IC=50
+RE e1 e2 0.025
 LE e2 0 3.75n
 * 2-layer PCB, +BATT fingers between bank and bridge
 LP bus_e bus_m 20n
