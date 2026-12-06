@@ -73,7 +73,10 @@ FIXED = {  # group -> list of (x, y, rot) in component order
     # dirençleri yan yana durur, Kelvin hattı şöntten buraya çift (diferansiyel) olarak gelir
     # (pair_route.py); 1 nF fark kondansatörü iki direncin hemen altında, oradan yükseltece yine çift.
     "isA": None, "isB": None, "isC": None,
-    "amp": [(48.0, 70.5, 0), (68.0, 70.5, 0)],
+    # U7 (faz A+B) iki hücrenin arasında, U8 (faz C + VREF tamponu) C hücresinin altında; ayırma
+    # kondansatörleri ve VREF bölücüsü kendi yükseltecinin yanında
+    "amp": [(57.0, 70.5, 0), (95.0, 70.5, 0), (57.0, 76.2, 0), (98.2, 76.2, 0),
+            (91.8, 76.2, 0), (95.0, 76.2, 0), (101.4, 76.2, 0)],
     # crystal right next to PH0/PH1 (pins 12/13, left side of the LQFP-100), load caps beside it
     "clk": [(105.0, 70.0, 90), (105.0, 64.6, 0), (105.0, 75.4, 0)],
     "swd": [(102.0, 96.0, 90)],
@@ -90,10 +93,12 @@ REGIONS = {
     "b5":    (9, 82, 27, 17),
     "ldo":   (37, 86, 17, 13),
     "tp":    (39, 79.5, 16, 6),
-    "isA":   (39, 57, 12, 9), "isB": (52, 57, 12, 9), "isC": (65, 57, 12, 9),
+    # her fazın filtre hücresi kendi şöntünün (NT1/NT3/NT5, x = 41 / 67 / 93) tam altında: Kelvin
+    # çifti kısa ve dik iner, MCU ile sürücüler arasındaki sinyal koridorunu kesmez
+    "isA":   (39, 57, 12, 9), "isB": (65.5, 57, 12, 9), "isC": (91.5, 57, 12, 9),
     "amp":   (53, 67, 10, 10),
     "ocp":   (56, 79, 23, 20),
-    "vbus":  (79, 57, 8, 10), "vA": (79, 68, 8, 10), "vB": (88, 57, 8, 10), "vC": (88, 68, 8, 10),
+    "vbus":  (52, 57, 8, 10), "vA": (79, 68, 8, 10), "vB": (79, 57, 8, 10), "vC": (69, 68, 8, 10),
     "ntc":   (99, 9, 11, 13),
     "fan":   (99, 23, 11, 15),
     "dec":   (108, 80, 24, 7), "deca": (104, 51, 14, 7),

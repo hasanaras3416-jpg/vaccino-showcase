@@ -374,6 +374,22 @@ def side(pt, a, bpt):
     return (dx * (pt[1] - a[1]) - dy * (pt[0] - a[0])) < 0
 
 
+def snap_ends(cpts, a, z, tol=0.35):
+    """Move the first / last centre-line corner onto the exact end points a / z when the grid
+    search left them a little off (so the two lines split symmetrically to their pads / vias)."""
+    if math.dist(cpts[0], a) <= tol:
+        cpts[0] = a
+    if math.dist(cpts[-1], z) <= tol:
+        cpts[-1] = z
+    return cpts
+
+
+def pside(p0, p1, vp, vn):
+    """True if, travelling p0 -> p1, the P end vp lies 'left' of the N end vn (same convention as side())."""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    return dx * (vp[1] - vn[1]) - dy * (vp[0] - vn[0]) < 0
+
+
 def trunk(b, own, a, z, layers=(pcbnew.F_Cu, pcbnew.B_Cu)):
     """Centre line from a to z (mm) for a pair of `own` nets.  Returns (layer, [cells]) or None."""
     grid = Grid(b)
@@ -444,18 +460,22 @@ def route_is(b, ph, c, amp_pins):
         cc = pos(c["C"])
         sd = unit(cc[0] - (rc[0][0] + rc[1][0]) / 2, cc[1] - (rc[0][1] + rc[1][1]) / 2)
         a = ((cp[0] + cn[0]) / 2 + 1.3 * sd[0], (cp[1] + cn[1]) / 2 + 1.3 * sd[1])
-        return cp, cn, a
+        return cp, cn, a, sd
     ap, an = pos(pp), pos(pn)
     ac = pos(pp.GetParent())
-    dd = unit((ap[0] + an[0]) / 2 - ac[0], (ap[1] + an[1]) / 2 - ac[1])
+    # outward normal of the pad row (not the direction from the package centre, which is skewed
+    # for pins that are not in the middle of the row)
+    dd = unit(-(ap[1] - an[1]), ap[0] - an[0])
+    if dd[0] * ((ap[0] + an[0]) / 2 - ac[0]) + dd[1] * ((ap[1] + an[1]) / 2 - ac[1]) < 0:
+        dd = (-dd[0], -dd[1])
     z = ((ap[0] + an[0]) / 2 + 2.0 * dd[0], (ap[1] + an[1]) / 2 + 2.0 * dd[1])
-    cp, cn, a = ends()
+    cp, cn, a, sd = ends()
     # P/N order: decide on the straight line a->z, make the cap side agree with the amp side
     if side(cp, a, z) != side(ap, z, (2 * z[0] - a[0], 2 * z[1] - a[1])):
         p1, p2 = c["RP"].GetPosition(), c["RN"].GetPosition()
         c["RP"].SetPosition(p2); c["RN"].SetPosition(p1)
         c["C"].SetOrientationDegrees((c["C"].GetOrientationDegrees() + 180) % 360)
-        cp, cn, a = ends()
+        cp, cn, a, sd = ends()
     r = trunk(b, {P, N}, a, z, layers=(pcbnew.F_Cu,))
     if not r:
         print("pair_route: %s/%s: gövde yolu bulunamadı" % (P, N))
@@ -464,9 +484,23 @@ def route_is(b, ph, c, amp_pins):
     cpts = [g.xy(*k) for k in corners(path)]
     if len(cpts) < 2:
         return None
-    p_left = side(cp, cpts[0], cpts[1])
-    if p_left != side(ap, cpts[-2], cpts[-1]):
-        print("pair_route: %s/%s: hatlar uçta çaprazlanıyor" % (P, N))
+    # leave the cap and arrive at the amp square to the pad row, so the lines split evenly
+    cmid, amid = ((cp[0] + cn[0]) / 2, (cp[1] + cn[1]) / 2), ((ap[0] + an[0]) / 2, (ap[1] + an[1]) / 2)
+    cpts = ([(cmid[0] + 0.7 * sd[0], cmid[1] + 0.7 * sd[1])] + snap_ends(cpts, a, z)
+            + [(amid[0] + 1.3 * dd[0], amid[1] + 1.3 * dd[1])])
+    p_left = pside(cpts[0], cpts[1], cp, cn)
+    if p_left != pside(cpts[-2], cpts[-1], ap, an):
+        # the real path turns the other way than the straight-line guess: swap the P/N resistors
+        # (and turn the cap) so the cap end agrees with the amp end.  The trunk start (midpoint of
+        # the cap pads) does not move, so the same centre line is kept.
+        p1, p2 = c["RP"].GetPosition(), c["RN"].GetPosition()
+        c["RP"].SetPosition(p2); c["RN"].SetPosition(p1)
+        c["C"].SetOrientationDegrees((c["C"].GetOrientationDegrees() + 180) % 360)
+        cp, cn, _, _ = ends()
+        p_left = pside(cpts[0], cpts[1], cp, cn)
+        if p_left != pside(cpts[-2], cpts[-1], ap, an):
+            print("pair_route: %s/%s: hatlar uçta çaprazlanıyor" % (P, N))
+            return None
     return draw_lines(b, P, N, cpts, p_left, tl, (cp, ap), (cn, an))
 
 
@@ -481,16 +515,20 @@ def route_sh(b, ph, c):
     oth = [mm(p.GetPosition().y) for f in (c["RP"], c["RN"]) for p in f.Pads() if short(p.GetNetname()).startswith("IS")]
     up = unit(0, (rp[1] + rn[1]) / 2 - sum(oth) / len(oth))          # away from the IS pads
     smid = ((sp[0] + sn[0]) / 2, (sp[1] + sn[1]) / 2)
-    dmid = ((rp[0] + rn[0]) / 2 + 1.7 * up[0], (rp[1] + rn[1]) / 2 + 1.7 * up[1])
-    # destination via sites: straight above each resistor pad
-    dvp, dvn = (rp[0] + 1.7 * up[0], rp[1] + 1.7 * up[1]), (rn[0] + 1.7 * up[0], rn[1] + 1.7 * up[1])
+    rmid = ((rp[0] + rn[0]) / 2, (rp[1] + rn[1]) / 2)
+    dmid = (rmid[0] + 2.6 * up[0], rmid[1] + 2.6 * up[1])
+    # destination: a centred via pair 2.6 mm above the resistors (across the arrival direction), then
+    # short F.Cu fan-outs to the pads; the trunk ends 0.6 mm before it, so both lines split evenly
+    dv = via_pair(b, own, dmid, (dmid[0] + up[0], dmid[1] + up[1]), rmax=1.5)
     sv = via_pair(b, own, (smid[0] + 1.2, smid[1]), dmid)
-    if not sv:
-        print("pair_route: %s/%s: şönt tarafında via çifti için yer yok" % (P, N))
+    if not sv or not dv:
+        print("pair_route: %s/%s: %s tarafında via çifti için yer yok" % (P, N, "şönt" if not sv else "direnç"))
         return None
+    dc, dl, dr = dv
+    dvp, dvn = (dl, dr) if math.dist(dl, rp) + math.dist(dr, rn) <= math.dist(dr, rp) + math.dist(dl, rn) else (dr, dl)
     sc, sl, sr = sv
-    a = (sc[0] + 0.6 * unit(dmid[0] - sc[0], dmid[1] - sc[1])[0], sc[1] + 0.6 * unit(dmid[0] - sc[0], dmid[1] - sc[1])[1])
-    zc = (dmid[0] - 0.9 * up[0], dmid[1] - 0.9 * up[1])            # trunk ends 0.9 mm before the vias
+    a = (sc[0] + 0.6 * unit(dc[0] - sc[0], dc[1] - sc[1])[0], sc[1] + 0.6 * unit(dc[0] - sc[0], dc[1] - sc[1])[1])
+    zc = (dc[0] + 0.6 * up[0], dc[1] + 0.6 * up[1])
     r = trunk(b, own, a, zc, layers=(pcbnew.B_Cu,))
     if not r:
         print("pair_route: %s/%s: gövde yolu bulunamadı" % (P, N))
@@ -499,9 +537,15 @@ def route_sh(b, ph, c):
     cpts = [g.xy(*k) for k in corners(path)]
     if len(cpts) < 2:
         return None
-    p_left = side(dvp, cpts[-2], cpts[-1])                       # fixed by the resistor order
+    cpts = snap_ends(cpts, a, zc)
+    # leave the source via pair and arrive at the destination pair square to the pair (0.5 mm straight)
+    us = unit(a[0] - sc[0], a[1] - sc[1])
+    a1, z1 = (a[0] + 0.5 * us[0], a[1] + 0.5 * us[1]), (zc[0] + 0.5 * up[0], zc[1] + 0.5 * up[1])
+    mid = cpts[1:-1]
+    cpts = [cpts[0], a1] + [q for q in mid if math.dist(q, a1) > 0.3 and math.dist(q, z1) > 0.3] + [z1, cpts[-1]]
+    p_left = pside(cpts[-2], cpts[-1], dvp, dvn)                 # fixed by the resistor order
     # source sites: the 'left' site goes to whichever line runs on the left of the trunk start
-    lside = side(sl, cpts[0], cpts[1])
+    lside = pside(cpts[0], cpts[1], sl, sr)
     svp, svn = (sl, sr) if lside == p_left else (sr, sl)
     for n, v in ((P, svp), (N, svn), (P, dvp), (N, dvn)):
         add_via(b, full_name(b, n), *v)
