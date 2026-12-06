@@ -87,9 +87,24 @@ Buton,SW1,1,RESET,SW_PUSH_6mm,,,Evet,,6x6 mm tact buton
 Lehim köprüsü,JP1,1,CAN TERM,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,Evet,,Hattın sonundaysa kapat
 Net tie (PCB içi),NT1 NT2 NT3 NT4 NT5 NT6,6,NetTie,NetTie-2_SMD_Pad0.5mm,,,Evet,,"Kelvin ölçüm, şönt pedinden"
 Test noktası,TP2,1,+12V,TestPoint_Pad_D1.5mm,,,Evet,,
+Test noktası,TP20,1,+3.3VA,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
 Test noktası,TP4,1,+3V3,TestPoint_Pad_D1.5mm,,,Evet,,
 Test noktası,TP3,1,+5V,TestPoint_Pad_D1.5mm,,,Evet,,
 Test noktası,TP1,1,+BATT,TestPoint_Pad_D1.5mm,,,Evet,,
-Test noktası,TP5,1,GND,TestPoint_Pad_D1.5mm,,,Evet,,
+Test noktası,TP12,1,ESTOP_OK,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP5 TP21 TP22,3,GND,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP6,1,ISA_OUT,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP7,1,ISB_OUT,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP8,1,ISC_OUT,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP10,1,OCP_N,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP14,1,PWMN_A,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP16,1,PWMN_B,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP18,1,PWMN_C,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP13,1,PWM_A,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP15,1,PWM_B,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP17,1,PWM_C,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP11,1,SD_HW,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP19,1,VBUS_SENSE,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
+Test noktası,TP9,1,VREF_IS,TestPoint_Pad_D1.5mm,,,Evet,,Hata ayıklama test noktası
 Montaj deliği,H1 H2 H3 H4,4,M3,MountingHole_3.2mm_M3,,,Evet,,
 Montaj deliği,H5 H6,2,M3 BAR,MountingHole_3.2mm_M3,,,Evet,,Alüminyum L soğutucu baranın karta vidalanması
