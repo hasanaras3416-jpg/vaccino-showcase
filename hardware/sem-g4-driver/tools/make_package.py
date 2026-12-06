@@ -16,8 +16,8 @@ import tempfile
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-NAME = "SEM-G4_Surucu_rev0.3"
-FOOTER = "SEM-G4 48 V / 1 kW motor sürücü · rev 0.3 · Vaccino Shell Eco-marathon"
+NAME = "SEM-G4_Surucu_rev0.3.1"
+FOOTER = "SEM-G4 48 V / 1 kW motor sürücü · rev 0.3.1 · Vaccino Shell Eco-marathon"
 
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
@@ -49,6 +49,7 @@ table.feedback { table-layout: fixed; }
 DOCS = [
     ("docs/YONETICI_OZETI.md", "01_Yonetim", "SEM-G4_Yonetici_Ozeti.pdf", "Yönetici Özeti"),
     ("docs/MUHENDIS_DEGERLENDIRME.md", "02_Muhendislik", "SEM-G4_Muhendis_Degerlendirme_Rehberi.pdf", "Mühendis Değerlendirme Rehberi"),
+    ("docs/REV031_ANALIZ.md", "02_Muhendislik", "SEM-G4_Rev031_Analiz.pdf", "Rev 0.3.1 Analizi"),
     ("docs/DESIGN_REVIEW.md", "02_Muhendislik", "SEM-G4_Tasarim_Incelemesi.pdf", "Tasarım İncelemesi"),
     ("docs/TEST_REPORT.md", "02_Muhendislik", "SEM-G4_Test_Raporu.pdf", "Test Raporu"),
     ("docs/PLAN.md", "02_Muhendislik", "SEM-G4_Tasarim_Plani.pdf", "Tasarım Planı"),
@@ -82,9 +83,9 @@ COPIES = [
 
 README = """# SEM-G4 Motor Sürücü — Değerlendirme Klasörü
 
-**rev 0.3 · Vaccino Shell Eco-marathon takımı**
+**rev 0.3.1 · Vaccino Shell Eco-marathon takımı**
 
-Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının bütün belgelerini içerir. rev 0.3'te bütün parçalar **yurt içinden** (öncelikle direnc.net) alınabilecek şekilde seçildi ve kart **2 katmana** indirildi. Kart üretime hazır, henüz fiziksel olarak üretilmedi.
+Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının bütün belgelerini içerir. rev 0.3'te bütün parçalar **yurt içinden** (öncelikle direnc.net) alınabilecek şekilde seçildi ve kart **2 katmana** indirildi. rev 0.3.1'de üretim öncesi son incelemeyle akım ve ısıl marj artırıldı (IR2110S sürücüler, 4× 470 µF, snubber, fan, 40 A tepe / 30 A sürekli; gerekçeler `02_Muhendislik/SEM-G4_Rev031_Analiz.pdf`). Kart üretime hazır, henüz fiziksel olarak üretilmedi.
 
 ## Kim neyi okumalı
 
@@ -100,7 +101,7 @@ Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının b�
 | Klasör | İçerik |
 |---|---|
 | `01_Yonetim` | Yönetici özeti (durum, maliyet, riskler, istenen onay), maliyet tablosu (Excel) |
-| `02_Muhendislik` | Değerlendirme rehberi ve geri bildirim tablosu, tasarım incelemesi, test raporu, şema, tasarım planı, yazılım, SPICE sonuçları |
+| `02_Muhendislik` | Değerlendirme rehberi ve geri bildirim tablosu, rev 0.3.1 analizi, tasarım incelemesi, test raporu, şema, tasarım planı, yazılım, SPICE sonuçları |
 | `03_Uretim` | Yurt içi tedarik listesi (direnc.net bağlantılarıyla), Gerber ve delik dosyaları (zip), montaj BOM'u, parça konumları (CPL), tam BOM, DRC raporu, üretim rehberi |
 | `04_KiCad_Projesi` | KiCad projesi: şema (6 sayfa), PCB ve proje sembol kütüphanesi. `sem-g4-driver.kicad_pro` ile açın |
 | `05_Mekanik` | Kartın STEP modeli, alüminyum MOSFET barası dahil montajlı kartın basitleştirilmiş 3B zarfı (STL), 2B dış hat (DXF), ölçü ve ağırlık belgesi |
@@ -111,10 +112,10 @@ Bu klasör, takımın tasarladığı 48 V / 1000 W motor sürücü kartının b�
 
 | | |
 |---|---|
-| Kart | 150 × 100 mm, 2 katman, 234 parça (186'sı SMD dizgi / CPL) |
-| Tasarım kuralı kontrolü (DRC) | 0 hata, 0 eksik bağlantı |
-| Sanal testler | Protokol 612/612 · birim 23/23 · sürüş senaryoları 41/41 · SPICE 21/23 |
-| Tahmini maliyet | 5 prototip ~472 USD / ~19 800 TL (kart başı ~88 USD / ~3 960 TL) |
+| Kart | 150 × 100 mm, 2 katman, 2 oz, 258 parça (213'ü SMD dizgi / CPL) |
+| Tasarım kuralı kontrolü (DRC) | 0 hata, 0 eksik bağlantı (6 kozmetik silk uyarısı) |
+| Sanal testler | Protokol 612/612 · birim 23/23 · sürüş senaryoları 49/49 · SPICE 42/42 |
+| Tahmini maliyet | 5 prototip ~526 USD / ~22 100 TL (kart başı ~99 USD / ~4 420 TL) |
 
 Geri bildirimlerinizi değerlendirme rehberinin son sayfasındaki tabloya yazabilirsiniz.
 """

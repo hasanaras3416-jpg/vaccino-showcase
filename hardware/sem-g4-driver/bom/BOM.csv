@@ -34,7 +34,7 @@ Direnç,R89,1,120R,R_0805_2012Metric,,,Evet,,
 Direnç,R55,1,12k,R_0805_2012Metric,,,Evet,,
 Direnç,R9 R40 R42 R44 R46 R48 R50 R54 R71 R72 R74 R76 R78 R80 R84 R86,16,1k,R_0805_2012Metric,,,Evet,,%1 (0.1% bulunursa daha iyi CMRR)
 Direnç,R13 R15 R23 R25 R33 R35,6,2.2R,R_0805_2012Metric,,,Evet,,
-Direnç,R19 R29 R39,3,2.2R,R_1206_3216Metric,,,Evet,,"RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W"
+Direnç,R19 R29 R39,3,2.2R,R_1206_3216Metric,,,Evet,,"RC snubber, takılı (SPICE: Vds tepe 95 V -> 73 V); ~0.13 W"
 Direnç,R2,1,2.7k,R_0805_2012Metric,,,Evet,,
 Direnç,R82,1,20k,R_0805_2012Metric,,,Evet,,
 Direnç,R7,1,210k,R_0805_2012Metric,,,Evet,,R1 = 50.25 x (5 - 0.8) = 211k (datasheet)

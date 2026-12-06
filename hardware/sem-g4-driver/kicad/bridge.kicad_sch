@@ -3762,7 +3762,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W"
+    (property "Note" "RC snubber, takılı (SPICE: Vds tepe 95 V -> 73 V); ~0.13 W"
       (at 269.24 137.16 0)
       (effects
         (font
@@ -6568,7 +6568,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W"
+    (property "Note" "RC snubber, takılı (SPICE: Vds tepe 95 V -> 73 V); ~0.13 W"
       (at 269.24 276.86 0)
       (effects
         (font
@@ -9374,7 +9374,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (property "Note" "RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W"
+    (property "Note" "RC snubber, takılı (SPICE: Vds tepe 95 V -> 73 V); ~0.13 W"
       (at 269.24 416.56 0)
       (effects
         (font

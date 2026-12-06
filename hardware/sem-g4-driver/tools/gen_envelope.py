@@ -15,13 +15,14 @@ W, H, T = 150.0, 100.0, 1.6
 
 # footprint name fragment -> component height above the PCB top (mm), datasheet typ / max
 HEIGHT = [
+    ("CP_Radial_D16", 33.5),         # rev 0.3.1: 470 uF 100 V radial, 16 x 31.5 mm + sleeve / stand-off
     ("CP_Radial_D13", 22.5),         # 220 uF 100 V radial, 13 x 21 mm + sleeve / stand-off
     ("TO-220", 19.5),                # vertical TO-220: ~3 mm lead stand-off + 16 mm body/tab
     ("Molex_KK", 15.0),              # KK 2.54 header with the mating crimp housing plugged in
     ("PinHeader_1x05", 9.0),         # SWD header (female jumper leads go on top)
     ("L_12x12mm_H8", 8.0), ("L_7.3x7.3_H4.5", 4.5), ("CP_Elec_6.3x7.7", 7.9),
     ("SW_PUSH_6mm", 5.0), ("TO-252", 2.4), ("SOT-223", 1.8),
-    ("D_SMC", 2.7), ("D_SMB", 2.5), ("D_SMA", 2.4), ("C_1206", 1.8), ("SOIC", 1.75),
+    ("D_SMC", 2.7), ("D_SMB", 2.5), ("D_SMA", 2.4), ("C_1206", 1.8), ("SOIC", 2.65), ("SOT-23", 1.25), ("SOD-123", 1.35),
     ("LQFP", 1.6), ("R_2512", 0.7), ("Crystal", 1.3),
 ]
 SKIP = ("MountingHole_3.2mm", "NetTie", "TestPoint", "SolderJumper", "Fiducial")
@@ -84,7 +85,8 @@ def main(board, out):
             continue
         h = next((v for k, v in HEIGHT if k in name), 1.0)
         if "CP_Radial" in name:
-            tris += cyl(cx, cy, 6.25, T, T + h) + cyl(cx, cy, 2.0, -THT_LEADS, 0)
+            r = 8.0 if "D16" in name else 6.25
+            tris += cyl(cx, cy, r, T, T + h) + cyl(cx, cy, 2.0, -THT_LEADS, 0)
         else:
             tris += box(x0, y0, T, x1, y1, T + h)
             if any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in f.Pads()):

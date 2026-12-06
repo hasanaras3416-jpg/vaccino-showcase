@@ -197,7 +197,7 @@ for ph in "ABC":
       note="Kelvin ölçüm, şönt pedinden", group=g)
     for _ in range(2):
         C(S, "1uF 100V", "+BATT", "GND", fp=C1206, note="Köprüye en yakın dekuplaj (X7R)", group=g)
-    R(S, "2.2R", f"SW_{ph}", f"SNB_{ph}", fp=R1206, note="RC snubber, takılı (SPICE: aşma 72 V -> 58 V); ~0.13 W", group=g)
+    R(S, "2.2R", f"SW_{ph}", f"SNB_{ph}", fp=R1206, note="RC snubber, takılı (SPICE: Vds tepe 95 V -> 73 V); ~0.13 W", group=g)
     C(S, "2.2nF 100V", f"SNB_{ph}", f"SRC_{ph}", fp=C1206, note="C0G veya X7R", group=g)
     c(S, "J", "Connector_Generic:Conn_01x01", f"PHASE_{ph}", M4PAD, {"1": f"SW_{ph}"},
       note="M4 kablo pabucu, motor fazı", group=g)

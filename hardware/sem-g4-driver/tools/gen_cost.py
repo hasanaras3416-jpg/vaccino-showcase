@@ -19,6 +19,9 @@ PRICE_BY_MPN = {
     "XL7015E1": 0.80, "MP1584EN-LF-Z": 1.18, "AMS1117-3.3": 0.09, "ES1D": 0.15, "SMBJ58A": 0.25,
     "SS310": 0.20, "SS34": 0.10, "BAT54S": 0.05, "5mR 2512 %1 3W": 1.00,
     "220uF 100V 13x21 mm": 0.45, "8 MHz SMD 5032, CL 18-20 pF": 0.25,
+    # rev 0.3.1 additions (direnc.net / Karaköy, KDV dahil TL / 42; 470 uF: genel seri, low-ESR ~2 USD)
+    "IR2110STRPBF": 0.95, "74HC00D": 0.22, "AO3400A": 0.05, "1N4148W": 0.02,
+    "470uF 100V 105C 16x31.5 mm": 0.80, "2 pin 2.54 mm tunik erkek, dik": 0.02,
     "3 pin 2.54 mm tunik erkek, dik": 0.03, "4 pin 2.54 mm tunik erkek, dik": 0.04,
     "5 pin 2.54 mm tunik erkek, dik": 0.05, "6 pin 2.54 mm tunik erkek, dik": 0.06,
 }
@@ -78,7 +81,7 @@ def main(bom_csv, out):
     # ---------------- Özet ----------------
     s = wb.active
     s.title = "Özet"
-    s["A1"] = "SEM-G4 48 V / 1 kW Motor Sürücü — Maliyet Özeti (rev 0.3)"
+    s["A1"] = "SEM-G4 48 V / 1 kW Motor Sürücü — Maliyet Özeti (rev 0.3.1)"
     s["A1"].font = Font(name=ARIAL, bold=True, size=14)
     s["A2"] = "Sarı hücreler girdi: kart adedi, yedek oranı, döviz kuru. Diğer hücreler formül."
     s["A2"].font = Font(name=ARIAL, italic=True, color="555555")
@@ -114,7 +117,7 @@ def main(bom_csv, out):
     s.column_dimensions["E"].width = 44
     s["A15"] = "Not: Birim fiyatlar tahminidir (10-50 adet fiyat kademesi, 2025-2026 distribütör seviyeleri) ve canlı olarak çekilmemiştir."
     s["A16"] = "Gerçek teklif geldikçe 'BOM Fiyat' sayfasındaki 'Gerçek teklif' sütununa girin; tüm toplamlar otomatik güncellenir."
-    s["A17"] = "rev 0.3: bütün parçalar yurt içinden (öncelik direnc.net); fiyatlar KDV dahil TL'den çevrildi veya tahmindir."
+    s["A17"] = "rev 0.3.1: bütün parçalar yurt içinden (öncelik direnc.net); fiyatlar KDV dahil TL'den çevrildi veya tahmindir."
     for a in ("A15", "A16", "A17"):
         s[a].font = Font(name=ARIAL, italic=True, color="555555")
 
@@ -185,7 +188,7 @@ def main(bom_csv, out):
     p = wb.create_sheet("PCB ve Montaj")
     header(p, 1, ["Kalem", "Açıklama", "Birim (USD)", "Adet", "Tutar (USD)"])
     pcb_lines = [
-        ("PCB üretimi", "Yurt içi, 2 katman, 150×100 mm, 1.6 mm, 1 oz, HASL/ENIG, 5 adet (tahmin, teklif alın)", 60.0, 1, "parti"),
+        ("PCB üretimi", "Yurt içi, 2 katman, 150×100 mm, 1.6 mm, 2 oz (70 µm) bakır ZORUNLU, HASL/ENIG, 5 adet (tahmin, teklif alın)", 90.0, 1, "parti"),
         ("Stencil", "Çelik stencil (yurt içi dizgi / elle montaj)", 15.0, 1, "adet"),
         ("SMT dizgi", "Yurt içi dizgi atölyesi, kart başı (tahmin)", 15.0, "=Özet!B4", "kart"),
         ("THT lehim", "6x TO-220, 4 elektrolitik, konnektörler (elle)", 2.0, "=Özet!B4", "kart"),
@@ -227,7 +230,9 @@ def main(bom_csv, out):
         ("M3 vida + somun (MOSFET ve bara)", "8 set/kart", 0.05, "=8*Özet!B4"),
         ("M3 montaj vidası + spacer", "4 set/kart", 0.80, "=Özet!B4"),
         ("Silikon kablo 4 mm² (AWG12)", "Kırmızı/siyah/3 faz, metre", 2.00, 5),
-        ("Gümrük / vergi", "rev 0.3 yurt içi tedarik: gerekmez", 0.00, 1),
+        ("12 V fan 40×40×10 mm", "rev 0.3.1: bara üzerine, J15 (FAN 12V); sürekli 20 A için gerekli", 3.00, "=Özet!B4"),
+        ("M3 halka NTC 10k B3950 + kablo", "rev 0.3.1: bara üzerine vidalanır, J6 (NTC BAR)", 1.00, "=Özet!B4"),
+        ("Gümrük / vergi", "yurt içi tedarik: gerekmez", 0.00, 1),
     ]
     for i, (k, d, u, q) in enumerate(ex_lines):
         rr = 2 + i

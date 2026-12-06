@@ -1,6 +1,6 @@
-# SEM-G4 rev 0.3 Üretim Rehberi (PCB + montaj)
+# SEM-G4 rev 0.3.1 Üretim Rehberi (PCB + montaj)
 
-**Durum:** DRC sonucu ve parça sayıları için [DESIGN_REVIEW.md](DESIGN_REVIEW.md) Bölüm 1 ve `docs/drc_report.txt`. `fab/` klasöründeki dosyalar siparişe hazır.
+**Durum:** DRC 0 hata / 0 bağlantısız, 6 kozmetik silk uyarısı ([TEST_REPORT.md](TEST_REPORT.md) §2, `docs/drc_report.txt`). rev 0.3.1 değişiklikleri: [REV031_ANALIZ.md](REV031_ANALIZ.md). `fab/` klasöründeki dosyalar siparişe hazır.
 
 rev 0.3 yurt içinde üretilmek üzere sadeleştirildi: **2 katman**, en ince yol ve aralık **0.2 mm**, en küçük delik 0.3 mm, bütün parçalar yurt içinden ([TEDARIK.md](TEDARIK.md)).
 
@@ -11,7 +11,7 @@ rev 0.3 yurt içinde üretilmek üzere sadeleştirildi: **2 katman**, en ince yo
 | Katman | **2** | Üst: sinyal + faz/SRC bakırı + GND dökümü. Alt: +BATT bandı ve parmakları + sinyal + GND dökümü |
 | Boyut | 150 × 100 mm | |
 | Kalınlık | 1.6 mm | Standart. M4 cıvatalı pabuçlar ve bara vidaları için yeterince sağlam |
-| Bakır | **1 oz (35 µm)**, istenirse 2 oz | En ince yol/aralık 0.2 mm, 2 oz bakırla da çoğu yerli üreticinin sınırının içinde. 2 oz, 20 A'de faz ve +BATT bakırının ısınmasını yarıya indirir |
+| Bakır | **2 oz (70 µm), zorunlu** | 40 A tepe / 30 A sürekli için faz ve +BATT bakırı 2 oz'a göre hesaplandı. **Siparişten önce üreticiye 2 oz'da 0.2 mm yol/aralık yapıp yapmadığını sorun**; bazı üreticiler 2 oz için 0.25 mm ister. Yapamıyorsa bildirin, kart sinyal tarafında 0.25 mm'ye genişletilir |
 | Yüzey kaplama | **HASL (kurşunsuz)** veya ENIG | LQFP-100 (0.5 mm aralık) için ENIG daha düz yüzey verir. HASL da elle/fırın lehimle olur, köprüye dikkat |
 | Lehim maskesi | Yeşil | En yaygın, maske köprüsü en ince |
 | Silkscreen | Beyaz | Yazılar ≥ 1.0 mm, çizgiler ≥ 0.15 mm |
@@ -47,14 +47,18 @@ Hepsi tek komutla yeniden üretilir: `tools/build.sh --fab`
 
 **SMD (tek yüz, hepsi üstte):** Bütün entegreler, pasifler, şöntler, diyotlar, bobinler. Alt yüzde SMD parça yok; tek SMT geçişi veya elle lehim yeterli. Montaj makinesi için 3 fiducial var. Pasifler 0805 seçildi: elle lehimlenebilir ve yurt içinde yaygın.
 
-**THT (elle):** 6× IRFB4110 (TO-220, dik), 4× 220 µF elektrolitik, 2.54 mm tunik konnektörler, 1×5 SWD header, RESET butonu. M4 pabuçlar lehimsiz, cıvata + somun.
+**THT (elle):** 6× IRFB4110 (TO-220, dik), 4× 470 µF / 100 V elektrolitik (Ø16 × 31.5 mm, 7.5 mm bacak aralığı), 2.54 mm tunik konnektörler (FAN J15 ve bara NTC'si J6 dahil), 1×5 SWD header, RESET butonu. M4 pabuçlar lehimsiz, cıvata + somun.
 
 Dikkat edilecekler:
 1. **MOSFET montaj sırası:** Önce L barayı karta vidalayın (H5, H6). TO-220'leri izolasyon pedi ve burçla baraya vidalayın, **sonra** bacaklarını lehimleyin. Böylece bacaklara mekanik gerilim binmez.
 2. **İzolasyon:** TO-220 tırnağı drain'dir. Lehimden sonra her tırnak ile bara arasında multimetreyle açık devre ölçün.
 3. **Polarite:** Elektrolitiklerin "+" işareti, SMBJ58A TVS'nin ve diğer diyotların katot çizgisi, LED yönü, entegrelerde pin-1.
 4. **LQFP-100:** Önce iki köşe pini puntalayın, hizayı büyüteçle kontrol edin, sonra sürükleme (drag) lehim + flux; köprüleri fitille temizleyin.
-5. **Montaj hizmeti kullanılırsa:** CPL açıları üreticinin kütüphanesine göre farklı yorumlanabilir. Önizlemede SOT-23, SOIC-8/14, SOT-223, TO-252, LQFP-100, diyot ve LED yönlerini kontrol edin.
+5. **IR2110S (SOIC-16W):** Pin-1 çentiği/noktası silkscreen'deki pin-1 işaretiyle aynı köşede olmalı. Üç sürücü aynı yönde. Geniş gövde (7.5 mm); SOIC-16 dar gövdeyle karıştırmayın.
+6. **Snubber'lar (her fazda 2.2 Ω 1206 + 2.2 nF/100 V 1206) takılı olmalı.** Snubbersız SPICE'ta Vds tepe 95 V (FET 100 V). DNP yapmayın.
+7. **Kapama diyotları 1N4148W (SOD-123):** katot çizgisi gate direncine değil sürücü çıkışına (HO/LO) bakar; silkscreen'e göre takın.
+8. **TH1 (karttaki 0805 NTC) takılmaz (DNP);** sıcaklık bara üzerindeki halka NTC'den (J6) okunur. J6 boş kalırsa firmware akımı 12 A ile sınırlar ve fanı sürekli çalıştırır.
+9. **Montaj hizmeti kullanılırsa:** CPL açıları üreticinin kütüphanesine göre farklı yorumlanabilir. Önizlemede SOT-23, SOIC-8/14/16W, SOD-123, SOT-223, TO-252, LQFP-100, diyot ve LED yönlerini kontrol edin.
 
 Parçaların yurt içi kaynakları, stok durumu ve yedekleri: [TEDARIK.md](TEDARIK.md).
 
@@ -64,7 +68,8 @@ Parçaların yurt içi kaynakları, stok durumu ve yedekleri: [TEDARIK.md](TEDAR
 2. **Direnç ölçümü (enerji vermeden):** +BATT–GND > 10 kΩ (kondansatör şarjı geçtikten sonra); +12V, +5V, +3V3 ile GND arasında kısa devre olmamalı; her faz ile +BATT/GND arasında diyot düşümü görülmeli.
 3. **`PLAN.md` Bölüm 8:** Akım sınırlı güç kaynağıyla kademeli enerji verme.
 4. **`FIRMWARE.md` Bölüm 7:** SWD ile yükleme, motor parametreleri, hall öğrenme.
-5. 6 A ve 20 A'de MOSFET barası ve şönt sıcaklığı (termokupl veya termal kamera).
+5. Isıl test: 10, 15, 20 A rms, fanlı ve fansız; bara, şönt ve bir kondansatör gövdesi (termokupl veya termal kamera). Ayrıntı [REV031_ANALIZ.md](REV031_ANALIZ.md) §6.
+6. Osiloskopla HIN/LIN dead-time (400 ns) ve SW düğümü aşımı (hedef < 80 V).
 
 ## 6. Kartı yeniden yönlendirmek (Freerouting)
 
@@ -72,6 +77,8 @@ Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister). Yerleşim veya şem
 
 ```bash
 cd hardware/sem-g4-driver/tools
+# DİKKAT: rev 0.3.1 kartında yönlendirme sonrası elle düzeltmeler var (REV031_ANALIZ.md §5).
+# --pcb --force bunları siler; yalnızca Gerber yenilemek için ./build.sh --fab kullanın.
 ./build.sh --pcb --force --fr     # yerleşim -> güç bakırı -> Freerouting -> temizlik -> pah -> GND dikiş via'ları -> DRC -> Gerber
 ```
 

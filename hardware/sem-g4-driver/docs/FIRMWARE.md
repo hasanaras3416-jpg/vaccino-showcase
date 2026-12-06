@@ -1,6 +1,6 @@
 # SEM-G4 Yazılım Mimarisi, Protokol ve Sanal Testler
 
-**Durum (2026-11-30):** Kontrol yazılımı, araç kontrolcüsü ve PC aracı yazıldı. Tüm sanal testler geçiyor. İki firmware de ARM için derleniyor. **Gerçek donanımda henüz çalıştırılmadı.** İlk enerji verme adımları için Bölüm 7'ye bakın.
+**Durum (2026-12-06, rev 0.3.1, FW 0.4):** Kontrol yazılımı, araç kontrolcüsü ve PC aracı yazıldı. Tüm sanal testler geçiyor. İki firmware de ARM için derleniyor. **Gerçek donanımda henüz çalıştırılmadı.** İlk enerji verme adımları için Bölüm 7'ye bakın.
 
 ## 1. Sistem mimarisi
 
@@ -59,9 +59,9 @@ Sürücü tarafındaki diğer bağlantılar:
 
 | Durum | Davranış | Nerede | Test |
 |---|---|---|---|
-| Aşırı akım (yazılım, 70 A) | Bir PWM periyodunda köprü kapanır, hata kilitlenir (CLEAR_FAULT gerekir) | sürücü | T10 |
-| Aşırı akım (donanım) | COMP1/2/4 + DAC3 → TIM1 BRK2, CPU'dan bağımsız | sürücü HW | (kartta) |
-| Acil durdurma | ESTOP_OK → 74LVC1G08 kapıları + TIM1 BRK → 6 gate sinyali donanımla düşer | sürücü HW | SPICE |
+| Aşırı akım (yazılım, 52 A) | Bir PWM periyodunda köprü kapanır, hata kilitlenir (CLEAR_FAULT gerekir) | sürücü | T10 |
+| Aşırı akım (donanım, ~60 A) | LM393 → BRK_N → 74HC00 → IR2110S SD + TIM1 BKIN, CPU'dan bağımsız | sürücü HW | SPICE (59.5 A) |
+| Acil durdurma | ESTOP_OK → 74HC00 → SD_HW = NOT(BRK_N AND DRV_EN_MCU) → üç IR2110S'nin SD girişi; aynı anda TIM1 BKIN | sürücü HW | SPICE |
 | UART kesilmesi | 200 ms içinde köprü kapanır. Bağlantı gelse bile pedal bırakılana kadar yeniden başlamaz | sürücü + araç | T06 (191 ms) |
 | Enable anında gaz basılı | Reddedilir (kaçak çalışmaya karşı) | sürücü | T03 |
 | Fren | Gaz anında 0, tork ≈ 12 ms'de sıfır | araç + sürücü | T08 |
@@ -69,7 +69,10 @@ Sürücü tarafındaki diğer bağlantılar:
 | Ana bilgisayar susması (otonom) | 200 ms'de gaz 0 | araç | T07 |
 | Emniyet sürücüsü pedala basarsa (otonom) | Kontrol manuele geçer | araç | T07 |
 | Hall kablosu çıkması | 5 ms'de hata | sürücü | T11 |
-| MOSFET sıcaklığı | 85 °C'den itibaren akım düşürülür, 105 °C'de kesilir | sürücü | T12 |
+| MOSFET sıcaklığı (bara NTC'si) | 85 °C'den itibaren akım düşürülür, 105 °C'de kesilir | sürücü | T12 |
+| Faz akımı sınırı | 40 A tepe; I²t bütçesi ((40² − 30²) × 30 s) dolunca son %20'de 30 A'e iner, rejeneratif akım da sayılır. SET_PARAM en fazla 40 A | sürücü | T17 |
+| Fan | Bara > 45 °C veya 1 s ortalama akım > 12 A → açık; < 40 °C ve akım düşük, en az 10 s sonra kapalı (PD15) | sürücü | T18 |
+| Bara NTC'si kopuk (< −35 °C) | Akım 12 A ile sınırlanır, fan sürekli açık, uyarı | sürücü | T18 |
 | Düşük batarya | 38 V'tan itibaren akım düşürülür, 32 V'ta kesilir | sürücü | T13 |
 | Stall (tekerlek kilitli) | Yüksek akım, 3 s dönmeme → hata | sürücü | T14 |
 
@@ -82,7 +85,7 @@ Bütün testler `firmware/` klasöründe `make test` ile çalışır. SPICE test
 - **test_units, 23/23:** NTC dönüşümü (−20…120 °C, ±0.05 °C), hall tablosu flash kaydı (CRC, silinmiş flash, bozuk kayıt), pedal ölü bölgesi, rampa ve otonom moda giriş kuralları.
 - **test_cross:** Python PC aracı ile C firmware'in ürettiği çerçeveler bayt bayt aynı.
 
-### 5.2 Yazılım-döngüde (SIL) testler, 41/41
+### 5.2 Yazılım-döngüde (SIL) testler, 49/49
 Gerçek firmware kodu (sürücü `mc.c` + araç `vc.c` + protokol) değiştirilmeden şu modele karşı çalıştırıldı:
 - 3 fazlı PMSM, dead-time'lı invertör, şönt/ADC gürültüsü ve kuantalaması;
 - 170 kg araç (yuvarlanma + aerodinamik + dişli), batarya iç direnci, MOSFET ısıl modeli;
@@ -102,6 +105,8 @@ Gerçek firmware kodu (sürücü `mc.c` + araç `vc.c` + protokol) değiştirilm
 | T11–T14 Hall, sıcaklık, düşük gerilim, stall | Hepsi doğru tepki |
 | T15 Gürültülü UART (BER 10⁻⁴) | Hatasız sürüş |
 | T16 2 km "pulse & glide" (20↔30 km/h) | 7.2 Wh/km, sürüş verimi %82.9, sürücünün enerji sayacı ±%1.3 |
+| T17 I²t artırma (dinamometre, 300 d/dk) | 40 A, 24.8 s'de geri çekilme, 50 s'de 30.4 A, 60 s dinlenince 40 A geri |
+| T18 Fan termostatı + kopuk bara NTC'si | 35 °C kapalı, 50 °C açık, 42 °C açık kalır, 38 °C'de 10 s sonra kapanır; NTC kopuk → Iq 11.9 A, fan açık |
 
 ![Sürüş çevrimi](../firmware/docs/drive_cycle.svg)
 
@@ -110,14 +115,16 @@ Gerçek firmware kodu (sürücü `mc.c` + araç `vc.c` + protokol) değiştirilm
 2. Köprü kapalıyken telemetrideki Iq değeri son ölçümde donup kalıyordu.
 3. Hall tablosunun flash kaydı 8 baytın katı değildi (52 B). Yazma döngüsü struct'ın dışına okuyacaktı. Kayıt 56 B'a çıkarıldı ve derleme anı kontrolü eklendi.
 
-### 5.3 Devre seviyesi (SPICE / ngspice), 21/23
+### 5.3 Devre seviyesi (SPICE / ngspice), 42/42
 Sonuç tablosu: [`../sim/spice/results.md`](../sim/spice/results.md)
 
-**rev 0.3 ölçüm zinciri:** 5 mΩ şönt × 6.2 kazanç = 31 mV/A, ofset ~1.65 V, doyma ~±55 A, bant genişliği 485 kHz. VREF artık TLV9062'nin bir katıyla tamponlanıyor (rev 0.2'de bulunan "VREF yük altında 1.43 V'a düşüyor" sorunu bu yüzden tekrar etmez). LM393 aşırı akım eşiği 45.07 A, bootstrap gerilimi %97 dolulukta 12.96 V.
+**rev 0.3.1 ölçüm zinciri:** 5 mΩ şönt × 4.7 kazanç = 23.5 mV/A, ofset ~1.65 V, ölçüm aralığı ±66 A (doyum 70 A), bant genişliği 579 kHz. VREF TLV9062'nin bir katıyla tamponlanıyor. LM393 aşırı akım eşiği 59.5 A, bootstrap gerilimi %97 dolulukta 12.94 V.
 
-**Açık sınırlama (bilerek bırakıldı, 2 test kırmızı):** 6 A RMS'te (ölçülen nominal motor akımı) kondansatör ripple'ı rahat sınırda. **Sürekli 20 A RMS'te** kondansatör başına 2.86 A ripple ve 3.74 V p-p bara dalgalanması çıkıyor; tipik 220 µF/100 V elektrolitiğin derecesinin üstünde. 20 A yalnızca kısa süreli (kalkış) kullanılacaksa sorun değil; sürekli yüksek güç gerekirse low-ESR / yüksek ripple dereceli seri seçilmeli.
+**PWM:** IR2110S'nin dahili dead-time'ı yok. TIM1 tamamlayıcı çıkışlar: CHx → HIN, CHxN (PE8/PE10/PE12) → LIN, BDTR dead-time 400 ns (DTG = 67 @ 168 MHz; `board.c`'de `_Static_assert`). Reset'te ve MOE = 0 iken altı çıkış da düşük (idle low), HIN/LIN'de 10k pull-down var.
 
-**Bilinen tasarım sınırı:** Alçak taraf şöntler, yüksek taraf iletimdeyken oluşan bir faz–GND kısa devresini göremez. Bunu yazılım koruması bir sonraki örnekte (≤ 50 µs) yakalar. Donanım komparatörü şoot-through ve faz–+BATT kısa devrelerini yakalar. Tamamen kapatmak için rev 0.3'te DC bara şöntü eklenebilir.
+**DC link ve anahtarlama:** DC link ölçütü ısıl (kondansatör çekirdek ısınması ≤ 20 K, fanlı); 4× 470 µF ile 30 A sürekli sınırda 11.3 K. Yarım köprü modelinde faz başına anahtarlama kaybı 20 A'de 2.48 W, Vds tepe 72.9 V (snubber takılı), Vth 2.0 V köşesinde kısmi kısa devre yok. Ayrıntı: [REV031_ANALIZ.md](REV031_ANALIZ.md).
+
+**Bilinen tasarım sınırı:** Alçak taraf şöntler, yüksek taraf iletimdeyken oluşan bir faz–GND kısa devresini göremez. Bunu yazılım koruması bir sonraki örnekte (≤ 50 µs) yakalar. Donanım komparatörü şoot-through ve faz–+BATT kısa devrelerini yakalar. Tamamen kapatmak için ileride DC bara şöntü eklenebilir.
 
 ## 6. Derleme
 
@@ -125,7 +132,7 @@ Sonuç tablosu: [`../sim/spice/results.md`](../sim/spice/results.md)
 cd hardware/sem-g4-driver/firmware
 ./ext/fetch.sh            # ST CMSIS + LL sürücüleri (BSD-3), ARM CMSIS (Apache-2.0), bir kez
 make test                 # bütün testler (gcc)
-make driver               # build/sem_g4_driver.bin    (STM32F407, ~19.3 KB flash)
+make driver               # build/sem_g4_driver.bin    (STM32F407, ~19.9 KB flash)
 make vehicle              # build/sem_vehicle_f103.bin (STM32F103, ~6.3 KB flash)
 python3 ../sim/spice/run_spice.py   # SPICE testleri (ngspice)
 ```

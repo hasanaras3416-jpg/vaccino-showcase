@@ -1,7 +1,7 @@
-# SEM-G4 rev 0.3 — Üretim Öncesi Tasarım İncelemesi
+# SEM-G4 rev 0.3.1 — Üretim Öncesi Tasarım İncelemesi
 
 **Kart:** SEM-G4, 48 V / 1 kW, 3 fazlı BLDC/PMSM motor sürücü (Shell Eco-marathon)
-**Tarih:** 2026-12-05  **Revizyon:** rev 0.3  **Kaynak:** `kicad/sem-g4-driver.kicad_pcb` (repo commit'i bu belgeyle aynı)
+**Tarih:** 2026-12-06  **Revizyon:** rev 0.3.1  **Kaynak:** `kicad/sem-g4-driver.kicad_pcb` (repo commit'i bu belgeyle aynı)
 **Kapsam:** Şema, PCB yerleşimi ve yönlendirmesi, üretilebilirlik (DFM), montaj (DFA), test edilebilirlik (DFT), mekanik, yurt içi tedarik, firmware parametreleri.
 
 > Bu inceleme dosyalar ve simülasyonlar üzerinden yapıldı. Kart henüz fiziksel olarak üretilip ölçülmedi. "Doğrulandı" denen her madde hangi araçla doğrulandığını söyler. Fiziksel ölçüm gerektiren maddeler Bölüm 7'de ayrıca listelenmiştir.
@@ -10,8 +10,10 @@
 
 | Karar | Açıklama |
 |---|---|
-| **Üretime verilebilir (prototip partisi, 5 adet)** | DRC: 0 ihlal, 0 bağlantısız, 0 footprint hatası. Şema netlist'i tasarım amacıyla birebir. Sanal testler geçiyor; SPICE'ta iki madde sürekli 20 A rms yükte (Bölüm 6) |
-| Siparişten önce yapılacak 3 iş | (1) Bütün parçaların sipariş günü stok kontrolü ([TEDARIK.md](TEDARIK.md)), (2) PCB üreticisine sipariş parametrelerinin teyidi ([MANUFACTURING.md](MANUFACTURING.md)), (3) alüminyum L baranın kesilip delinmesi. Ayrıntı: Bölüm 8 |
+| **Üretime verilebilir (prototip partisi, 5 adet)** | DRC: 0 hata, 0 bağlantısız, 0 footprint hatası (6 kozmetik silk uyarısı). Şema netlist'i tasarım amacıyla birebir. Bütün sanal testler geçiyor (SPICE 42/42, SIL 49/49). Isıl değerler tahmin; ilk kartta ölçülmeli (Bölüm 7, `REV031_ANALIZ.md` §6) |
+| Siparişten önce yapılacak 3 iş | (1) Bütün parçaların sipariş günü stok kontrolü ([TEDARIK.md](TEDARIK.md)), (2) PCB üreticisine sipariş parametrelerinin teyidi ([MANUFACTURING.md](MANUFACTURING.md)), (3) alüminyum L baranın kesilip delinmesi, (4) üreticinin 2 oz bakırda 0.2 mm yol/aralığı yapabildiğinin teyidi, (5) alınacak 470 µF kondansatörün Ø16 mm / 7.5 mm aralık ve 105 °C olduğunun teyidi. Ayrıntı: Bölüm 8 |
+
+**rev 0.3.1 incelemesi:** rev 0.3 üretimden önce yeniden gözden geçirildi; zayıf gate sürücüsü, DC link ısınması, dar akım payı ve kart üzerindeki sıcaklık ölçümü düzeltildi. Neyin neden değiştiği ve kanıtları: [REV031_ANALIZ.md](REV031_ANALIZ.md). Aşağıdaki tablolar rev 0.3.1 değerleriyle güncellendi.
 
 ## 2. rev 0.3'te istenen değişiklikler ve yapılanlar
 
@@ -33,7 +35,7 @@
 | Üst (F.Cu) | Bütün SMD parçalar, sinyal yolları, her fazın SW ve SRC bakırı, faz başına +BATT parmağı, GND dökümü, MCU altında GND adası |
 | Alt (B.Cu) | +BATT bandı (bara altında, bütün yüksek taraf drain'lerine) + her DC link kondansatörüne giden parmaklar, sinyal yolları, GND dökümü |
 
-- **Neden 2 katman yeterli:** Şönt 1 mΩ yerine 5 mΩ seçildi; akım sinyali 31 mV/A, rev 0.2'nin 20 mV/A'sinden büyük ve dış kuvvetlendiricinin girişi Kelvin bağlantılı. Kesintisiz bir GND düzlemi yok; bunun yerine iki yüzdeki GND dökümleri 490 GND via'sıyla birleştirildi (327'si 3 mm ızgaralı dikiş via'sı). Gürültü payı ilk kartta ölçülmeli (Bölüm 7).
+- **Neden 2 katman yeterli:** Şönt 1 mΩ yerine 5 mΩ seçildi; akım sinyali 23.5 mV/A (rev 0.3.1, ±66 A), rev 0.2'nin 20 mV/A'sinden büyük ve dış kuvvetlendiricinin girişi Kelvin bağlantılı. Kesintisiz bir GND düzlemi yok; bunun yerine iki yüzdeki GND dökümleri 437 GND via'sıyla birleştirildi (3 mm ızgaralı dikiş via'ları ve ada köprüleri). Gürültü payı ilk kartta ölçülmeli (Bölüm 7).
 - **Bedeli:** Analog ölçüm 4 katmana göre daha gürültüye açık; MCU altında ayrı GND adası, şönt dönüşlerinde via ızgaraları ve alt katmana kilitli GND kolları bunu telafi etmek için eklendi.
 - **Stack-up:** Standart 1.6 mm FR-4, 1 oz bakır (istenirse 2 oz). Empedans kontrolü gerekmez.
 
@@ -43,13 +45,15 @@
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
-| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 234 bileşen | `tools/verify.py` |
-| MCU pin fonksiyonları (TIM1 CH1–3 + BKIN, ADC1/2/3, USART3, CAN1, I2C1, SWD) | ✅ | `PLAN.md` Bölüm 4 pin haritası |
+| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 258 bileşen | `tools/verify.py` |
+| MCU pin fonksiyonları (TIM1 CH1–3 + CH1N–3N (PE8/10/12) + BKIN, fan PD15, ADC1/2/3, USART3, CAN1, I2C1, SWD) | ✅ | `PLAN.md` Bölüm 4 pin haritası |
 | XL7015, MP1584EN, AMS1117 değerleri | ✅ | Datasheet uygulama devreleri (`PLAN.md` 3.7) |
 | Akım ölçüm ofseti (VREF 1.65 V, tamponlu) | ✅ | SPICE 1.649 V |
-| Donanım aşırı akım ve aşırı gerilim (LM393) | ✅ | SPICE: 45.07 A; OV eşiği hesapla 57.5 V |
-| Acil durdurma (ESTOP) güvenli tarafta | ✅ | Kablo koparsa 1.2 ms içinde IR2104 ~SD düşer (SPICE). 74HC08 + TIM1 BKIN |
-| Bootstrap beslemesi %97 doluluk oranında | ✅ | SPICE: VB–VS en az 12.96 V |
+| Donanım aşırı akım ve aşırı gerilim (LM393) | ✅ | SPICE: 59.46 A; OV eşiği hesapla 57.5 V |
+| Acil durdurma (ESTOP) güvenli tarafta | ✅ | Kablo koparsa 1.2 ms içinde SD_HW yükselir ve üç IR2110S kapanır (SPICE). 74HC00 + TIM1 BKIN |
+| Bootstrap beslemesi %97 doluluk oranında | ✅ | SPICE: VB–VS en az 12.94 V (IR2110S) |
+| Gate sürüşü ve dead-time | ✅ | IR2110S, 10 Ω açma / 1N4148W + 2.2 Ω kapama; TIM1 400 ns. SPICE: 2.48 W/faz, Miller 1.03 V, Vth 2 V köşesinde kısmi kısa devre yok |
+| Anahtarlama aşımı | ✅ | RC snubber takılı: Vds tepe 72.9 V (snubbersız 94.9 V) |
 | Aşırı gerilim koruması | ✅ | SMBJ58A TVS (13S tam dolu 54.6 V) |
 | BOOT0 güvenli seviye | ✅ | 10k pull-down, her zaman flash'tan açılır |
 
@@ -69,36 +73,37 @@
 
 | Çalışma noktası | Toplam kayıp | Yorum |
 |---|---|---|
-| 6 A faz (ölçtüğünüz nominal) | ~5 W | Çoğu IR2104'ün yavaş anahtarlamasından (MOSFET'lerde). TO-220'ler alüminyum barada; kutu havalandırmalı olmalı |
-| 20 A faz (motor etiketi) | ~22 W | Kısa süreli bara karşılar. Sürekli 20 A için bara kutu dışına bakmalı veya şaseye termal pedle bağlanmalı. rev 0.4 önerisi: IR2110S gibi daha güçlü sürücü |
+| 6 A faz (ölçtüğünüz nominal) | ~3.5 W | Fansız yeterli. TO-220'ler alüminyum barada; kutu havalandırmalı olmalı |
+| 20 A faz (motor etiketi) | ~18 W (MOSFET ~12 W) | Fan gerekli (termostatlı, otomatik). Fanla bara ~64 °C, Tj ~67 °C (40 °C ortam). Fansız güvenli sürekli akım ~11–12 A rms |
 
 ### 4.4 Yönlendirme kalitesi
 
 | Ölçüm | Değer | Yorum |
 |---|---|---|
-| Yol uzunluğu | 5.95 m, 1 640 segment (üst 1 072, alt 568) | 2 katman için makul |
-| En ince yol | 0.2 mm (yalnızca 5 kısa segment, MCU/IR2104 ped çıkışlarında) | Sinyal yollarının geneli 0.25 mm |
-| Via | 742 adet; 490'ı GND | Güç via'ları 0.8/0.4 mm |
+| Yol uzunluğu | 6.91 m, 2 182 segment (üst 1 509, alt 673) | 2 katman için makul |
+| En ince yol | 0.2 mm (yalnızca 9 kısa segment, ped çıkışlarında) | Sinyal yollarının geneli 0.25 mm |
+| Via | 740 adet; 437'si GND | Güç via'ları 0.8/0.4 mm |
 | 90° / dar açılı köşe | Pah kırıldı (2 geçiş) | Üretim ve EMI için |
-| MCU GND adası | Tek parça, alt yüze 2 kol | Kristal ve ayırma kapasitörleri bu adada |
+| MCU GND adası | Ana döküme bağlı (köprü via'sı, `stitch_gnd.py`) | Kristal ve ayırma kapasitörleri bu adada |
 
 ### 4.5 Üretilebilirlik (DFM)
 
 | Kural | Tipik yurt içi 2 katman sınırı | Kartta | Durum |
 |---|---|---|---|
-| Yol / aralık | ~0.15 / 0.15 mm | 0.2 / 0.2 mm | ✅ |
+| Yol / aralık | ~0.15 / 0.15 mm (1 oz); 2 oz'da üreticiye sorulmalı | 0.2 / 0.2 mm, **2 oz** | ⚠️ Teyit |
 | Via delik / çap | ~0.3 / 0.6 mm | 0.3 / 0.6–0.65 mm, 0.4 / 0.8 mm | ✅ |
 | Delik–delik | 0.5 mm | 0.577 mm | ✅ |
 | Bakır–kenar | 0.3–0.5 mm | ≥ 0.5 mm (DRC) | ✅ |
 | Silkscreen ped üzerinde | Olmamalı | Yok (DRC) | ✅ |
+| Silkscreen çakışması | Kozmetik | 6 uyarı: kondansatör "+" işareti diyot çerçevesine değiyor | ✅ Kabul |
 | Via'lar | Kapalı (tented) | Kapalı | ✅ |
 
 ### 4.6 Montaj (DFA)
 
 | Kontrol | Sonuç |
 |---|---|
-| SMD parçalar | **Tek yüz** (hepsi üstte), 204 parça, 0805 pasifler. Elle de lehimlenebilir |
-| THT parçalar | 6× TO-220, 4× elektrolitik, 7× tunik konnektör, 1× SWD header, RESET butonu |
+| SMD parçalar | **Tek yüz** (hepsi üstte), 214 parça, 0805 pasifler. Elle de lehimlenebilir |
+| THT parçalar | 6× TO-220, 4× 470 µF elektrolitik (Ø16), 9× tunik konnektör (FAN, NTC dahil), 1× SWD header, RESET butonu |
 | Fiducial | 3 adet |
 | Polarite işaretleri | Elektrolitik "+", diyot katot, LED ve entegre pin-1 işaretleri silkscreen'de |
 | Montaj sırası | Önce L bara karta, sonra TO-220'ler izoleli olarak baraya, en son bacak lehimi (`MANUFACTURING.md` 4) |
@@ -114,14 +119,16 @@
 
 ### 4.8 Mekanik
 
-Kart 150 × 100 mm, PCB üstünde en yüksek parça ~22.5 mm (elektrolitik), L bara 20 mm ve üst kenardan ~11 mm taşar. Montajlı kart ~105 g, kutulu modül ~300–330 g (tahmin). Ayrıntı: `MECHANICAL.md`, `mech/`.
+Kart 150 × 100 mm, PCB üstünde en yüksek parça ~33.5 mm (470 µF elektrolitik; kutu iç yüksekliği 45 mm olmalı), L bara 20 mm ve üst kenardan ~11 mm taşar. Montajlı kart ~130 g, fanlı kutulu modül ~350–380 g (tahmin). Ayrıntı: `MECHANICAL.md`, `mech/`.
 
 ## 5. Firmware parametreleri
 
 | Parametre | Değer | Neden |
 |---|---|---|
-| Faz akımı sınırı (`MC_I_MAX_DEFAULT`) | 30 A | Motor etiketi 20 A. İlk denemelerde `SET_PARAM` ile 15–20 A önerilir |
-| Yazılım anlık kesme / donanım kesme | 42 A / 45 A | Ölçüm aralığı ±50 A |
+| Faz akımı sınırı | 40 A tepe, I²t ile 30 A sürekli | Motor etiketi 20 A. İlk denemelerde `SET_PARAM` ile 15–20 A önerilir; üst sınır 40 A |
+| Yazılım anlık kesme / donanım kesme | 52 A / ~60 A | Ölçüm aralığı ±66 A |
+| Fan | 45 °C açık / 40 °C kapalı, > 12 A ortalamada açık, en az 10 s | Bara NTC'si |
+| Bara NTC'si kopuk | 12 A sınır, fan sürekli açık | |
 | Batarya akımı sınırı | 25 A | 1000 W / 48 V ≈ 21 A |
 | Aşırı / düşük gerilim | 58 V / 32 V | Donanım OV 57.5 V |
 
@@ -129,10 +136,11 @@ Kart 150 × 100 mm, PCB üstünde en yüksek parça ~22.5 mm (elektrolitik), L b
 
 | Madde | Değerlendirme |
 |---|---|
-| DC link kondansatörleri, sürekli 20 A rms | SPICE: kondansatör başına 2.86 A rms ripple, tipik elektrolitiğin üstünde. 6 A nominalde 0.86 A. Sürekli yüksek yükte yüksek ripple dereceli seri veya daha fazla kondansatör |
-| IR2104 anahtarlama kaybı | 20 A'de ~12 W. Bara ve havalandırma gerekli; rev 0.4'te daha güçlü sürücü düşünülmeli |
+| DC link kondansatörleri | 4× 470 µF; 20 A rms'de kondansatör başına 2.89 A, fanla çekirdek ısınması ~10 K (ESR varsayımı 0.10 Ω). Fansız sürekli 20 A uygun değil. Alınan markanın ESR'si kontrol edilmeli |
+| Isıl hesaplar | Tahmin; ilk kartta 10/15/20 A, fanlı ve fansız ölçülmeli |
 | 2 katmanda analog gürültü | Ölçüm doğruluğu ilk kartta kontrol edilecek (Bölüm 7) |
-| Eğim kabiliyeti | 30 A sınırında simülasyonda ~%4 eğim. Pist profiline göre sınır yazılımdan artırılabilir |
+| Eğim kabiliyeti | %4 sürekli; %5 yalnızca 40 A artırma süresince (~25 s). Sürekli %5 motorun tork sınırında (~34 A gerekir) |
+| Yönlendirme sonrası elle düzeltmeler | `build.sh --pcb --force` bunları siler; Gerber için yalnızca `--fab` kullanılmalı |
 | Motor modeli | Simülasyondaki motor parametreleri tahmin. Gerçek değerler ilk çalıştırmada ölçülmeli |
 | Stok | Birkaç parçada direnc.net'te "tükendi" görüldü; yedekleri `TEDARIK.md`'de |
 
