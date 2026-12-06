@@ -190,14 +190,14 @@ def report_overlaps(board):
 
 def place_test_points(board, tps):
     """Put each debug test point on the free spot closest to its net's other pads: short stubs,
-    nothing in the power stage or the MCU fan-out, 0.6 mm of routing room around every courtyard."""
+    nothing in the power stage or the MCU fan-out, 1.2 mm of routing room around every courtyard."""
     import math
     boxes = []
     for fp in board.GetFootprints():
         if fp in tps:
             continue
         x0, y0, x1, y1 = courtyard_box(fp)
-        boxes.append((x0 - 0.6, y0 - 0.6, x1 + 0.6, y1 + 0.6))
+        boxes.append((x0 - 1.2, y0 - 1.2, x1 + 1.2, y1 + 1.2))
     caps = [(x, BULK_Y + 3.75, 8.8) for x in FINGERS]        # 16 mm DC-link bodies (centre, r)
     R = 1.1                                                  # TP courtyard half size
     gnd_i = 0

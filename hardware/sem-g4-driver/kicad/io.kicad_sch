@@ -2,7 +2,7 @@
   (version 20230121)
   (generator eeschema)
   (uuid "dc2af643-af2b-586d-84d7-11515c8fb7a6")
-  (paper "A1")
+  (paper "A2")
   (title_block
     (title "Sensör, haberleşme ve kullanıcı arayüzü")
     (date "2026-12-05")
@@ -2368,7 +2368,7 @@
       (justify left bottom))
     (uuid "2849828c-1dbd-5a9b-848c-d8b0678c0799"))
   (text "[dtp]"
-    (at 25.4 306.07 0)
+    (at 318.77 170.18 0)
     (effects
       (font
         (size 1.5 1.5))
@@ -7701,36 +7701,36 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 27.94 309.88 0)
+    (at 320.04 172.72 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "32b5fe65-53e5-5cc4-bdde-ccab8a0d9330")
     (property "Reference" "TP6"
-      (at 31.75 308.61 0)
+      (at 323.85 171.45 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "ISA_OUT"
-      (at 31.75 311.15 0)
+      (at 323.85 173.99 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 27.94 309.88 0)
+      (at 320.04 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 27.94 309.88 0)
+      (at 320.04 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 27.94 309.88 0)
+      (at 320.04 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7743,15 +7743,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 27.94 309.88)
-      (xy 27.94 314.96))
+      (xy 320.04 172.72)
+      (xy 320.04 177.8))
     (stroke
       (width 0)
       (type default))
     (uuid "5ce7fc45-9897-56a2-8464-6b7deecca08e"))
   (global_label "ISA_OUT"
     (shape bidirectional)
-    (at 27.94 314.96 270)
+    (at 320.04 177.8 270)
     (fields_autoplaced)
     (effects
       (font
@@ -7759,42 +7759,42 @@
       (justify right))
     (uuid "374212be-8177-5ba4-aa2a-a40eae57a839")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 27.94 314.96 0)
+      (at 320.04 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 27.94 332.74 0)
+    (at 320.04 198.12 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8768658e-d822-5538-9c79-33ebc409b8d9")
     (property "Reference" "TP7"
-      (at 31.75 331.47 0)
+      (at 323.85 196.85 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "ISB_OUT"
-      (at 31.75 334.01 0)
+      (at 323.85 199.39 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 27.94 332.74 0)
+      (at 320.04 198.12 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 27.94 332.74 0)
+      (at 320.04 198.12 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 27.94 332.74 0)
+      (at 320.04 198.12 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7807,15 +7807,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 27.94 332.74)
-      (xy 27.94 337.82))
+      (xy 320.04 198.12)
+      (xy 320.04 203.2))
     (stroke
       (width 0)
       (type default))
     (uuid "0fd7bc6c-2574-51dc-9d11-77555a993101"))
   (global_label "ISB_OUT"
     (shape bidirectional)
-    (at 27.94 337.82 270)
+    (at 320.04 203.2 270)
     (fields_autoplaced)
     (effects
       (font
@@ -7823,42 +7823,42 @@
       (justify right))
     (uuid "e0cd64cf-d2a0-5fc2-81c6-5413901b85e6")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 27.94 337.82 0)
+      (at 320.04 203.2 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 27.94 355.6 0)
+    (at 320.04 218.44 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "8cdc903f-0a4c-5828-9e3d-873e6c6cb006")
     (property "Reference" "TP8"
-      (at 31.75 354.33 0)
+      (at 323.85 217.17 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "ISC_OUT"
-      (at 31.75 356.87 0)
+      (at 323.85 219.71 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 27.94 355.6 0)
+      (at 320.04 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 27.94 355.6 0)
+      (at 320.04 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 27.94 355.6 0)
+      (at 320.04 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7871,15 +7871,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 27.94 355.6)
-      (xy 27.94 360.68))
+      (xy 320.04 218.44)
+      (xy 320.04 223.52))
     (stroke
       (width 0)
       (type default))
     (uuid "65057e77-2465-59f5-8253-92cb5c0b5c27"))
   (global_label "ISC_OUT"
     (shape bidirectional)
-    (at 27.94 360.68 270)
+    (at 320.04 223.52 270)
     (fields_autoplaced)
     (effects
       (font
@@ -7887,42 +7887,42 @@
       (justify right))
     (uuid "f91c1a51-7e92-5fca-96e4-f10645a20601")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 27.94 360.68 0)
+      (at 320.04 223.52 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 27.94 378.46 0)
+    (at 320.04 243.84 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "ea93b02c-e818-574b-a6c9-2e1e8d4ce2fd")
     (property "Reference" "TP9"
-      (at 31.75 377.19 0)
+      (at 323.85 242.57 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "VREF_IS"
-      (at 31.75 379.73 0)
+      (at 323.85 245.11 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 27.94 378.46 0)
+      (at 320.04 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 27.94 378.46 0)
+      (at 320.04 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 27.94 378.46 0)
+      (at 320.04 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7935,15 +7935,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 27.94 378.46)
-      (xy 27.94 383.54))
+      (xy 320.04 243.84)
+      (xy 320.04 248.92))
     (stroke
       (width 0)
       (type default))
     (uuid "5d8e13ee-2b11-5349-a8d2-bae31c7abe27"))
   (global_label "VREF_IS"
     (shape bidirectional)
-    (at 27.94 383.54 270)
+    (at 320.04 248.92 270)
     (fields_autoplaced)
     (effects
       (font
@@ -7951,42 +7951,42 @@
       (justify right))
     (uuid "9c386420-53d2-5c69-b627-db9a85e4c061")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 27.94 383.54 0)
+      (at 320.04 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 27.94 401.32 0)
+    (at 320.04 266.7 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "6d843cbc-d56b-58af-8062-5685e0b0bdd5")
     (property "Reference" "TP10"
-      (at 31.75 400.05 0)
+      (at 323.85 265.43 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "OCP_N"
-      (at 31.75 402.59 0)
+      (at 323.85 267.97 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 27.94 401.32 0)
+      (at 320.04 266.7 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 27.94 401.32 0)
+      (at 320.04 266.7 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 27.94 401.32 0)
+      (at 320.04 266.7 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -7999,15 +7999,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 27.94 401.32)
-      (xy 27.94 406.4))
+      (xy 320.04 266.7)
+      (xy 320.04 271.78))
     (stroke
       (width 0)
       (type default))
     (uuid "f4eb61a3-f578-5eb3-92a6-49a550a48470"))
   (global_label "OCP_N"
     (shape bidirectional)
-    (at 27.94 406.4 270)
+    (at 320.04 271.78 270)
     (fields_autoplaced)
     (effects
       (font
@@ -8015,42 +8015,42 @@
       (justify right))
     (uuid "1dbf7301-be1f-5e96-b6e4-cc15df5abe30")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 27.94 406.4 0)
+      (at 320.04 271.78 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 55.88 309.88 0)
+    (at 350.52 172.72 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "5393acb6-b468-5d82-b36d-a08aae0b286f")
     (property "Reference" "TP11"
-      (at 59.69 308.61 0)
+      (at 354.33 171.45 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "SD_HW"
-      (at 59.69 311.15 0)
+      (at 354.33 173.99 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 55.88 309.88 0)
+      (at 350.52 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 55.88 309.88 0)
+      (at 350.52 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 55.88 309.88 0)
+      (at 350.52 172.72 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8063,15 +8063,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 55.88 309.88)
-      (xy 55.88 314.96))
+      (xy 350.52 172.72)
+      (xy 350.52 177.8))
     (stroke
       (width 0)
       (type default))
     (uuid "fd8f08aa-da88-524b-b7fc-46767de41102"))
   (global_label "SD_HW"
     (shape bidirectional)
-    (at 55.88 314.96 270)
+    (at 350.52 177.8 270)
     (fields_autoplaced)
     (effects
       (font
@@ -8079,42 +8079,42 @@
       (justify right))
     (uuid "2d9909e9-3697-5650-b5f2-04decb70fba3")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 314.96 0)
+      (at 350.52 177.8 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 55.88 330.2 0)
+    (at 350.52 193.04 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "75b9ca46-c170-57a6-84f9-64338384125c")
     (property "Reference" "TP12"
-      (at 59.69 328.93 0)
+      (at 354.33 191.77 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "ESTOP_OK"
-      (at 59.69 331.47 0)
+      (at 354.33 194.31 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 55.88 330.2 0)
+      (at 350.52 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 55.88 330.2 0)
+      (at 350.52 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 55.88 330.2 0)
+      (at 350.52 193.04 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8127,15 +8127,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 55.88 330.2)
-      (xy 55.88 335.28))
+      (xy 350.52 193.04)
+      (xy 350.52 198.12))
     (stroke
       (width 0)
       (type default))
     (uuid "69625908-4a83-5e10-b99a-9e211af3465d"))
   (global_label "ESTOP_OK"
     (shape bidirectional)
-    (at 55.88 335.28 270)
+    (at 350.52 198.12 270)
     (fields_autoplaced)
     (effects
       (font
@@ -8143,42 +8143,42 @@
       (justify right))
     (uuid "0ed76c30-005f-57b3-af05-8dcfb7da0336")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 335.28 0)
+      (at 350.52 198.12 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 55.88 355.6 0)
+    (at 350.52 218.44 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "30f18956-280c-58b9-8176-675992249833")
     (property "Reference" "TP13"
-      (at 59.69 354.33 0)
+      (at 354.33 217.17 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "PWM_A"
-      (at 59.69 356.87 0)
+    (property "Value" "VBUS_SENSE"
+      (at 354.33 219.71 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 55.88 355.6 0)
+      (at 350.52 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 55.88 355.6 0)
+      (at 350.52 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 55.88 355.6 0)
+      (at 350.52 218.44 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8191,15 +8191,15 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 55.88 355.6)
-      (xy 55.88 360.68))
+      (xy 350.52 218.44)
+      (xy 350.52 223.52))
     (stroke
       (width 0)
       (type default))
     (uuid "dc2bcb5a-e812-596d-a485-4cb0012ed9a7"))
-  (global_label "PWM_A"
+  (global_label "VBUS_SENSE"
     (shape bidirectional)
-    (at 55.88 360.68 270)
+    (at 350.52 223.52 270)
     (fields_autoplaced)
     (effects
       (font
@@ -8207,42 +8207,42 @@
       (justify right))
     (uuid "4b763c68-feb7-5eee-afa2-8f819894951f")
     (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 360.68 0)
+      (at 350.52 223.52 0)
       (effects
         (font
           (size 1.27 1.27)) hide)))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 55.88 375.92 0)
+    (at 350.52 243.84 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "04d1629f-bc3a-5bdf-8e5a-97a3c7a3afa7")
     (property "Reference" "TP14"
-      (at 59.69 374.65 0)
+      (at 354.33 242.57 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Value" "PWMN_A"
-      (at 59.69 377.19 0)
+    (property "Value" "+3.3VA"
+      (at 354.33 245.11 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 55.88 375.92 0)
+      (at 350.52 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 55.88 375.92 0)
+      (at 350.52 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 55.88 375.92 0)
+      (at 350.52 243.84 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8255,421 +8255,37 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 55.88 375.92)
-      (xy 55.88 381))
+      (xy 350.52 243.84)
+      (xy 350.52 248.92))
     (stroke
       (width 0)
       (type default))
     (uuid "18e45c25-c438-5d2b-9432-898d3e376dc0"))
-  (global_label "PWMN_A"
-    (shape bidirectional)
-    (at 55.88 381 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "a8b45855-2f23-5061-b0e6-a8c0ef6a1844")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 381 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 55.88 396.24 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "d8d21d86-dcf9-58c4-81ff-25365a66230b")
-    (property "Reference" "TP15"
-      (at 59.69 394.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWM_B"
-      (at 59.69 397.51 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 55.88 396.24 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 55.88 396.24 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 55.88 396.24 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "13520ba8-9e46-596c-bf15-417e5a6da47d"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP15")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 55.88 396.24)
-      (xy 55.88 401.32))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "70982f36-f285-588b-8247-2aca8f773a4c"))
-  (global_label "PWM_B"
-    (shape bidirectional)
-    (at 55.88 401.32 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "0a52df6b-2f91-5b90-84e1-9d360550fdce")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 55.88 401.32 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 86.36 309.88 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "3c96c0d8-e641-5b24-98b8-f468825c92a3")
-    (property "Reference" "TP16"
-      (at 90.17 308.61 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWMN_B"
-      (at 90.17 311.15 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 309.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 86.36 309.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 309.88 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "8851aca5-47dd-5854-9669-cd502f4fb325"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP16")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 86.36 309.88)
-      (xy 86.36 314.96))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "d0e86053-90df-5492-9d73-46cae1254e5a"))
-  (global_label "PWMN_B"
-    (shape bidirectional)
-    (at 86.36 314.96 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "7ba08f0f-df6c-5cc6-831f-57b47022af3e")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 86.36 314.96 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 86.36 330.2 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "b9b90a07-059f-5229-92e0-420735b57d44")
-    (property "Reference" "TP17"
-      (at 90.17 328.93 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWM_C"
-      (at 90.17 331.47 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 330.2 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 86.36 330.2 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 330.2 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "a52a002e-c76b-52c3-902c-1c63c275961d"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP17")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 86.36 330.2)
-      (xy 86.36 335.28))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "aa4314f3-905c-57c5-b817-1bcbd1421761"))
-  (global_label "PWM_C"
-    (shape bidirectional)
-    (at 86.36 335.28 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "5bfa77ea-d5e2-5836-9b6d-122c27f450a2")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 86.36 335.28 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 86.36 353.06 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "27e8bfcf-c315-5f79-a8b6-138c9c39f225")
-    (property "Reference" "TP18"
-      (at 90.17 351.79 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWMN_C"
-      (at 90.17 354.33 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 353.06 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 86.36 353.06 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 353.06 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "065b35ec-4636-5066-87eb-eeaf524839c3"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP18")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 86.36 353.06)
-      (xy 86.36 358.14))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "f3bb8933-c39a-5c78-b906-a40c25a1a24d"))
-  (global_label "PWMN_C"
-    (shape bidirectional)
-    (at 86.36 358.14 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "efc92f05-994c-5dab-91eb-bb544e72154e")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 86.36 358.14 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 86.36 375.92 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "bfd6234d-7f62-5be9-beda-d3735294ef20")
-    (property "Reference" "TP19"
-      (at 90.17 374.65 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "VBUS_SENSE"
-      (at 90.17 377.19 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 375.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 86.36 375.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 375.92 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "7159b58f-20fc-52b7-9f3b-aa5a66b47617"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP19")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 86.36 375.92)
-      (xy 86.36 381))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "5aa0c9d4-d8f9-5bcf-9210-3e5e0ca0f7b5"))
-  (global_label "VBUS_SENSE"
-    (shape bidirectional)
-    (at 86.36 381 270)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right))
-    (uuid "fcd8be59-de2e-5ce2-a5f6-9d432bd94b78")
-    (property "Intersheetrefs" "${INTERSHEET_REFS}"
-      (at 86.36 381 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide)))
-  (symbol
-    (lib_id "Connector:TestPoint")
-    (at 86.36 401.32 0)
-    (unit 1)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (uuid "6b2f5e66-df0c-5694-a70b-368549b9ff51")
-    (property "Reference" "TP20"
-      (at 90.17 400.05 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "+3.3VA"
-      (at 90.17 402.59 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 401.32 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 86.36 401.32 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 401.32 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "a3e4601f-1492-56b7-9de7-b0f53442fe8b"))
-    (instances
-      (project "sem-g4-driver"
-        (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP20")
-          (unit 1)))))
-  (wire
-    (pts
-      (xy 86.36 401.32)
-      (xy 86.36 406.4))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "5c469b2a-76ac-516c-a1c2-18cd7b2afecc"))
   (symbol
     (lib_id "power:+3.3VA")
-    (at 86.36 406.4 180)
+    (at 350.52 248.92 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "f38a6f33-6d8c-5663-9261-83b91558ea98")
     (property "Reference" "#PWR6040"
-      (at 86.36 406.4 0)
+      (at 350.52 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "+3.3VA"
-      (at 86.36 406.4 0)
+      (at 350.52 248.92 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 86.36 406.4 0)
+      (at 350.52 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 86.36 406.4 0)
+      (at 350.52 248.92 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8682,79 +8298,79 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 86.36 419.1 0)
+    (at 350.52 264.16 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "2dbbc704-ae66-50b5-8c6c-125b73fd305c")
-    (property "Reference" "TP21"
-      (at 90.17 417.83 0)
+    (uuid "d8d21d86-dcf9-58c4-81ff-25365a66230b")
+    (property "Reference" "TP15"
+      (at 354.33 262.89 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "GND"
-      (at 90.17 420.37 0)
+      (at 354.33 265.43 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 86.36 419.1 0)
+      (at 350.52 264.16 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 86.36 419.1 0)
+      (at 350.52 264.16 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 86.36 419.1 0)
+      (at 350.52 264.16 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "9d1e7d0f-8601-5ec4-8b6e-c7cae80bd078"))
+      (uuid "13520ba8-9e46-596c-bf15-417e5a6da47d"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP21")
+          (reference "TP15")
           (unit 1)))))
   (wire
     (pts
-      (xy 86.36 419.1)
-      (xy 86.36 424.18))
+      (xy 350.52 264.16)
+      (xy 350.52 269.24))
     (stroke
       (width 0)
       (type default))
-    (uuid "5a72e9f9-7fe0-5367-b3d3-399e711aa307"))
+    (uuid "70982f36-f285-588b-8247-2aca8f773a4c"))
   (symbol
     (lib_id "power:GND")
-    (at 86.36 424.18 0)
+    (at 350.52 269.24 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "5b526b6b-6c1f-588f-b35e-75b359a7883e")
     (property "Reference" "#PWR6041"
-      (at 86.36 424.18 0)
+      (at 350.52 269.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 86.36 429.26 0)
+      (at 350.52 274.32 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 86.36 424.18 0)
+      (at 350.52 269.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 86.36 424.18 0)
+      (at 350.52 269.24 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -8767,79 +8383,79 @@
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 119.38 309.88 0)
+    (at 350.52 279.4 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (uuid "56a4363d-9ed8-51b0-bdad-4cafba5c40dd")
-    (property "Reference" "TP22"
-      (at 123.19 308.61 0)
+    (uuid "3c96c0d8-e641-5b24-98b8-f468825c92a3")
+    (property "Reference" "TP16"
+      (at 354.33 278.13 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "GND"
-      (at 123.19 311.15 0)
+      (at 354.33 280.67 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-      (at 119.38 309.88 0)
+      (at 350.52 279.4 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 309.88 0)
+      (at 350.52 279.4 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Note" "Hata ayıklama test noktası"
-      (at 119.38 309.88 0)
+      (at 350.52 279.4 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (pin "1"
-      (uuid "731144b3-4b6a-5932-b163-10a3d40b2d8a"))
+      (uuid "8851aca5-47dd-5854-9669-cd502f4fb325"))
     (instances
       (project "sem-g4-driver"
         (path "/8e3dde0d-1e36-509a-b6ee-c4af1e0f85d5/dc2af643-af2b-586d-84d7-11515c8fb7a6"
-          (reference "TP22")
+          (reference "TP16")
           (unit 1)))))
   (wire
     (pts
-      (xy 119.38 309.88)
-      (xy 119.38 314.96))
+      (xy 350.52 279.4)
+      (xy 350.52 284.48))
     (stroke
       (width 0)
       (type default))
-    (uuid "d8911ea3-c25c-514d-a389-729d1d00b47e"))
+    (uuid "d0e86053-90df-5492-9d73-46cae1254e5a"))
   (symbol
     (lib_id "power:GND")
-    (at 119.38 314.96 0)
+    (at 350.52 284.48 0)
     (unit 1)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (uuid "2b5c8586-5ce9-5675-88e1-e0703315d4aa")
     (property "Reference" "#PWR6042"
-      (at 119.38 314.96 0)
+      (at 350.52 284.48 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Value" "GND"
-      (at 119.38 320.04 0)
+      (at 350.52 289.56 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 119.38 314.96 0)
+      (at 350.52 284.48 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
-      (at 119.38 314.96 0)
+      (at 350.52 284.48 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
