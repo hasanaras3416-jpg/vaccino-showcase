@@ -1163,27 +1163,199 @@
     },
     "software": [
       {
-        "id": "simulation",
-        "label": "Simülasyon",
-        "description": "Parkur, hareket kontrolü ve araç davranışı için geliştirilen simülasyon ortamlarını keşfet.",
-        "media": [],
+        "id": "architecture",
+        "label": "Mimari ve yol haritası",
+        "description": "Aracın çevreyi algılamasından direksiyonu çevirmesine kadar bütün yazılım zinciri. ROS 2 üzerinde, Jetson AGX Orin'de çalışır; CAN hattıyla takımın kendi tasarladığı motor sürücüsüne ve üç STM32 düğümüne bağlanır.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/mimari.svg",
+            "alt": "Vaccino otonom yazılım mimarisi: sensörler, konumlama ve harita, karar ve planlama, kontrol ve araç; altta donanımsal güvenlik zinciri",
+            "caption": "Yazılım mimarisi ve 6 Aralık 2026 itibarıyla her katmanın durumu."
+          }
+        ],
         "notes": {
-          "purpose": "Araç kontrolünü ve parkur senaryolarını gerçek araç testlerinden önce incelemek.",
-          "method": "Mevcut tarayıcı demosu temsili bir parkurda boyuna hareketi ve enerji tüketimini modeller. CARLA, ileride senaryo tabanlı doğrulama için değerlendirilecek.",
-          "result": "Tarayıcı demosu kullanılabilir. Doğrulanmış CARLA veya gerçek araç test sonucu henüz paylaşılmadı.",
-          "next": "Parkur senaryolarını ve hareket kontrolü için ölçülecek metrikleri tanımlamak."
+          "purpose": "Shell Eco-marathon 2027 Otonom Sürüş Görevi (ADC) ve TEKNOFEST Robotaksi 2027 parkurlarını tamamen otonom bitirmek.",
+          "method": "Strateji: gerçek sensörler ve araç hazır olana kadar yazılımı olabildiğince simülasyonda geliştirip test etmek. Donanım geldiğinde sıfırdan yazılım yazılmaz; doğrudan entegrasyon ve saha testine geçilir.",
+          "result": "Temel yazılım altyapısının büyük kısmı hazır: 1:1 pist simülasyonu, sensör simülasyonu, FAST-LIO2 haritalama, Lanelet2 yol haritası. Tam pist otonom sürüşü henüz doğrulanmadı.",
+          "next": "Konumlamayı bitirmek, ardından rota takibi, engel algılama, STOP/turuncu çizgi ve 3,5 m durma görevi."
+        },
+        "status": [
+          {
+            "t": "Polonya'daki yarışma pisti Gazebo'da 1:1",
+            "s": "ok"
+          },
+          {
+            "t": "Vaccino'nun mekanik ve fiziksel modeli simülasyonda",
+            "s": "ok"
+          },
+          {
+            "t": "LiDAR, IMU, GPS/RTK, kamera, enkoder simülasyonu",
+            "s": "ok"
+          },
+          {
+            "t": "Sensör füzyonu ve konumlama algoritmaları",
+            "s": "ok"
+          },
+          {
+            "t": "FAST-LIO2, SLAM, harita optimizasyonu",
+            "s": "ok"
+          },
+          {
+            "t": "Manuel sürüşle LiDAR PCD haritası",
+            "s": "ok"
+          },
+          {
+            "t": "Otomatik Lanelet2 yol haritası",
+            "s": "ok"
+          },
+          {
+            "t": "ROS 2, RViz2, sensör kayıtları",
+            "s": "ok"
+          },
+          {
+            "t": "GPS kesintisi ve hatalı konum testleri",
+            "s": "ok"
+          },
+          {
+            "t": "Pistin tamamının PCD haritası",
+            "s": "doing"
+          },
+          {
+            "t": "Açık alanlarda konumlama doğruluğu",
+            "s": "doing"
+          },
+          {
+            "t": "PCD + Lanelet2 üzerinde kendi konumunu bulma",
+            "s": "doing"
+          },
+          {
+            "t": "Sensör gecikmelerini azaltma",
+            "s": "doing"
+          },
+          {
+            "t": "Otonom rota takibi",
+            "s": "next"
+          },
+          {
+            "t": "LiDAR ile engel algılama ve kaçınma",
+            "s": "next"
+          },
+          {
+            "t": "Kamera ile STOP tabelası ve turuncu çizgi",
+            "s": "next"
+          },
+          {
+            "t": "Çizgiden önceki 3,5 m'de tam durup yeniden kalkma",
+            "s": "next"
+          },
+          {
+            "t": "Acil durdurma ve güvenlik (yazılım tarafı)",
+            "s": "next"
+          },
+          {
+            "t": "Enerji verimliliği optimizasyonu",
+            "s": "next"
+          },
+          {
+            "t": "1,33 km'lik pistin tamamen otonom bitirilmesi",
+            "s": "next"
+          }
+        ]
+      },
+      {
+        "id": "simulation",
+        "label": "Simülasyon ve dijital ikiz",
+        "description": "Polonya'daki yarışma pisti Gazebo'ya 1:1 ölçekte aktarıldı. İçinde, mekanik ekibin CAD modelinden otomatik üretilen Vaccino dijital ikizi, gerçek sensör konumlarıyla sürülüyor.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/dijital-ikiz.svg",
+            "alt": "CAD montajından URDF ve MJCF modeline, sensör çerçevelerine ve Gazebo pistine giden üretim akışı",
+            "caption": "Dijital ikiz akışı: CAD → simülasyon paketi → Gazebo."
+          }
+        ],
+        "notes": {
+          "purpose": "Algoritmaları araç ve sensörler gelmeden, gerçek pist geometrisinde ve gerçek araç fiziğiyle geliştirmek ve tekrar tekrar test etmek.",
+          "method": "Gazebo + ROS 2. Araç modeli (URDF ve MuJoCo MJCF), CAD montajından betikle üretilen 'sim v7' paketi: iz 1,08 m, dingil 2,0 m, teker oranları ön 8,5 / arka 11,2 kN/m, dönüş yarıçapı 5,65 m, direksiyon stoperi ±24,5°, kabuk meshi ve sensör çerçeveleri (lidar_link, zed2i_link, ayna kameraları, GPS, IMU). Direksiyon (τ 0,10 s, 60°/s) ve fren (ölü zaman 0,15 s, τ 0,20 s) gecikmeleri modelde.",
+          "result": "Pist, araç ve bütün sensörler simülasyonda çalışıyor; araç manuel sürülerek haritalama yapıldı. Aktüatör gecikmeleri şimdilik varsayım; donanım geldiğinde ölçülecek.",
+          "next": "Tam tur otonom sürüşü simülasyonda doğrulamak; ardından aynı kodu araca taşımak."
+        }
+      },
+      {
+        "id": "localization",
+        "label": "Konumlama ve harita",
+        "description": "Araç nerede? FAST-LIO2 ile LiDAR ve IMU birleştirilerek nokta bulutu haritası (PCD) çıkarılıyor; Lanelet2 yol haritası bu haritadan otomatik oluşturuluyor. Araç, sürüş sırasında bu iki harita üzerinde kendi konumunu buluyor.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/sensor-yerlesimi.svg",
+            "alt": "Vaccino v8 yan görünüşünde LiDAR, ZED 2i, ayna kameraları, GPS anteni ve IMU konumları",
+            "caption": "Konumlama ve algılama sensörlerinin araçtaki yerleri (ölçekli)."
+          }
+        ],
+        "notes": {
+          "purpose": "Pistin her noktasında santimetre düzeyinde, GPS kesilse bile süren bir konum bilgisi.",
+          "method": "FAST-LIO2 (LiDAR-ataletsel odometri) + SLAM ve harita optimizasyonu; GPS/RTK, IMU ve teker odometrisinin füzyonu; PCD haritasında eşleştirme ve Lanelet2 şerit topolojisi.",
+          "result": "PCD haritası manuel sürüşle çıkarıldı, Lanelet2 otomatik üretiliyor, GPS kesintisi ve hatalı konum senaryoları test edildi. Tam pist haritası ve açık alan doğruluğu üzerinde çalışılıyor.",
+          "next": "Pistin tamamının haritası, açık alanda konum doğruluğunun iyileştirilmesi ve sensör gecikmelerinin azaltılması."
         }
       },
       {
         "id": "vision",
-        "label": "Görüntü İşleme",
-        "description": "Kamera görüntülerinden şeritleri ve sürüş alanını anlamaya yönelik algılama çalışmalarını keşfet.",
-        "media": [],
+        "label": "Algılama",
+        "description": "LiDAR engelleri, ZED 2i stereo kamera ise STOP tabelasını ve turuncu durma çizgisini algılar. Bu görevler Shell Eco-marathon Bölüm IV otonom görevlerinin çekirdeği.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/sensor-yerlesimi.svg",
+            "alt": "Vaccino v8 yan görünüşünde LiDAR, ZED 2i, ayna kameraları, GPS anteni ve IMU konumları",
+            "caption": "Algılama sensörleri: tavanda LiDAR ve stereo kamera, A direği diplerinde ayna kameraları."
+          }
+        ],
         "notes": {
-          "purpose": "Kamera verisinden araç kontrolünün kullanabileceği yol ve şerit bilgisi çıkarmak.",
-          "method": "Şerit tespiti ve segmentasyon yaklaşımları değerlendirilecek. OpenCV, ön işleme ve şerit tespiti prototipleri için aday araç.",
-          "result": "Doğrulanmış algılama ölçümü veya örnek test kaydı henüz paylaşılmadı.",
-          "next": "Etiketli örnek görüntüleri ve değerlendirme ölçütlerini hazırlamak."
+          "purpose": "Pistteki engelleri, STOP tabelasını ve turuncu çizgiyi zamanında ve güvenilir şekilde tanımak.",
+          "method": "LiDAR nokta bulutunda zemin ayıklama ve kümeleme ile engel tespiti; kamera görüntüsünde tabela ve çizgi tespiti (derin öğrenme ve klasik görüntü işleme adayları), stereo derinlikle mesafe kestirimi. Sensörler aracın tavanında: LiDAR yerden 1,18 m, kamera tavanın önünde.",
+          "result": "Sensör simülasyonu hazır; algılama modülleri sıradaki iş. Doğrulanmış algılama ölçümü henüz yok.",
+          "next": "Simülasyondan ve sahadan etiketli veri toplamak; tespit oranı ve mesafe hatası ölçütlerini tanımlamak."
+        }
+      },
+      {
+        "id": "planning",
+        "label": "Planlama ve kontrol",
+        "description": "Rota Lanelet2 haritası üzerinde planlanır; kontrolcü direksiyon, gaz ve fren komutlarını CAN üzerinden STM32 düğümlerine gönderir. Görev: çizgiden önceki 3,5 metrelik alanda tam durmak ve yeniden kalkmak.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/durma-mesafesi.svg",
+            "alt": "Hıza göre durma mesafesi grafiği; ideal, fren gecikmeli ve algılama gecikmeli eğriler ile 3,5 m durma bölgesi",
+            "caption": "Gecikmeler durma görevini doğrudan etkiler; bu yüzden simülasyona baştan kondu."
+          }
+        ],
+        "notes": {
+          "purpose": "Pisti otonom ve enerji verimli tamamlamak; durma görevini her seferinde 3,5 m bölgenin içinde bitirmek.",
+          "method": "Lanelet2 rota planlama, yanal (direksiyon) ve boyuna (hız) kontrol, enerji-optimal hız profili. Kontrolcü aktüatör gecikmelerini hesaba katar: 15 km/sa hızda yalnızca 0,15 s fren ölü zamanı ≈0,6 m ek yol demektir.",
+          "result": "Araç modeli ve aktüatör dinamiği simülasyonda hazır; rota takibi ve durma mantığı sıradaki iş.",
+          "next": "Rota takibi, durma görevi, ardından enerji verimliliği optimizasyonu."
+        }
+      },
+      {
+        "id": "safety",
+        "label": "Güvenlik",
+        "description": "Güvenlik yazılıma bırakılmaz. Acil durdurma zinciri donanımsaldır; yazılım bunun üstüne ikinci bir katman ekler.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/software/guvenlik-zinciri.svg",
+            "alt": "Acil durdurma seri döngüsü ve pedal öncelikli fren mimarisi şeması",
+            "caption": "Donanımsal güvenlik zinciri ve pedal öncelikli fren."
+          }
+        ],
+        "notes": {
+          "purpose": "Her koşulda aracı durdurabilmek ve emniyet sürücüsünün kontrolü anında geri alabilmesi.",
+          "method": "İç ve dış acil durdurma butonları + dead-man anahtarı, normalde açık kontaktörü seri döngüyle sürer; araya mantık devresi girmez (Madde 37). Pedal ana silindiri rijit bağlıdır, mekik valf sayesinde pedal her zaman otonom freni geçersiz kılar; pedal sensörü otonom modu kapatır (Bölüm IV, 412c). Direksiyon motoru, enerjisizken açılan elektromanyetik kavramayla bağlıdır: araç elle sürülebilir (Madde 32d).",
+          "result": "Donanım mimarisi kurallarla eşleştirilerek tasarlandı. Yazılım tarafındaki güvenlik izleyicisi (zaman aşımı, sensör sağlığı) sıradaki iş.",
+          "next": "Yazılım güvenlik izleyicisi, ardından ilk enerji vermede acil durdurma zincirinin fiziksel testi."
         }
       }
     ],

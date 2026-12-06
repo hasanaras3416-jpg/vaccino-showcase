@@ -293,7 +293,22 @@ function renderSoftware(entry){
   }
   notes.append(make('h3','Mühendislik notları'),list);
   if(entry.id==='simulation') notes.append(link('2B simülasyon ve 3B pist','#/experience/track','text-link'));
-  $('software-showcase').replaceChildren(title,mediaFrame(entry.media,'software-media'),notes);
+  const parts=[title,mediaFrame(entry.media,'software-media'),notes];
+  if(entry.status?.length){
+    const board=make('section',null,'software-status');board.setAttribute('aria-labelledby','software-status-title');
+    const head=make('h3','Yol haritası');head.id='software-status-title';
+    const labels={ok:'Tamamlandı',doing:'Üzerinde çalışılıyor',next:'Sıradaki'};
+    const cols=make('div',null,'software-status-grid');
+    for(const key of ['ok','doing','next']){
+      const items=entry.status.filter(item=>item.s===key);
+      const col=make('div',null,`status-col status-${key}`);
+      const ul=make('ul');
+      for(const item of items)ul.append(make('li',item.t));
+      col.append(make('h4',`${labels[key]} · ${items.length}`),ul);cols.append(col);
+    }
+    board.append(head,cols);parts.splice(2,0,board);
+  }
+  $('software-showcase').replaceChildren(...parts);
 }
 const settings=$('viewer-settings');
 document.addEventListener('click',event=>{
