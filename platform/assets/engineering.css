@@ -285,3 +285,16 @@ body[data-route=autonomy] .screen-heading {
 .elec-flow-section .eyebrow{font-size:.72rem;letter-spacing:.18em;color:#cbb98b;margin:0 0 8px}
 .elec-flow-section h2{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:500;letter-spacing:-.02em;color:#f5f2ed;margin:0 0 6px}
 @media (max-width:900px){.elec-flow-section{padding:0 16px;margin-top:36px}}
+
+/* Yazılım yol haritası */
+.software-status { margin-block:clamp(1.8rem, 4vw, 3rem) 0; }
+.software-status h3 { font-size:clamp(1.5rem, 2.2vw, 2rem); font-weight:450; letter-spacing:-.035em; }
+.software-status-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap:1rem; }
+.status-col { border:1px solid var(--line); background:var(--surface); padding:1rem 1.1rem; border-top:3px solid var(--status, #7d8590); }
+.status-col h4 { margin:0 0 .7rem; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.status-col ul { margin:0; padding:0; list-style:none; display:grid; gap:.5rem; }
+.status-col li { padding-left:1.1rem; position:relative; line-height:1.4; }
+.status-col li::before { content:""; position:absolute; left:0; top:.55em; width:.45rem; height:.45rem; border-radius:50%; background:var(--status, #7d8590); }
+.status-ok { --status:#6fbf8f; }
+.status-doing { --status:#d9a441; }
+.status-next { --status:#7d8590; }
