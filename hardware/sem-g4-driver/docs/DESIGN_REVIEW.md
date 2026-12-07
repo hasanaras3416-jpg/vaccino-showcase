@@ -67,7 +67,9 @@
 | Şönt GND dönüşü | ✅ | Faz başına via ızgarası ile alt GND'ye |
 | Kelvin ölçüm (şönt → kuvvetlendirici) | ✅ | Net-tie ile şönt pedinin iç kenarından; net-tie köprüsü döküm ve diğer yollardan yasak bölgeyle korunuyor |
 | MCU toprağı | ✅ | Üstte GND adası, VSS pinlerine kısa yollar, 9 via, alt katmanda iki kilitli GND kolu ile ana GND'ye |
-| Yalıtım aralığı (48–60 V netleri) | ✅ | 0.6 mm (IPC-2221B, dış katman, kaplamasız, 31–150 V). XL7015'in kendi pinleri istisna (paket pin aralığı) |
+| Yalıtım aralığı (48–60 V netleri) | ✅ | 0.6 mm (IPC-2221B B2, dış katman, kaplamasız, 31–150 V), HV sınıfında 20 net. Açık istisnalar `.kicad_dru`'da: XL7015'in kendi pinleri; aynı fazın yüzen kapı alanı içi (≤ 12 V fark) 0.2 mm; +12V–HB_x 0.5 mm (IPC-2221B A6, 51–100 V). Bkz. REV031_ANALIZ §10.3 |
+| Montaj delikleri | ✅ | Çevresinde Ø8 mm bakırsız bölge; vida/rondela +BATT ya da GND'ye değmez (bağımsız denetim bulgusu, düzeltildi) |
+| Gerber paketi | ✅ | Yalnız 2 bakır katman (iç katman dosyaları çıkarıldı) |
 
 ### 4.3 Isıl tahmin (hesap, ölçüm değil)
 

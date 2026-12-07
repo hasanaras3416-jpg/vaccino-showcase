@@ -27,20 +27,20 @@ Not: KiCad 7 komut satırında ERC (elektriksel kural kontrolü) yok; bu yüzden
 
 ## 2. DRC
 
-`docs/drc_report.txt`: **0 DRC hatası, 0 bağlantısız ped, 0 footprint hatası** (KiCad 7 `kicad-cli pcb drc`, bakır dökümler doldurulmuş hâlde, 2026-12-07, dış inceleme sonrası yeniden yönlendirilmiş kart). **6 uyarı** (`silk_overlap`): 16 mm kondansatörlerin "+" işareti bootstrap diyotlarının silk çerçevesine değiyor. Yalnızca baskı; üretime ve elektriğe etkisi yok.
+`docs/drc_report.txt`: **0 DRC hatası, 0 bağlantısız ped, 0 footprint hatası** (KiCad 7 DRC motoru, `pcbnew.WriteDRCReport`; kicad-cli 7'de `pcb drc` komutu yok. Bakır dökümler doldurulmuş hâlde, 2026-12-07, dış inceleme ve bağımsız denetim düzeltmeleri sonrası). **6 uyarı** (`silk_overlap`): 16 mm kondansatörlerin "+" işareti bootstrap diyotlarının silk çerçevesine değiyor. Yalnızca baskı; üretime ve elektriğe etkisi yok.
 
-Kurallar `.kicad_pro` içinde: en az yol/aralık **0.2 mm** (sinyal yolları 0.25 mm), 48 V netlerinde 0.6 mm aralık, +12V/+5V 0.5 mm yol, delik–delik 0.5 mm, bakır–kenar 0.5 mm, silkscreen kuralları. Tek istisna XL7015'in kendi TO-252-5 pinleri (`kicad/sem-g4-driver.kicad_dru`). Kart 2 oz bakırla sipariş edilecek; üreticinin 2 oz için en ince yol/aralık değeri sipariş öncesi teyit edilmeli.
+Kurallar `.kicad_pro` içinde: en az yol/aralık **0.2 mm** (sinyal yolları 0.25 mm), 48 V netlerinde (HV sınıfı, 20 net) 0.6 mm aralık, +12V/+5V 0.5 mm yol, delik–delik 0.5 mm, bakır–kenar 0.5 mm, montaj deliklerinin çevresinde 4 mm bakırsız bölge, silkscreen kuralları. `kicad/sem-g4-driver.kicad_dru` içindeki açık istisnalar: XL7015'in kendi TO-252-5 pinleri (0.3 mm); aynı fazın yüzen kapı alanı (HB/HO/G/GOFF/SW, aralarında en çok ~12 V) 0.2 mm; +12V ile HB_x arası 0.5 mm (IPC-2221B A6, 51–100 V). Gerekçeler `REV031_ANALIZ.md` §10'da. Kart 2 oz bakırla sipariş edilecek; üreticinin 2 oz için en ince yol/aralık değeri sipariş öncesi teyit edilmeli.
 
-Yönlendirme sonrası tek elle düzeltme: HALL1 hattındaki gereksiz via sıçraması kaldırıldı (SWCLK'ye 0.197 mm kalıyordu), `REV031_ANALIZ.md` §10. Diğer eski elle düzeltmeler artık betiklerde (`pair_route.py`, `stitch_gnd.py`, `gnd_tie.py`). **`tools/build.sh --pcb --force` yeniden yönlendirir ve bu düzeltmeyi siler**; yalnız `--fab` güvenlidir.
+Yönlendirme sonrası elle düzeltmeler (listesi `REV031_ANALIZ.md` §10.4): HALL1 via sıçraması, HALL2_IN köşesi, SHA_P/SHB_P çıkışı, D5/D8/D11 çevresindeki +12V yolları ve via'ları, BUCK12_SW köşegeni, bir GND via'sının 0.06 mm kaydırılması. Montaj deliği yasak bölgeleri ve HV desenleri artık betiklerde. **`tools/build.sh --pcb --force` yeniden yönlendirir ve elle yapılan düzeltmeleri siler**; yalnız `--fab` güvenlidir.
 
 ## 3. Yerleşim ölçümleri
 
 | Ölçüm | Değer |
 |---|---|
-| Yol segmenti | 2 263 (üst 1 582, alt 681), toplam 6.98 m |
-| Yol genişlikleri | 0.2 mm × 6, 0.25 mm × 1 852, 0.3 mm × 30, 0.38 mm × 1, 0.4 mm × 2, 0.5 mm × 363, 0.6 mm × 9; güç bakırı döküm |
-| Via | 726 (0.6/0.3 mm × 429, 0.65/0.3 mm × 252, 0.8/0.4 mm × 45) |
-| GND via'sı | 435 |
+| Yol segmenti | 2 259 (üst 1 579, alt 680), toplam 6.98 m |
+| Yol genişlikleri | 0.2 mm × 6, 0.25 mm × 1 852, 0.3 mm × 30, 0.38 mm × 1, 0.4 mm × 3, 0.5 mm × 359, 0.6 mm × 9; güç bakırı döküm |
+| Via | 719 (0.6/0.3 mm × 422, 0.65/0.3 mm × 251, 0.8/0.4 mm × 46) |
+| GND via'sı | 428 (montaj deliği bölgelerindeki 7 via kaldırıldı) |
 | MCU altındaki GND adası | Ana döküme bağlı (köprü via'sı) |
 | Bileşen | 269 footprint (11 yeni hata ayıklama test noktası pedi dahil), SMD'lerin hepsi üst yüzde |
 | Şönt Kelvin döngü alanı (SHA/SHB/SHC) | 31 / 29 / 30 mm² (önce 410 / 325 / 549 mm²) |

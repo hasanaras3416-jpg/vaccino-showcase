@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,7.0.11+dfsg-1build4*%
-%TF.CreationDate,2026-12-07T02:22:36+00:00*%
+%TF.CreationDate,2026-12-07T02:25:12+00:00*%
 %TF.ProjectId,sem-g4-driver,73656d2d-6734-42d6-9472-697665722e6b,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 7.0.11+dfsg-1build4) date 2026-12-07 02:22:36*
+G04 Created by KiCad (PCBNEW 7.0.11+dfsg-1build4) date 2026-12-07 02:25:12*
 %MOMM*%
 %LPD*%
 G01*

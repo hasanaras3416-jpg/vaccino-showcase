@@ -123,7 +123,7 @@ Varsayımlar: ESR 0.10 Ω (20 kHz), Rth fanla 12 K/W, doğal taşınımda 33 K/W
 4. Isıl: bara NTC'si + bir termokupl kondansatör gövdesine. Fren yüklü motorla 10 A, 15 A, 20 A rms, her biri 10 dk, fan açık ve kapalı. Hedef: bara < 80 °C, kondansatör gövdesi ortam + 15 K'den az.
 5. Ölçülen bara Rth ile §4'teki tahmin karşılaştırılır; MC_I_CONT ve fan eşikleri buna göre ayarlanır.
 
-## 7. Bütün testler (2026-12-06)
+## 7. Bütün testler (2026-12-07, dış inceleme sonrası)
 
 | Test | Sonuç |
 |---|---|
@@ -134,7 +134,8 @@ Varsayımlar: ESR 0.10 Ω (20 kHz), Rth fanla 12 K/W, doğal taşınımda 33 K/W
 | SPICE (akım ölçümü, ESTOP, bootstrap, bölücü, DC link, anahtarlama) | 42 / 42 |
 | Firmware derleme: sürücü (F407) / araç (F103) | 19.9 kB / 6.3 kB, hatasız |
 | Şema doğrulama (verify.py) | Geçti, 269 parça (11 hata ayıklama test noktası dahil) |
-| DRC | 0 hata, 0 bağlantısız, 6 kozmetik uyarı |
+| DRC (HV sınıfı 20 nette etkin) | 0 hata, 0 bağlantısız, 6 kozmetik uyarı |
+| Bağımsız DRC/DFM denetimi | 2 yüksek, 1 orta bulgu düzeltildi; açık kalanlar §10.5 |
 
 ## 8. Maliyet etkisi
 
@@ -144,13 +145,71 @@ Varsayımlar: ESR 0.10 Ω (20 kHz), Rth fanla 12 K/W, doğal taşınımda 33 K/W
 
 - Isıl sayılar tahmindir. İlk kartta §6 ölçülmeden sürekli 20 A'e çıkılmamalı.
 - Genel amaçlı 470 µF kondansatörlerin ESR'si bilinmiyor; alınan markanın datasheet'i kontrol edilmeli, low-ESR seri tercih edilmeli.
-- 2 oz bakırda üreticinin en ince yol/aralık değeri (0.2 mm) teyit edilmeli; bazı üreticiler 2 oz için 0.25 mm ister.
+- 2 oz bakırda üreticinin en ince yol/aralık değeri (0.2 mm) teyit edilmeli; bazı üreticiler 2 oz için 0.25 mm ister. 0.25 mm ile yeniden yönlendirme denendi, 2 katmanda tamamlanmadı (§10.2).
+- M4 pabuç rondelası Ø9 mm'den büyükse dökümle arasındaki pay (0.4 mm) kalmaz (§10.5).
 - Motor parametreleri (R, L, akı) tahmin; eğim sonuçları ölçülen değerlerle yeniden hesaplanmalı.
 - Sürekli %5 eğim motorun sınırında; bu bir sürücü sorunu değil.
+
+## 10. Dış inceleme ve bağımsız denetim (2026-12-07)
+
+Ali Utku'nun kart incelemesindeki öneriler tek tek sorgulandı. Ardından kart, bu oturumdaki çalışmayı görmeyen ayrı bir inceleme ajanına salt okunur olarak denetletildi (DRC + DFM). Ajan geometriyi kendi betikleriyle yeniden ölçtü.
+
+### 10.1 Öneriler, değerlendirme, sonuç
+
+| Öneri | Değerlendirme | Sonuç |
+|---|---|---|
+| ISA (ve diğer akım ölçüm) N/P hatları diferansiyel çift gibi gitmiyor | **Haklı.** Şönt Kelvin hatları otomatik yönlendiriciye bırakılmıştı; P ve N ayrı yollardan gidiyordu. Bu, manyetik alanı toplayan büyük bir döngü demek. | `pair_route.py`: SHx çiftleri ve ISx girişleri 0.25 mm yol / 0.2 mm aralıkla bitişik çizilip kilitleniyor. Algılama hücreleri şöntlerin altına taşındı; SH gövdesi ~30 mm dikey. Döngü alanı SHA/SHB/SHC **410/325/549 → 31/29/30 mm²**. |
+| Paralel giden yollar yok, farklı katmanlarda | Olumlu bir gözlem, eylem gerekmiyor. | — |
+| Bazı yerler çok yakın | **Kısmen.** 0.2 mm, kurallara uygun ve fab sınırı içinde. Ama 2 oz bakır için sınırda (§10.2). İncelemeden asıl çıkan şu oldu: 48 V netlerinin 0.6 mm kuralı hiyerarşik net adlarında hiç uygulanmıyormuş (§10.3). | Desenler düzeltildi; gerçek ihlaller elle açıldı. Default aralığı 0.2 mm'de kaldı (gerekçe §10.2). |
+| Bir yere bağlanmayan, boşuna beslenen GND adaları | **Haklı.** 37 pedsiz döküm parçası vardı. Bazıları tek bir via'ya asılıydı. İki GND pedi (C73, C62) ana dökümden kopuk bir grupta kalmıştı. | `stitch_gnd.py`: 10 mm²'den küçük pedsiz adacıkların boşta kalan via'ları siliniyor, tek via'lı büyük adaya ikinci via ekleniyor. Yeni `gnd_tie.py` kopuk GND pedini izle bağlıyor. Sonuç: pedsiz parça **37 → 24**; kalanlar işlevli via'ların çevresindeki halkalar. Yetim GND grubu 0. |
+| Ayrı agent(lar) aktif DRC/DFM yapsın | **Uygulandı.** Bağımsız bir denetim ajanı çalıştırıldı. KiCad DRC'nin göremediği **3 sorun buldu** (§10.3). | 11 bulgu. 1–3 ve 5 düzeltildi, 8 kısmen düzeltildi; diğerleri §10.5'te. |
+| Ekleyebildiği yerlere troubleshoot için TP | **Haklı.** Analog ve koruma zincirinde ölçüm noktası yoktu. | 11 hata ayıklama TP'si eklendi (ISA/B/C_OUT, VREF_IS, OCP_N, SD_HW, ESTOP_OK, VBUS_SENSE, +3.3VA, 2× GND). PWM TP'leri **eklenmedi**: LQFP-100 çevresinde fan-out'u kapatıp kartı yönlendirilemez yaptılar. PWM, IR2110S'in HIN/LIN pinlerinden problanır. TP koordinatları `MANUFACTURING.md`'de. |
+
+### 10.2 Neden 0.25 mm aralığa geçilmedi
+
+Freerouting 0.25 mm aralıkla iki stratejiyle denendi. İki denemede de 23–35 bağlantı yönlendirilemeden kaldı: 2 katman, LQFP-100 (0.5 mm adım) ve yoğun analog bölge. 0.2 mm, JLC/PCBWay'in 1 oz standart sınırının (0.09–0.1 mm) belirgin üstünde. 2 oz için üreticiler genelde 0.2 mm (8 mil) ister, yani sınırdayız. **Sipariş öncesi üreticiye 2 oz minimum aralık sorulmalı.** 0.25 mm şart koşulursa ya 1 oz'a dönülür (akım/ısıl hesap yeniden yapılır) ya da 4 katmana geçilir.
+
+### 10.3 Bağımsız denetimin bulduğu ve DRC'nin göremediği sorunlar
+
+1. **Montaj deliklerinde bakır (YÜKSEK).** M3 NPTH delikler dökümle çevriliydi; H1/H5/H6'da B.Cu'da +BATT delik kenarına 0.25 mm mesafedeydi. Metal vida ya da rondela 48 V'u GND'ye yalnızca lehim maskesi üzerinden ayırıyordu. Netsiz delik olduğu için DRC bunu ihlal saymıyordu. **Düzeltme:** `route_power.py` her deliğin çevresine iki katmanda Ø8 mm (r = 4 mm) yasak bölge koyuyor (döküm, iz, via). İçeride kalan 7 GND via'sı kaldırıldı. HALL2_IN köşesi bölgenin dışına alındı.
+2. **Gerber paketinde iç katmanlar (YÜKSEK).** `In1_Cu`/`In2_Cu` dosyaları zip'teydi; fab kartı 4 katman diye fiyatlayabilirdi. **Düzeltme:** `gen_fab.py` yalnız F/B bakırı çiziyor; zip yeniden üretildi ve içeriği kontrol edildi.
+3. **HV sınıfı fiilen uygulanmıyordu (ORTA).** `HB_*` gibi desenler `/Üç fazlı güç katı/HB_A` gibi hiyerarşik adları yakalamıyordu. Bu yüzden HV sınıfında yalnız +BATT ve SW_x vardı. Önceki "DRC 0 hata" sonucu bu açıdan **yanıltıcıydı**. **Düzeltme:** `*/` önekli desenler eklendi; HV sınıfı artık 20 net (+BATT, SW_x, HB_x, HO_x, G_xH, GOFF_xH, SNB_x, BUCK12_SW). İlk DRC **83 ihlal** verdi. Sınıflandırma:
+   - **49'u aynı fazın yüzen kapı alanı içinde** (ör. HO_A–GOFF_AH, HB_B–HO_B). Bu netlerin hepsi SW_x üzerinde yüzer ve birbirlerinden en çok bootstrap gerilimi (~12 V) kadar farklıdır. 0.6 mm burada gereksiz. `.kicad_dru`'ya faz başına açık bir **0.2 mm** kuralı yazıldı.
+   - **Gerçek gerilim farkı olanlar elle açıldı:**
+     - G_BH/G_CH kapı direnci (R26/R36) ile SHA_P/SHB_P Kelvin hattı arası 0.275 → ≥ 0.6 mm. Kapı düğümünün yüksek dv/dt'si ölçüm hattına kuplajlanmasın diye.
+     - +12V ile HB_A/HB_C arası 0.25–0.31 → ≥ 0.6 mm (D5/D11 çevresindeki yol ve via yerleri değişti).
+     - +12V ile HB_B arası 0.43 → ≥ 0.6 mm (D8 via'sı C29'un altına alındı).
+     - BUCK12_SW'nin U1 GND tırnağının köşesine 0.226 mm geçmesi → ≥ 0.6 mm (köşegen 0.77 mm kaydırıldı). Önceki U1 istisnası bunu "paket pin aralığı" diye örtüyordu; aslında bir yönlendirme hatasıydı.
+     - D2'nin SW pedine 0.578 mm kalan GND via'sı 0.06 mm kaydırıldı.
+     - GND dökümünün HV netlere yaklaştığı ~20 nokta, yeniden doldurmada kendiliğinden 0.6 mm'ye çekildi.
+   - **Tek bilinçli istisna:** D8 katot pedi (HB_B) ile +12V yolu. Yolun yanında SD_HW geçtiği için yol kaydırılamadı. Yol 0.5 → 0.4 mm inceltildi (yalnız bootstrap şarj akımı taşıyor, ortalama birkaç mA), aralık ~0.53 mm oldu. HB, faz yüksekken +12V'a göre ~48 V, GND'ye göre ~60 V. IPC-2221B Tablo 6-1 A6 (kaplamasız bileşen ucu, 51–100 V) 0.5 mm istiyor. `.kicad_dru`'da +12V–HB_x için **0.5 mm** kuralı olarak yazıldı. Değer sipariş öncesi standardın güncel tablosundan bir kez daha teyit edilmeli.
+
+Sonuç: HV sınıfı 20 nette etkin. **DRC 0 hata, 0 bağlantısız, 6 kozmetik silk uyarısı.**
+
+### 10.4 Elle yapılan düzeltmeler (yeniden yönlendirmede kaybolur)
+
+`build.sh --pcb --force` kartı sıfırdan yönlendirir ve bunları siler. Yalnız `--fab` güvenlidir.
+
+- HALL1: gereksiz via sıçraması kaldırıldı (SWCLK'ye 0.197 mm kalıyordu).
+- HALL2_IN: H4 yasak bölgesinin dışına alındı.
+- SHA_P/SHB_P çıkışı: R26/R36 pedinden uzaklaştırıldı.
+- +12V: D5 dolanımı, D8 ve D11 via'ları, D8 köşegeni 0.4 mm.
+- BUCK12_SW köşegeni; D2 yanındaki GND via'sı.
+- ISB_N: geri besleme kolunun eklemindeki 0.02 mm yarık (asit tuzağı) kaldırıldı; kol pair hattına dik bağlanıyor.
+
+### 10.5 Açık kalanlar (rev 0.4)
+
+- **IS çiftlerinin asimetrisi.** `pair_route.py` kondansatörden yükseltece kadarki bölümü çift çiziyor. Ama 4.7k/47 pF geri besleme parçaları yükseltecin yanında değil, algılama hücresinde. Bu yüzden N tarafında ayrı bir kol var (ISB_N'de ~17 mm, B.Cu'da). Sinyal 1 nF ile süzülmüş ve düşük frekanslı olduğu için etkisi ofset/ortak mod düzeyinde. Ofset firmware açılışta, köprü kapalıyken kalibre ediliyor (`mc.c`). rev 0.4: geri besleme parçalarını yükseltece taşımak.
+- **2 oz minimum aralık** üreticiye sorulacak (§10.2).
+- **Pabuç rondelası.** J1–J5 çevresinde döküm, Ø9 rondelaya 0.4 mm pay bırakıyor. Daha büyük rondela kullanılacaksa maske altından temas olur; rondela ölçüsü teyit edilmeli.
+- **Test noktaları.** TP16 (GND), C4'ün (Ø16 mm) gövdesine yakın; prob açısı dar. TP1 (+BATT) ile TP2 (+12V) arası 2.95 mm; problar arasında dikkat.
+- **SH çıkışındaki 45° köşeler.** Bulgu 8'deki iki dar köşe SHA_P/SHB_P yeniden çizilirken kalktı. Kalan dar açılar ped veya via bakırı içinde ve etkisiz.
+- **6 silk uyarısı** (kozmetik) ve J1–J5 dikiş via'larındaki 0.15 mm halka (fab minimumunda).
 
 ## Kaynaklar
 
 - Infineon IR2110(S) datasheet, PD60147: pin dizilimi (s. 4), IO± 2.0 A min / 2.5 A tipik, ton/toff 120/94 ns, VDD 3.3–20 V lojik.
 - Infineon IR2104(S) datasheet: IO+ 0.21 A / IO− 0.36 A tipik, dahili 520 ns dead-time.
 - Infineon IRFB4110 datasheet: Qg, Qgs, Qgd, Vgs(th) 2.0–4.0 V, Rds(on).
+- IPC-2221B Tablo 6-1: iletkenler arası elektriksel aralık (B2 kaplamasız dış katman 31–150 V: 0.6 mm; B4 kalıcı polimer kaplamalı: 0.13 mm; A6 kaplamasız bileşen ucu 51–100 V: 0.5 mm).
 - Tedarik: direnc.net (IR2110S, 39.70 TL), Özdisan (IR2184S, 2500 adetlik minimum sipariş), tunelkom ve Karaköy satıcıları (470 µF/100 V 16×31.5 mm). Bağlantılar [TEDARIK.md](TEDARIK.md)'de.

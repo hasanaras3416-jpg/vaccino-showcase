@@ -28,6 +28,7 @@ Yurt içi üreticilerin tipik 2 katman sınırları 0.15 / 0.15 mm yol/aralık, 
 | En ince yol / aralık | **0.2 / 0.2 mm** (sinyal 0.25 mm), +12V/+5V 0.5 mm, 48 V netleri 0.5 mm yol / **0.6 mm aralık** |
 | Via delik / çap | 0.3 / 0.6–0.65 mm, 0.4 / 0.8 mm (güç) |
 | Delik–delik aralığı | ≥ 0.5 mm (DRC) |
+| Montaj delikleri (M3, NPTH) | Çevresinde iki katmanda Ø8 mm bakırsız bölge (vida/rondela hiçbir nete değmez) |
 | Bakır–kenar | ≥ 0.5 mm (DRC) |
 | Silkscreen–ped | Silkscreen pedin üzerine binmiyor (DRC) |
 | Courtyard çakışması | 0 |
@@ -37,7 +38,7 @@ Yurt içi üreticilerin tipik 2 katman sınırları 0.15 / 0.15 mm yol/aralık, 
 
 | Dosya | Üreticiye |
 |---|---|
-| `SEM-G4_gerber.zip` | PCB siparişi: Gerber katmanları (2 bakır, maske, silkscreen, kenar) + PTH/NPTH delik dosyaları |
+| `SEM-G4_gerber.zip` | PCB siparişi: Gerber katmanları (yalnız F/B bakır, maske, pasta, silkscreen, kenar; iç katman dosyası yok) + PTH/NPTH delik dosyaları |
 | `SEM-G4_BOM_JLC.csv` | Montaj BOM'u: Comment, Designator, Footprint, MPN |
 | `SEM-G4_CPL.csv` | Montaj: SMD parça konumları ve açıları |
 
@@ -97,13 +98,13 @@ Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister). Yerleşim veya şem
 
 ```bash
 cd hardware/sem-g4-driver/tools
-# DİKKAT: rev 0.3.1 kartında yönlendirme sonrası bir elle düzeltme var (HALL1 via'sı, REV031_ANALIZ.md §10).
+# DİKKAT: rev 0.3.1 kartında yönlendirme sonrası elle düzeltmeler var (liste: REV031_ANALIZ.md §10.4).
 # --pcb --force bunu siler; yalnızca Gerber yenilemek için ./build.sh --fab kullanın.
 # Freerouting rastgele; her çalıştırma farklı sonuç verir, sonuç DRC ile kontrol edilmeli (~40 dk).
 ./build.sh --pcb --force --fr     # yerleşim -> güç bakırı -> Freerouting -> temizlik -> pah -> GND dikiş via'ları -> DRC -> Gerber
 ```
 
-Akış: `route_power.py` güç bakırını, Kelvin bağlantılarını, MCU altındaki GND adasını ve yasak bölgeleri (net-tie köprüleri, MCU gövdesi altı) çizip kilitler. `pair_route.py` şönt Kelvin hatlarını (SHx_P/N) ve yükselteç girişlerini (ISx_P/N) 0.25 mm yol / 0.2 mm aralıklı bitişik çift olarak çizip kilitler. Kalan sinyallerin hepsini Freerouting çizer (`autoroute_fr.py`, `ses_import.py`; varsayılan aralık 0.2 mm, `FR_CLEARANCE=250` ile 0.25 mm denenebilir). Sonra sırasıyla `cleanup_pcb.py` (kenara çok yakın via'ları içeri alır, 0.2 mm altındaki daralmaları genişletir, boşta kalan via/yolları siler), `chamfer_corners.py` (dik köşelere 45° pah), `fix_holes.py` (delik aralığı) `stitch_gnd.py` (2 katmanda üst ve alt GND dökümlerini 3 mm ızgarada via'larla birleştirir; pedsiz 10 mm²'den küçük adacıkları beslemez, tek via'ya asılı büyük adacığa ikinci via koyar) ve `gnd_tie.py` (ana dökümden kopuk kalmış bir GND pedini izle bağlar) çalışır. Her adım KiCad DRC'si ile kontrol edilir.
+Akış: `route_power.py` güç bakırını, Kelvin bağlantılarını, MCU altındaki GND adasını ve yasak bölgeleri (net-tie köprüleri, MCU gövdesi altı) ve montaj deliklerinin çevresindeki Ø8 mm bakır yasak bölgelerini çizip kilitler. `pair_route.py` şönt Kelvin hatlarını (SHx_P/N) ve yükselteç girişlerini (ISx_P/N) 0.25 mm yol / 0.2 mm aralıklı bitişik çift olarak çizip kilitler. Kalan sinyallerin hepsini Freerouting çizer (`autoroute_fr.py`, `ses_import.py`; varsayılan aralık 0.2 mm, `FR_CLEARANCE=250` ile 0.25 mm denenebilir). Sonra sırasıyla `cleanup_pcb.py` (kenara çok yakın via'ları içeri alır, 0.2 mm altındaki daralmaları genişletir, boşta kalan via/yolları siler), `chamfer_corners.py` (dik köşelere 45° pah), `fix_holes.py` (delik aralığı) `stitch_gnd.py` (2 katmanda üst ve alt GND dökümlerini 3 mm ızgarada via'larla birleştirir; pedsiz 10 mm²'den küçük adacıkları beslemez, tek via'ya asılı büyük adacığa ikinci via koyar) ve `gnd_tie.py` (ana dökümden kopuk kalmış bir GND pedini izle bağlar) çalışır. Her adım KiCad DRC'si ile kontrol edilir.
 
 ## 7. Yasal / kurumsal not
 
