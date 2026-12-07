@@ -15,7 +15,7 @@ VIA_D, VIA_H = 0.6, 0.3
 VIA_COST = 8.0
 MAX_EXPAND = 2000000
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
-CLASS_CLR = {"Default": 0.15, "HV": 0.6, "Power": 0.15, "USB": 0.15}
+CLASS_CLR = {"Default": 0.2, "HV": 0.6, "Power": 0.25, "USB": 0.2}   # = gen_pcb.py net classes (DRC)
 MARGIN = 0.01
 
 
@@ -57,7 +57,7 @@ class Router:
 
     # ------------------------------------------------------------ geometry
     def clr(self, a, b):
-        return max(CLASS_CLR.get(self.cls.get(a, "Default"), 0.15), CLASS_CLR.get(self.cls.get(b, "Default"), 0.15))
+        return max(CLASS_CLR.get(self.cls.get(a, "Default"), 0.2), CLASS_CLR.get(self.cls.get(b, "Default"), 0.2))
 
     def width_for(self, code):
         n = self.netname[code].split("/")[-1]
@@ -186,7 +186,7 @@ class Router:
         grids = {L: np.zeros((self.H, self.W), np.int32) for L in LAYERS}
         own = {L: np.zeros((self.H, self.W), np.int32) for L in LAYERS}
         for code, kind, layers, geom, hole in self.obs:
-            d = max(clr_self, CLASS_CLR.get(self.cls.get(code, "Default"), 0.15)) + w / 2 + MARGIN
+            d = max(clr_self, CLASS_CLR.get(self.cls.get(code, "Default"), 0.2)) + w / 2 + MARGIN
             if code == 0:
                 d = max(d, 0.3 + w / 2)
             r = self.raster(kind, geom, d)
@@ -224,7 +224,7 @@ class Router:
     def via_grid(self, clr_self):
         g = np.zeros((self.H, self.W), np.int32)
         for code, kind, layers, geom, hole in self.obs:
-            d = max(clr_self, CLASS_CLR.get(self.cls.get(code, "Default"), 0.15)) + VIA_D / 2 + MARGIN
+            d = max(clr_self, CLASS_CLR.get(self.cls.get(code, "Default"), 0.2)) + VIA_D / 2 + MARGIN
             if hole:
                 d = max(d, 0.5 + VIA_H / 2 + 0.4)
             r = self.raster(kind, geom, d)
@@ -246,7 +246,7 @@ class Router:
 
     def profile(self, code):
         w = self.width_for(code)
-        c = CLASS_CLR.get(self.cls.get(code, "Default"), 0.15)
+        c = CLASS_CLR.get(self.cls.get(code, "Default"), 0.2)
         key = (w, c)
         if key not in self.profiles:
             self.profiles[key] = (self.build_profile(w, c), self.via_grid(c), w, c)
@@ -256,7 +256,7 @@ class Router:
         """Add a new item to every cached profile."""
         self.obs.append((code, kind, layers, geom, hole))
         for (w, c), (grids, vg, _, _) in self.profiles.items():
-            d = max(c, CLASS_CLR.get(self.cls.get(code, "Default"), 0.15)) + w / 2 + MARGIN
+            d = max(c, CLASS_CLR.get(self.cls.get(code, "Default"), 0.2)) + w / 2 + MARGIN
             r = self.raster(kind, geom, d)
             if r is not None:
                 iy, ix, mask = r
@@ -264,7 +264,7 @@ class Router:
                     sub = grids[L][iy:iy + mask.shape[0], ix:ix + mask.shape[1]]
                     cur = sub[mask]
                     sub[mask] = np.where(cur == 0, code, np.where(cur == code, code, -1))
-            d = max(c, CLASS_CLR.get(self.cls.get(code, "Default"), 0.15)) + VIA_D / 2 + MARGIN
+            d = max(c, CLASS_CLR.get(self.cls.get(code, "Default"), 0.2)) + VIA_D / 2 + MARGIN
             if hole:
                 d = max(d, 0.5 + VIA_H / 2 + 0.4)
             r = self.raster(kind, geom, d)
