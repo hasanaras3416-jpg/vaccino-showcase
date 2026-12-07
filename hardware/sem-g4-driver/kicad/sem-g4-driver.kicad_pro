@@ -246,6 +246,30 @@
     "netclass_patterns": [
       {
         "netclass": "HV",
+        "pattern": "*/BUCK12_SW"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "*/SNB_*"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "*/GOFF_?H"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "*/G_?H"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "*/HO_*"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "*/HB_*"
+      },
+      {
+        "netclass": "HV",
         "pattern": "+BATT"
       },
       {

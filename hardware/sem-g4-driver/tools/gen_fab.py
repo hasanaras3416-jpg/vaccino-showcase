@@ -8,7 +8,7 @@ import csv, os, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(__file__))
 from gen_sch import build
 
-LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 
 
 def run(*args):

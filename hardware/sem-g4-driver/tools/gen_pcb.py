@@ -156,7 +156,9 @@ def write_project(path):
                     netclass("Power", 0.25, 0.5, 0.8, 0.4)],   # supply rails (GND: pours + default)
         "meta": {"version": 3},
         "netclass_patterns": [{"netclass": "HV", "pattern": p} for p in
-                              ["+BATT", "SW_*", "HB_*", "HO_*", "G_?H", "GOFF_?H", "SNB_*", "BUCK12_SW"]] +
+                              # hierarchical sheet nets carry a "/Sheet name/" prefix: match both
+                              ["+BATT", "SW_*"] + [q + n for n in ("HB_*", "HO_*", "G_?H", "GOFF_?H", "SNB_*", "BUCK12_SW")
+                                                   for q in ("", "*/")]] +
                              [{"netclass": "Power", "pattern": p} for p in ["+12V", "+5V"]],
     }
     pro["board"] = {"design_settings": {"rules": {
@@ -385,6 +387,21 @@ def main(netfile, out):
             f.write('(rule "XL7015 package pin pitch %s"\n  (constraint clearance (min 0.3mm))\n'
                     '  (condition "A.insideCourtyard(\'%s\') && B.insideCourtyard(\'%s\') && '
                     '(A.NetClass == \'HV\' || B.NetClass == \'HV\')"))\n' % (ref, ref, ref))
+        # Floating high-side domain of one phase: HB_x (bootstrap), HO_x, G_xH, GOFF_xH and SW_x all ride
+        # on SW_x and stay within ~12 V of each other (bootstrap voltage).  The 0.6 mm HV clearance is meant
+        # for 48 V against ground-referenced copper, not for these nets against each other; inside one
+        # domain the default 0.2 mm applies.  Different phases and +12V / GND / the Kelvin lines keep 0.6 mm.
+        # +12V (gate-drive supply) against a bootstrap node HB_x: up to 48 V + 12 V = 60 V when the phase is
+        # high.  IPC-2221B table 6-1 asks 0.5 mm for an uncoated component termination at 51-100 V (A6);
+        # one +12V track runs 0.53 mm from the D8 cathode pad and cannot move (SD_HW beside it).
+        f.write('(rule "+12V - önyükleme düğümü (IPC-2221B A6, 51-100 V)"\n  (constraint clearance (min 0.5mm))\n'
+                '  (condition "(A.NetName == \'+12V\' && B.NetName == \'*HB_?\') || '
+                '(B.NetName == \'+12V\' && A.NetName == \'*HB_?\')"))\n')
+        for ph in "ABC":
+            dom = ["*HB_%s" % ph, "*HO_%s" % ph, "*G_%sH" % ph, "*GOFF_%sH" % ph, "*SW_%s" % ph]
+            side = lambda s: "(" + " || ".join("%s.NetName == '%s'" % (s, n) for n in dom) + ")"
+            f.write('(rule "Faz %s yüzen kapı alanı"\n  (constraint clearance (min 0.2mm))\n'
+                    '  (condition "%s && %s"))\n' % (ph, side("A"), side("B")))
     # zones are filled in a separate step (fill_zones.py) on a board loaded from disk
     print("PCB: %d footprint, %d net -> %s" % (len(board.GetFootprints()), len(netinfo), out))
     if overflow:

@@ -65,6 +65,14 @@ def keepout(layer, pts, tracks=True, vias=False, pour=False):
     return z
 
 
+HOLE_KEEPOUT_R = 4.0   # mm: M3 screw head 5.5 mm, washer 7 mm, plus margin
+
+
+def hole_ring(fp, r=HOLE_KEEPOUT_R, n=24):
+    cx, cy = pcbnew.ToMM(fp.GetPosition().x) - OX, pcbnew.ToMM(fp.GetPosition().y) - OY
+    return [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
 def rect(x0, y0, x1, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
@@ -302,6 +310,13 @@ def main(path):
 
     # --- MCU: GND island under the LQFP body; every VSS pin gets a short track inwards to it, and
     #     the island has vias to the bottom GND pour (fine-pitch pins cannot be reached by a pour) ---
+    # M3 mounting holes are bare (NPTH): keep all copper 4 mm from the centre on both sides, so the
+    # screw head / washer / standoff (and the heatsink-bar screws) sit on bare laminate instead of
+    # bridging +BATT on the bottom to GND on the top through the solder mask (dış DFM denetimi)
+    for fp in board.GetFootprints():
+        if fp.GetReference().startswith("H") and str(fp.GetFPID().GetLibItemName()).startswith("MountingHole"):
+            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                keepout(layer, hole_ring(fp), tracks=True, vias=True, pour=True)
     for fp in board.GetFootprints():
         if fp.GetValue() != "STM32F407VGT6":
             continue

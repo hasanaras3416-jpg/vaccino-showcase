@@ -2,3 +2,15 @@
 (rule "XL7015 package pin pitch U1"
   (constraint clearance (min 0.3mm))
   (condition "A.insideCourtyard('U1') && B.insideCourtyard('U1') && (A.NetClass == 'HV' || B.NetClass == 'HV')"))
+(rule "+12V - önyükleme düğümü (IPC-2221B A6, 51-100 V)"
+  (constraint clearance (min 0.5mm))
+  (condition "(A.NetName == '+12V' && B.NetName == '*HB_?') || (B.NetName == '+12V' && A.NetName == '*HB_?')"))
+(rule "Faz A yüzen kapı alanı"
+  (constraint clearance (min 0.2mm))
+  (condition "(A.NetName == '*HB_A' || A.NetName == '*HO_A' || A.NetName == '*G_AH' || A.NetName == '*GOFF_AH' || A.NetName == '*SW_A') && (B.NetName == '*HB_A' || B.NetName == '*HO_A' || B.NetName == '*G_AH' || B.NetName == '*GOFF_AH' || B.NetName == '*SW_A')"))
+(rule "Faz B yüzen kapı alanı"
+  (constraint clearance (min 0.2mm))
+  (condition "(A.NetName == '*HB_B' || A.NetName == '*HO_B' || A.NetName == '*G_BH' || A.NetName == '*GOFF_BH' || A.NetName == '*SW_B') && (B.NetName == '*HB_B' || B.NetName == '*HO_B' || B.NetName == '*G_BH' || B.NetName == '*GOFF_BH' || B.NetName == '*SW_B')"))
+(rule "Faz C yüzen kapı alanı"
+  (constraint clearance (min 0.2mm))
+  (condition "(A.NetName == '*HB_C' || A.NetName == '*HO_C' || A.NetName == '*G_CH' || A.NetName == '*GOFF_CH' || A.NetName == '*SW_C') && (B.NetName == '*HB_C' || B.NetName == '*HO_C' || B.NetName == '*G_CH' || B.NetName == '*GOFF_CH' || B.NetName == '*SW_C')"))
