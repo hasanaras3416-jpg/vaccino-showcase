@@ -133,7 +133,7 @@ Varsayımlar: ESR 0.10 Ω (20 kHz), Rth fanla 12 K/W, doğal taşınımda 33 K/W
 | C ↔ Python çapraz protokol testi | OK |
 | SPICE (akım ölçümü, ESTOP, bootstrap, bölücü, DC link, anahtarlama) | 42 / 42 |
 | Firmware derleme: sürücü (F407) / araç (F103) | 19.9 kB / 6.3 kB, hatasız |
-| Şema doğrulama (verify.py) | Geçti, 275 parça (17 test noktası dahil) |
+| Şema doğrulama (verify.py) | Geçti, 269 parça (11 hata ayıklama test noktası dahil) |
 | DRC | 0 hata, 0 bağlantısız, 6 kozmetik uyarı |
 
 ## 8. Maliyet etkisi

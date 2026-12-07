@@ -45,7 +45,7 @@
 
 | Kontrol | Sonuç | Kanıt |
 |---|---|---|
-| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 275 bileşen | `tools/verify.py` |
+| Netlist tasarım amacıyla aynı (açık/kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint) | ✅ 269 bileşen | `tools/verify.py` |
 | MCU pin fonksiyonları (TIM1 CH1–3 + CH1N–3N (PE8/10/12) + BKIN, fan PD15, ADC1/2/3, USART3, CAN1, I2C1, SWD) | ✅ | `PLAN.md` Bölüm 4 pin haritası |
 | XL7015, MP1584EN, AMS1117 değerleri | ✅ | Datasheet uygulama devreleri (`PLAN.md` 3.7) |
 | Akım ölçüm ofseti (VREF 1.65 V, tamponlu) | ✅ | SPICE 1.649 V |
@@ -80,11 +80,14 @@
 
 | Ölçüm | Değer | Yorum |
 |---|---|---|
-| Yol uzunluğu | 6.91 m, 2 182 segment (üst 1 509, alt 673) | 2 katman için makul |
-| En ince yol | 0.2 mm (yalnızca 9 kısa segment, ped çıkışlarında) | Sinyal yollarının geneli 0.25 mm |
-| Via | 740 adet; 437'si GND | Güç via'ları 0.8/0.4 mm |
+| Yol uzunluğu | 6.98 m, 2 263 segment (üst 1 582, alt 681) | 2 katman için makul |
+| Şönt Kelvin hatları | 0.25 mm / 0.2 mm aralıklı bitişik çift, her faz ~30 mm, döngü alanı 29–31 mm² (önce 325–549 mm²) | Dış inceleme önerisi; `pair_route.py`. Filtre hücreleri şöntlerin altına taşındı |
+| Yükselteç girişleri (ISx_P/N) | Bitişik çift, 10–15 mm | 1 nF fark kondansatöründen yükseltece |
+| En ince yol | 0.2 mm (yalnızca 6 kısa segment, ped çıkışlarında) | Sinyal yollarının geneli 0.25 mm |
+| Via | 726 adet; 435'i GND | Güç via'ları 0.8/0.4 mm |
 | 90° / dar açılı köşe | Pah kırıldı (2 geçiş) | Üretim ve EMI için |
 | MCU GND adası | Ana döküme bağlı (köprü via'sı, `stitch_gnd.py`) | Kristal ve ayırma kapasitörleri bu adada |
+| GND adacıkları | Pedsiz parça 37 → 24; pedsiz < 10 mm² adacıklar artık beslenmiyor, kalanlar işlevli via'ların halkası | Dış inceleme önerisi |
 
 ### 4.5 Üretilebilirlik (DFM)
 
@@ -112,7 +115,7 @@
 
 | Öğe | Durum |
 |---|---|
-| Test noktaları | +BATT, +12V, +5V, +3V3, GND (Ø1.5 mm ped) |
+| Test noktaları | +BATT, +12V, +5V, +3V3, GND + 11 hata ayıklama noktası: ISA/ISB/ISC_OUT, VREF_IS, OCP_N, SD_HW, ESTOP_OK, VBUS_SENSE, +3.3VA, 2× GND (Ø1.5 mm ped; tablo `MANUFACTURING.md` §5) |
 | Programlama / hata ayıklama | 1×5 2.54 mm SWD, ST-Link V2 ile dişi-dişi jumper kablo |
 | Durum göstergesi | PWR, RUN, FAULT LED'leri |
 | İlk enerji verme prosedürü | `PLAN.md` Bölüm 8, `MANUFACTURING.md` Bölüm 5 |

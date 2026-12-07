@@ -46,7 +46,7 @@ Ayrıntı: Rev 0.3.1 Analizi.
 
 | Aşama | Durum |
 |---|---|
-| Devre şeması | ✅ Tamamlandı, otomatik doğrulamadan geçti (275 parça) |
+| Devre şeması | ✅ Tamamlandı, otomatik doğrulamadan geçti (269 parça) |
 | Kart çizimi (PCB) | ✅ Tamamlandı; tasarım kuralları kontrolü 0 hata |
 | Kartın yazılımı | ✅ Yeni işlemciye taşındı, derleniyor; sanal ortamda 18 sürüş senaryosu (49 kontrol) geçti |
 | Devre simülasyonları | ✅ 42 kontrolün hepsi geçti |

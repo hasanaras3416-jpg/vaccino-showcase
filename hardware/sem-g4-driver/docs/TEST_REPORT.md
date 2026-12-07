@@ -7,9 +7,10 @@ Bütün testler bu tarihte, bu revizyon üzerinde yeniden çalıştırıldı. Hi
 
 | # | Test | Araç | Sonuç |
 |---|---|---|---|
-| 1 | Şema ↔ tasarım amacı (netlist doğrulama) | `tools/verify.py` (KiCad netlist) | ✅ GEÇTİ — 275 bileşen |
+| 1 | Şema ↔ tasarım amacı (netlist doğrulama) | `tools/verify.py` (KiCad netlist) | ✅ GEÇTİ — 269 bileşen |
 | 2 | PCB tasarım kuralları (DRC) | KiCad 7 DRC | ✅ 0 hata, 0 bağlantısız ped, 0 footprint hatası; 6 kozmetik silk uyarısı |
-| 3 | Ek yerleşim ölçümleri | pcbnew betiği | ✅ GND dökümü tek parça (ada köprüleri `stitch_gnd.py`) |
+| 3 | Ek yerleşim ölçümleri | pcbnew betiği | ✅ GND dökümü tek grup (`stitch_gnd.py` + `gnd_tie.py`); Kelvin döngü alanı 29–31 mm² |
+| 3b | Bağımsız DRC/DFM denetimi | ayrı inceleme ajanı, kendi geometri kontrolü | Bkz. `REV031_ANALIZ.md` §10 |
 | 4 | Devre simülasyonu | ngspice | ✅ 42 / 42 (yeni: DC link ısıl ölçütü, yarım köprü anahtarlama) |
 | 5 | Haberleşme protokolü | `test_proto` (C) | ✅ 612 / 612 |
 | 6 | Kontrol birimleri | `test_units` (C) | ✅ 23 / 23 |
@@ -20,28 +21,30 @@ Bütün testler bu tarihte, bu revizyon üzerinde yeniden çalıştırıldı. Hi
 
 ## 1. Şema doğrulaması
 
-`verify.py` KiCad'in ürettiği netlist'i `tools/design.py` içindeki tasarım amacıyla karşılaştırır: açık devre, kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint. Sonuç: **GEÇTİ**, 275 bileşen. STM32F407'nin kullanılmayan pinleri tasarımda açıkça "bağlantısız" işaretlidir.
+`verify.py` KiCad'in ürettiği netlist'i `tools/design.py` içindeki tasarım amacıyla karşılaştırır: açık devre, kısa devre, tek pinli net, beslenmeyen güç neti, eksik footprint. Sonuç: **GEÇTİ**, 269 bileşen. STM32F407'nin kullanılmayan pinleri tasarımda açıkça "bağlantısız" işaretlidir.
 
 Not: KiCad 7 komut satırında ERC (elektriksel kural kontrolü) yok; bu yüzden netlist tabanlı doğrulama kullanıldı.
 
 ## 2. DRC
 
-`docs/drc_report.txt`: **0 DRC hatası, 0 bağlantısız ped, 0 footprint hatası** (KiCad 7 `kicad-cli pcb drc`, bakır dökümler doldurulmuş hâlde, 2026-12-06). **6 uyarı** (`silk_overlap`): 16 mm kondansatörlerin "+" işareti bootstrap diyotlarının silk çerçevesine değiyor. Yalnızca baskı; üretime ve elektriğe etkisi yok.
+`docs/drc_report.txt`: **0 DRC hatası, 0 bağlantısız ped, 0 footprint hatası** (KiCad 7 `kicad-cli pcb drc`, bakır dökümler doldurulmuş hâlde, 2026-12-07, dış inceleme sonrası yeniden yönlendirilmiş kart). **6 uyarı** (`silk_overlap`): 16 mm kondansatörlerin "+" işareti bootstrap diyotlarının silk çerçevesine değiyor. Yalnızca baskı; üretime ve elektriğe etkisi yok.
 
 Kurallar `.kicad_pro` içinde: en az yol/aralık **0.2 mm** (sinyal yolları 0.25 mm), 48 V netlerinde 0.6 mm aralık, +12V/+5V 0.5 mm yol, delik–delik 0.5 mm, bakır–kenar 0.5 mm, silkscreen kuralları. Tek istisna XL7015'in kendi TO-252-5 pinleri (`kicad/sem-g4-driver.kicad_dru`). Kart 2 oz bakırla sipariş edilecek; üreticinin 2 oz için en ince yol/aralık değeri sipariş öncesi teyit edilmeli.
 
-Yönlendirme sonrası elle yapılan düzeltmeler (HALL1 via çifti, SHA_N açık ucu) `REV031_ANALIZ.md` §5'te. **`tools/build.sh --pcb --force` yeniden yönlendirir ve bu düzeltmeleri siler**; yalnız `--fab` güvenlidir.
+Yönlendirme sonrası tek elle düzeltme: HALL1 hattındaki gereksiz via sıçraması kaldırıldı (SWCLK'ye 0.197 mm kalıyordu), `REV031_ANALIZ.md` §10. Diğer eski elle düzeltmeler artık betiklerde (`pair_route.py`, `stitch_gnd.py`, `gnd_tie.py`). **`tools/build.sh --pcb --force` yeniden yönlendirir ve bu düzeltmeyi siler**; yalnız `--fab` güvenlidir.
 
 ## 3. Yerleşim ölçümleri
 
 | Ölçüm | Değer |
 |---|---|
-| Yol segmenti | 2 182 (üst 1 509, alt 673), toplam 6.91 m |
-| Yol genişlikleri | 0.2 mm × 9, 0.25 mm × 1 752, 0.3 mm × 30, 0.4 mm × 2, 0.5 mm × 377, 0.6 mm × 11; güç bakırı döküm |
-| Via | 740 (0.6/0.3 mm × 410, 0.65/0.3 mm × 274, 0.8/0.4 mm × 56) |
-| GND via'sı | 437 |
+| Yol segmenti | 2 263 (üst 1 582, alt 681), toplam 6.98 m |
+| Yol genişlikleri | 0.2 mm × 6, 0.25 mm × 1 852, 0.3 mm × 30, 0.38 mm × 1, 0.4 mm × 2, 0.5 mm × 363, 0.6 mm × 9; güç bakırı döküm |
+| Via | 726 (0.6/0.3 mm × 429, 0.65/0.3 mm × 252, 0.8/0.4 mm × 45) |
+| GND via'sı | 435 |
 | MCU altındaki GND adası | Ana döküme bağlı (köprü via'sı) |
-| Bileşen | 258 footprint, 214 SMD (hepsi üst yüzde) |
+| Bileşen | 269 footprint (11 yeni hata ayıklama test noktası pedi dahil), SMD'lerin hepsi üst yüzde |
+| Şönt Kelvin döngü alanı (SHA/SHB/SHC) | 31 / 29 / 30 mm² (önce 410 / 325 / 549 mm²) |
+| Pedsiz GND döküm parçası | 24 (önce 37); 10 mm²'den küçük olanlar yalnız işlevli via'ların çevresindeki halka |
 | Dizgi dosyası (CPL) | 213 parça; BOM 80 satır |
 
 ## 4. SPICE devre simülasyonu (`sim/spice/run_spice.py`)

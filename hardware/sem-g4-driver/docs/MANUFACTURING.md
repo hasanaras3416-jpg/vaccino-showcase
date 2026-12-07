@@ -71,18 +71,39 @@ Parçaların yurt içi kaynakları, stok durumu ve yedekleri: [TEDARIK.md](TEDAR
 5. Isıl test: 10, 15, 20 A rms, fanlı ve fansız; bara, şönt ve bir kondansatör gövdesi (termokupl veya termal kamera). Ayrıntı [REV031_ANALIZ.md](REV031_ANALIZ.md) §6.
 6. Osiloskopla HIN/LIN dead-time (400 ns) ve SW düğümü aşımı (hedef < 80 V).
 
+### Hata ayıklama test noktaları (rev 0.3.1)
+
+Ø1.5 mm çıplak ped (montaj yok, BOM maliyeti yok). Koordinatlar kartın sol üst köşesinden, mm. TP6–TP9 ve TP15'in silkscreen etiketi sığmadı; yerleri bu tablodan bulunur.
+
+| TP | Net | x, y (mm) | Ne için |
+|---|---|---|---|
+| TP1–TP5 | +BATT, +12V, +5V, +3V3, GND | 40.5–52.3, 81.0 | Besleme zinciri (rev 0.3'ten beri) |
+| TP6 | ISA_OUT | 37.0, 59.0 | Faz A akım yükselteci çıkışı (1.65 V ± 23.5 mV/A) |
+| TP7 | ISB_OUT | 62.0, 59.0 | Faz B akım yükselteci çıkışı |
+| TP8 | ISC_OUT | 63.5, 62.0 | Faz C akım yükselteci çıkışı |
+| TP9 | VREF_IS | 60.5, 62.0 | 1.65 V ofset referansı |
+| TP10 | OCP_N | 60.0, 65.5 | Donanım aşırı akım çıkışı (aktif düşük) |
+| TP11 | SD_HW | 34.0, 59.0 | Gate sürücü kapatma hattı |
+| TP12 | ESTOP_OK | 103.5, 37.5 | Acil stop zinciri durumu |
+| TP13 | VBUS_SENSE | 52.5, 64.0 | DC bara gerilim bölücüsü |
+| TP14 | +3.3VA | 79.0, 64.0 | Analog 3.3 V |
+| TP15, TP16 | GND | 57.0, 64.0 ve 103.5, 47.0 | Prob toprak noktaları (ölçüm noktalarının yanında) |
+
+Hall, gaz/fren, UART, CAN ve NTC sinyalleri konnektör pinlerinden ölçülür. PWM hatları için test noktası konmadı: MCU çevresine konan 6 ped LQFP-100 fan-out'unu tıkayıp kartı yönlendirilemez yapıyordu. PWM, IR2110S'nin HIN/LIN pinlerinden (SOIC-16W) prob ile ölçülür.
+
 ## 6. Kartı yeniden yönlendirmek (Freerouting)
 
 Freerouting 2.6.0 (açık kaynak autorouter, Java 25 ister). Yerleşim veya şema değişirse:
 
 ```bash
 cd hardware/sem-g4-driver/tools
-# DİKKAT: rev 0.3.1 kartında yönlendirme sonrası elle düzeltmeler var (REV031_ANALIZ.md §5).
-# --pcb --force bunları siler; yalnızca Gerber yenilemek için ./build.sh --fab kullanın.
+# DİKKAT: rev 0.3.1 kartında yönlendirme sonrası bir elle düzeltme var (HALL1 via'sı, REV031_ANALIZ.md §10).
+# --pcb --force bunu siler; yalnızca Gerber yenilemek için ./build.sh --fab kullanın.
+# Freerouting rastgele; her çalıştırma farklı sonuç verir, sonuç DRC ile kontrol edilmeli (~40 dk).
 ./build.sh --pcb --force --fr     # yerleşim -> güç bakırı -> Freerouting -> temizlik -> pah -> GND dikiş via'ları -> DRC -> Gerber
 ```
 
-Akış: `route_power.py` güç bakırını, Kelvin bağlantılarını, MCU altındaki GND adasını ve yasak bölgeleri (net-tie köprüleri, MCU gövdesi altı) çizip kilitler. Sinyallerin hepsini Freerouting çizer (`autoroute_fr.py`, `ses_import.py`). Sonra sırasıyla `cleanup_pcb.py` (kenara çok yakın via'ları içeri alır, 0.2 mm altındaki daralmaları genişletir, boşta kalan via/yolları siler), `chamfer_corners.py` (dik köşelere 45° pah), `fix_holes.py` (delik aralığı) ve `stitch_gnd.py` (2 katmanda üst ve alt GND dökümlerini 3 mm ızgarada via'larla birleştirir) çalışır. Her adım KiCad DRC'si ile kontrol edilir.
+Akış: `route_power.py` güç bakırını, Kelvin bağlantılarını, MCU altındaki GND adasını ve yasak bölgeleri (net-tie köprüleri, MCU gövdesi altı) çizip kilitler. `pair_route.py` şönt Kelvin hatlarını (SHx_P/N) ve yükselteç girişlerini (ISx_P/N) 0.25 mm yol / 0.2 mm aralıklı bitişik çift olarak çizip kilitler. Kalan sinyallerin hepsini Freerouting çizer (`autoroute_fr.py`, `ses_import.py`; varsayılan aralık 0.2 mm, `FR_CLEARANCE=250` ile 0.25 mm denenebilir). Sonra sırasıyla `cleanup_pcb.py` (kenara çok yakın via'ları içeri alır, 0.2 mm altındaki daralmaları genişletir, boşta kalan via/yolları siler), `chamfer_corners.py` (dik köşelere 45° pah), `fix_holes.py` (delik aralığı) `stitch_gnd.py` (2 katmanda üst ve alt GND dökümlerini 3 mm ızgarada via'larla birleştirir; pedsiz 10 mm²'den küçük adacıkları beslemez, tek via'ya asılı büyük adacığa ikinci via koyar) ve `gnd_tie.py` (ana dökümden kopuk kalmış bir GND pedini izle bağlar) çalışır. Her adım KiCad DRC'si ile kontrol edilir.
 
 ## 7. Yasal / kurumsal not
 
