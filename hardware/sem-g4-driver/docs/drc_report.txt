@@ -1,31 +1,31 @@
 ** Drc report for ../kicad/sem-g4-driver.kicad_pcb **
-** Created on 2026-12-06 09:13:29 **
+** Created on 2026-12-07 01:54:57 **
 
 ** Found 6 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(117.8500 mm, 89.4100 mm): Line on F.Silkscreen
-    @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(95.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(95.1500 mm, 89.4100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(121.1500 mm, 89.4100 mm): Line on F.Silkscreen
-    @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(95.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(91.8500 mm, 89.4100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(69.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(65.8500 mm, 89.4100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(69.1550 mm, 89.3105 mm): Line on F.Silkscreen
     @(69.1500 mm, 89.4100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
-    @(65.8500 mm, 89.4100 mm): Line on F.Silkscreen
+    @(117.8500 mm, 89.4100 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(95.1500 mm, 89.4100 mm): Line on F.Silkscreen
     @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(91.8500 mm, 89.4100 mm): Line on F.Silkscreen
-    @(121.1550 mm, 89.3105 mm): Line on F.Silkscreen
+    @(121.1500 mm, 89.4100 mm): Line on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

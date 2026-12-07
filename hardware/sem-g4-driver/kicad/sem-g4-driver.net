@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/user/vaccino-showcase/hardware/sem-g4-driver/kicad/sem-g4-driver.kicad_sch")
-    (date "Sun Dec  6 22:39:48 2026")
+    (date "Mon Dec  7 01:54:25 2026")
     (tool "Eeschema 7.0.11+dfsg-1build4")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
