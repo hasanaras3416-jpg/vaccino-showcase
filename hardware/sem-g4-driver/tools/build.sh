@@ -47,6 +47,7 @@ if [[ " $* " == *" --pcb "* ]]; then
     python3 chamfer_corners.py "$B" 0.2    # second pass, smaller cut for tight spots
     python3 fix_holes.py "$B"              # drill-to-drill >= 0.5 mm (vias next to THT pins)
     python3 stitch_gnd.py "$B"             # 2 layers: tie every GND pour island to the other layer
+    python3 gnd_tie.py "$B"                # GND pads left on a fenced-in pour piece: track to the main pour
     python3 fill_zones.py "$B"
     fab
   fi

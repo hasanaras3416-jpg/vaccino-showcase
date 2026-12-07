@@ -43,14 +43,14 @@ m = re.search(r'\(padstack "Via\[0-\d\]_650:300_um"', txt)
 if m:
     j = txt.index("(attach", m.start())
     txt = txt[:m.start()] + txt[m.start():j].replace(" 600)", " 650)") + txt[j:]
-# rev 0.3.1 (dış inceleme: "bazı yerler çok yakın"): route the Default class with 0.25 mm instead of
-# the 0.2 mm DRC minimum, so the router leaves margin wherever there is room.  If that leaves nets
-# unrouted, fall back to the 0.2 mm rule.
+# rev 0.3.1 (dış inceleme: "bazı yerler çok yakın"): FR_CLEARANCE=250 routes the Default class with
+# 0.25 mm instead of the 0.2 mm DRC minimum and falls back to 0.2 mm if nets stay unrouted.  On this
+# 2-layer board three 0.25 mm runs left 23-35 connections open (MCU fan-out), so 0.2 mm is the default.
 base_txt = txt
 snap = board_path + ".pre_fr"
 import shutil
 shutil.copy(board_path, snap)
-for clr in (os.environ.get("FR_CLEARANCE", "250"), "200"):
+for clr in (os.environ.get("FR_CLEARANCE", "200"), "200"):
     txt = base_txt.replace("(clearance 200.1", "(clearance %s.1" % clr)
     open(dsn, "w", encoding="utf-8").write(txt)
     print("DSN: %s (%d locked items, inner layers = planes, Default clearance %s um)" % (dsn, n, clr))

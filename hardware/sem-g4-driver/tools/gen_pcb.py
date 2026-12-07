@@ -75,8 +75,8 @@ FIXED = {  # group -> list of (x, y, rot) in component order
     "isA": None, "isB": None, "isC": None,
     # U7 (faz A+B) iki hücrenin arasında, U8 (faz C + VREF tamponu) C hücresinin altında; ayırma
     # kondansatörleri ve VREF bölücüsü kendi yükseltecinin yanında
-    "amp": [(57.0, 70.5, 0), (95.0, 70.5, 0), (57.0, 76.2, 0), (98.2, 76.2, 0),
-            (91.8, 76.2, 0), (95.0, 76.2, 0), (101.4, 76.2, 0)],
+    "amp": [(57.0, 70.5, 0), (95.0, 70.5, 0), (57.0, 76.2, 0), (97.95, 76.2, 0),
+            (91.05, 76.2, 0), (94.5, 76.2, 0), (101.4, 76.2, 0)],
     # crystal right next to PH0/PH1 (pins 12/13, left side of the LQFP-100), load caps beside it
     "clk": [(105.0, 70.0, 90), (105.0, 64.6, 0), (105.0, 75.4, 0)],
     "swd": [(102.0, 96.0, 90)],

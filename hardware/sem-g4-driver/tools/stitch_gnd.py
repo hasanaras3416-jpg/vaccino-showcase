@@ -126,7 +126,12 @@ def main(path):
     main_g = max(groups.values(), key=lambda ks: sum(pc[k][1].Area() for k in ks))
     bridged = 0
     for ks in groups.values():
-        if ks is main_g or sum(pc[k][1].Area() for k in ks) < pcbnew.FromMM(20) ** 2 / 4:
+        has_pad = any(p.IsOnLayer(pc[k][0]) and pc[k][1].PointInside(p.GetPosition())
+                      for k in ks for p in b.GetPads() if p.GetNetCode() == gnd.GetNetCode())
+        # a group that carries a GND pad must reach the main pour whatever its size (e.g. a crystal
+        # load cap or a decoupling cap whose GND via lands in a small piece); padless leftovers
+        # below 100 mm^2 are not worth a via
+        if ks is main_g or (not has_pad and sum(pc[k][1].Area() for k in ks) < pcbnew.FromMM(20) ** 2 / 4):
             continue
         done = False
         for k in ks:
