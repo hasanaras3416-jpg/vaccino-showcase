@@ -431,7 +431,7 @@ for _ in range(2):
 # ölçülecek sinyaller.  Her biri kartta kendi netinin yakınına yerleştirilir (gen_pcb.py, "dtp").
 # Hall, gaz, UART, CAN ve NTC sinyalleri konnektör pinlerinden ölçülebildiği için ayrıca konmadı.
 # PWM hatları da konmadı: MCU çevresine konan 6 test noktası LQFP-100 fan-out'unu tıkayıp 21 bağlantıyı
-# yönlendirilemez bıraktı; PWM'ler IR2104S'nin IN / SD pinlerinden (SOIC-8, 1.27 mm) prob ile ölçülür.
+# yönlendirilemez bıraktı; PWM'ler IR2110S'nin HIN / LIN pinlerinden (SOIC-16W, 1.27 mm) prob ile ölçülür.
 DEBUG_TP = ["ISA_OUT", "ISB_OUT", "ISC_OUT", "VREF_IS", "OCP_N", "SD_HW", "ESTOP_OK",
             "VBUS_SENSE", "+3.3VA", "GND", "GND"]
 for net in DEBUG_TP:

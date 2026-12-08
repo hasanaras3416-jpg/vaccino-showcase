@@ -5,8 +5,8 @@
   (paper "A2")
   (title_block
     (title "Güç girişi ve besleme zinciri")
-    (date "2026-12-05")
-    (rev "0.3")
+    (date "2026-12-07")
+    (rev "0.3.1")
     (company "Vaccino - SEM-G4 48V/1kW BLDC/PMSM sürücü")
     (comment 1 "Otomatik üretildi: tools/gen_sch.py (kaynak: tools/design.py)")
     (comment 2 "rev 0.3: yurt içi tedarik edilebilir parçalar, 2 katman PCB"))

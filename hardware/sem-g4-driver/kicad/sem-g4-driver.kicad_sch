@@ -5,8 +5,8 @@
   (paper "A4")
   (title_block
     (title "SEM-G4 48V 1kW Motor Sürücü")
-    (date "2026-12-05")
-    (rev "0.3")
+    (date "2026-12-07")
+    (rev "0.3.1")
     (company "Vaccino"))
   (lib_symbols)
   (sheet
@@ -153,14 +153,14 @@
         (size 1.5 1.5))
       (justify left bottom))
     (uuid "77cb5ecb-bbbb-5a47-a970-ee5f0f6db3e7"))
-  (text "Güç katı: 3x IR2104S + 6x IRFB4110 (TO-220, 100 V, 3.7 mΩ) + 3x 5 mΩ şönt, TLV9062 kuvvetlendirici"
+  (text "Güç katı: 3x IR2110S + 6x IRFB4110 (TO-220, 100 V, 3.7 mΩ) + 3x 5 mΩ şönt, TLV9062 kuvvetlendirici (G = 4.7)"
     (at 22 162 0)
     (effects
       (font
         (size 1.5 1.5))
       (justify left bottom))
     (uuid "a41504cd-8185-5738-aafa-823bd5bef295"))
-  (text "Koruma: LM393 aşırı akım (45 A) / aşırı gerilim (57.5 V) + acil durdurma -> 74HC08 -> IR2104 ~SD"
+  (text "Koruma: LM393 aşırı akım (~60 A) / aşırı gerilim (57.5 V) + acil durdurma -> 74HC00 -> IR2110S SD (SD_HW)"
     (at 22 168 0)
     (effects
       (font

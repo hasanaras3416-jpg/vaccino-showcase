@@ -10,7 +10,7 @@ from kilib import get_symbol, pins
 import design
 
 PROJECT = "sem-g4-driver"
-REV, DATE = "0.3", "2026-12-05"
+REV, DATE = "0.3.1", "2026-12-07"
 GRID = 2.54
 STUB = 2.54 * 2
 _ns = _uuid.UUID("6b1f0c1e-5e4d-4c11-9a39-7c2f3e3d0a01")
@@ -339,8 +339,8 @@ def main(outdir):
     notes = [
         "SEM-G4 — Shell Eco-marathon için 48 V / 1 kW üç fazlı FOC motor sürücü",
         "MCU: STM32F407VGT6 (CAN, FPU, 3 ADC ile eş zamanlı faz akımı örnekleme)",
-        "Güç katı: 3x IR2104S + 6x IRFB4110 (TO-220, 100 V, 3.7 mΩ) + 3x 5 mΩ şönt, TLV9062 kuvvetlendirici",
-        "Koruma: LM393 aşırı akım (45 A) / aşırı gerilim (57.5 V) + acil durdurma -> 74HC08 -> IR2104 ~SD",
+        "Güç katı: 3x IR2110S + 6x IRFB4110 (TO-220, 100 V, 3.7 mΩ) + 3x 5 mΩ şönt, TLV9062 kuvvetlendirici (G = 4.7)",
+        "Koruma: LM393 aşırı akım (~60 A) / aşırı gerilim (57.5 V) + acil durdurma -> 74HC00 -> IR2110S SD (SD_HW)",
         "Besleme: XL7015 (48->12 V) -> MP1584 (12->5 V) -> AMS1117 (5->3.3 V).  Bütün parçalar yurt içi",
         "Plan, BOM ve doğrulama listesi: ../docs/PLAN.md",
     ]
