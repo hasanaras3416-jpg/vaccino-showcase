@@ -221,3 +221,27 @@ body:has(#season-intro[open]) :is(.v-hero-content,.v-hero-bottom) { opacity:0; v
 @media(max-width:900px){ .v-design .v-pathways-head { flex-direction:column; align-items:start; } .v-design-grid { grid-template-columns:1fr; } .v-design-specs { grid-template-columns:1fr 1fr; } }
 @media(max-width:520px){ .v-design-specs { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce){ .v-design-grid img { transition:none; } }
+
+/* İletişim ve sponsorluk: sayfanın kapanışı, açık zeminde tek e-posta adresi */
+.v-contact { background:#edeae4; color:#171a1d; padding:clamp(85px,11vw,160px) clamp(26px,7vw,120px); }
+.v-contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(35px,8vw,140px); align-items:start; max-width:1500px; margin:auto; }
+.v-contact h3 { font-size:clamp(3rem,6vw,7rem); font-weight:350; letter-spacing:-.07em; line-height:.96; margin:25px 0 0; }
+.v-contact h3:focus { outline:none; }
+.v-contact h3:focus-visible { outline:2px solid #95734b; outline-offset:6px; }
+.v-contact-body { display:flex; flex-direction:column; align-items:flex-start; }
+.v-contact-body p { color:#5b6061; font-size:clamp(1.02rem,1.5vw,1.25rem); line-height:1.8; max-width:590px; margin:0; }
+.v-contact .v-contact-address { display:inline-flex; align-items:center; min-height:44px; margin-top:clamp(32px,4vw,48px);
+  padding-bottom:6px; border-bottom:1px solid #191c1c; color:#171a1d; max-width:100%; overflow-wrap:anywhere;
+  font:400 clamp(1.5rem,3vw,2.75rem)/1.2 Georgia,serif; letter-spacing:-.03em; transition:color .2s,border-color .2s; }
+.v-contact .v-contact-address:hover { color:#95734b; border-color:#95734b; }
+.v-contact .v-contact-button { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:28px;
+  padding:0 30px; background:#171b1e; color:var(--v-ivory); border:1px solid #171b1e; text-transform:uppercase;
+  font-size:.74rem; letter-spacing:.15em; font-weight:650; transition:background .2s,color .2s,border-color .2s; }
+.v-contact .v-contact-button:hover { background:var(--v-champagne); border-color:var(--v-champagne); color:#111; }
+.v-contact :is(.v-contact-address,.v-contact-button):focus-visible { outline:2px solid #95734b; outline-offset:4px; }
+@media(max-width:900px){ .v-contact-grid { grid-template-columns:1fr; gap:36px; } }
+@media(max-width:600px){
+ .v-contact { padding-block:80px; }
+ .v-contact .v-contact-button { align-self:stretch; }
+}
+@media(prefers-reduced-motion:reduce){ .v-contact :is(.v-contact-address,.v-contact-button) { transition:none; } }

@@ -89,6 +89,20 @@ $('menu-scrim').onclick = () => closeMenu(true);
 $('sidebar').addEventListener('click',event=>{
   if(event.target.closest('a')) closeMenu(true);
 });
+// İletişim: hash yönlendiricisi "#iletisim" gibi bağlantıları rota sanar; bu yüzden ana sayfaya dönüp bölüme JS ile kaydırılır.
+function showContact() {
+  const section=$('v-contact');
+  if(!section)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('v-contact-title').focus({preventScroll:true});
+  section.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+}
+document.querySelectorAll('[data-contact-link]').forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();
+  if(state.route==='overview'){requestAnimationFrame(showContact);return;}
+  document.addEventListener('vaccino:route',()=>requestAnimationFrame(showContact),{once:true});
+  location.hash='#/overview';
+}));
 document.addEventListener('keydown', event => {
   if (!document.body.classList.contains('menu-open')) return;
   if (event.key === 'Escape') {event.preventDefault();closeMenu(true);}
