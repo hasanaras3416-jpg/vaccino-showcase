@@ -507,7 +507,7 @@ try{
   const a=i*Math.PI/4+Math.PI/8;
   const dog=box(.011,.012,.014,.045*Math.cos(a),.045*Math.sin(a),.174,gold,drivenHub);dog.rotation.z=a;
  }
- const pulleyZ=vehicleLayout.pulley.z, smallR=parameters.transmission.smallRadiusMm/1000, largeR=parameters.transmission.largeRadiusMm/1000;
+ const pulleyZ=vehicleLayout.pulley.z, smallR=parameters.historicalBeltConcept.smallRadiusMm/1000, largeR=parameters.historicalBeltConcept.largeRadiusMm/1000;
  function annulus(outer,inner,depth){const shape=new T.Shape();shape.absarc(0,0,outer,0,Math.PI*2,false);const hole=new T.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);shape.holes.push(hole);const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:40});g.translate(0,0,-depth/2);return g;}
  function pulley(x,r,count){
   const g=node(diffGroup,x,axleY,pulleyZ);
@@ -522,7 +522,7 @@ try{
   return g;
  }
  mesh(annulus(.036,.018,.081),machined,diffGroup,axleX,axleY,.1965);
- const smallPulley=pulley(motorX,smallR,parameters.transmission.smallTeeth),largePulley=pulley(axleX,largeR,parameters.transmission.largeTeeth);
+ const smallPulley=pulley(motorX,smallR,parameters.historicalBeltConcept.smallTeeth),largePulley=pulley(axleX,largeR,parameters.historicalBeltConcept.largeTeeth);
  const beltShape=new T.Shape(), inset=new T.Path();
  function beltOutline(path,delta){
   const a=smallR+delta,b=largeR+delta;

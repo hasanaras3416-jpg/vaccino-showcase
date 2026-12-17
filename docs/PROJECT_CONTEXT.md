@@ -1,6 +1,6 @@
 # Vaccino 2027 — Showcase Project Context
 
-**Last synchronized:** 2026-12-03  
+**Last synchronized:** 2026-12-17  
 **Status:** design direction agreed; interactive site in active development.
 
 ## Goal
@@ -27,6 +27,12 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 - Nextion display: browser-only expandable dashboard prototype; mock data, not actual serial/Nextion firmware.
 - Intro logo hover grows rather than turning white.
 - Overview hero labels fade when dragging to inspect the vehicle, with a restore action.
+
+## V12 update (2026-12-17)
+- Current design is **V12** (16 Dec 2026 STEP assembly, 595 parts). Home section 03 shows four V12 renders (`platform/assets/design/v12_*.jpg`, cropped from the engineering repo's 1600×1200 renders) and a spec list taken from the V12 drawing pack and `DEVIR/17_V12_TEST_RAPORU.md`. FEM, mass and turning radius are computed values, not physical tests.
+- The interactive 3D model is still `vaccino_v31.glb` and is labelled as the earlier concept (V3.1). No V12 GLB exists yet.
+- `parameters.chassis` holds V12 overall dimensions. The old belt/pulley values moved to `parameters.historicalBeltConcept`; only the procedural fallback drawing in `vehicle.js` reads them.
+- Links to `../inputs/*` and `../docs/simulation-architecture.md` were removed because those files are not in this repository.
 
 ## Driver Studio asset
 

@@ -5,7 +5,7 @@ const KARTLAR = [
   {sira: 3, kurum: 'TEKNOFEST', logo: 'teknofest-logo.png', ad: 'Robotaksi', alt: 'Binek otonom araç yarışması',
    stat: [['Görev', 'Otonom sürüş'], ['Parkur', 'Şehir senaryosu']],
    amac: 'Özgün araçlarda algılama, karar ve araç kontrolünü gerçek parkurda sınamak.',
-   hedef: 'Vaccino v3.1 üzerinde ZED 2i ve Hesai JT128 ile algılama, Jetson AGX Orin ile planlama ve STM32 kartlarıyla gaz, fren, direksiyon kontrolü.',
+   hedef: 'Vaccino V12 üzerinde ZED 2i ve Hesai JT128 ile algılama, Jetson AGX Orin ile planlama ve STM32 kartlarıyla gaz, fren, direksiyon kontrolü.',
    sistem: 'Kamera ve LiDAR, otonom bilgisayar, motorlu fren ve step motorlu direksiyon.',
    link: 'https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'},
   {sira: 2, kurum: 'Shell Eco-marathon', logo: 'shell-logo.png', ad: 'Autonomous Driving', alt: 'Otonom Sürüş Yarışması (ADC)',
@@ -21,7 +21,7 @@ const KARTLAR = [
    sistem: 'Diferansiyelli 48 V 1 kW motor, SEM-G4 sürücü, 15s3p LFP batarya, düşük sürtünmeli göbekler.',
    link: 'https://www.shellecomarathon.com/about/global-rules.html'},
 ];
-const SEZON = {ad: 'Vaccino v3.1', alt: 'Sezon kartı', logo: 'vaccino-logo.png', kurum: 'Vaccino', zemin: '#000000', stat: [['Kütle', '≈ 149 kg'], ['Dingil', '2000 mm'], ['Şase', '105 boru'], ['Enerji', '864 Wh']]};
+const SEZON = {ad: 'Vaccino V12', alt: 'Sezon kartı', logo: 'vaccino-logo.png', kurum: 'Vaccino', zemin: '#000000', stat: [['Boş kütle', '167,9 kg'], ['Dingil', '2000 mm'], ['Şase', '≈ 25,7 kg'], ['Enerji', '864 Wh']]};
 
 const az = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }

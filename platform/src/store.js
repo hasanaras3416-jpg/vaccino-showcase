@@ -8,7 +8,8 @@ const parameters = structuredClone(raw.parameters);
 parameters.battery.cellCount = parameters.battery.series * parameters.battery.parallel;
 parameters.battery.fullV = parameters.battery.series * parameters.battery.cellFullV;
 parameters.battery.nominalWh = parameters.battery.nominalV * parameters.battery.capacityAh;
-parameters.transmission.ratio = parameters.transmission.largeRadiusMm / parameters.transmission.smallRadiusMm;
+// Tarihsel kayış-kasnak konsepti: araçta yok, yalnız yordamsal yedek çizim için.
+parameters.historicalBeltConcept.ratio = parameters.historicalBeltConcept.largeRadiusMm / parameters.historicalBeltConcept.smallRadiusMm;
 const format = value => typeof value === 'number' ? value.toLocaleString('tr-TR', {maximumFractionDigits: 2}) : value;
 const lookup = path => path.split('.').reduce((value, key) => value?.[key], parameters);
 function resolve(value) {

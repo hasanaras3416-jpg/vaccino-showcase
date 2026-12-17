@@ -420,7 +420,7 @@ function filesAndTeam() {
   const goals=$('team-goals');
   if(goals&&!goals.querySelector('.season'))goals.prepend(seasonCards());   // Wrapped tarzı sezon kartları; ayrıntılı kayıt altta kalır
   const competitions=[
-    ['TEKNOFEST','Robotaksi','Özgün Araç Yarışması','Özgün araçlarda otonom sürüşü sınamak.','Vaccino v3.1 üzerinde algılama, karar ve araç kontrolünü birleştirmek.','ZED 2i ve Hesai JT128, Jetson AGX Orin, motorlu fren ve step motorlu direksiyon.','https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'],
+    ['TEKNOFEST','Robotaksi','Özgün Araç Yarışması','Özgün araçlarda otonom sürüşü sınamak.','Vaccino V12 üzerinde algılama, karar ve araç kontrolünü birleştirmek.','ZED 2i ve Hesai JT128, Jetson AGX Orin, motorlu fren ve step motorlu direksiyon.','https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'],
     ['Shell Eco-marathon','Autonomous Driving Competition','','Kapalı parkurda otonom sürüş görevlerini tamamlamak.','Parkur takibi ve araç kontrolünü demo ortamından araç testine taşımak.','Algılama, şerit takibi ve kontrol.',rules],
     ['Shell Eco-marathon','Mileage Challenge','','Pist üzerinde enerji verimliliğini karşılaştırmak.','Aktarma ve enerji tüketimi varsayımlarını ölçümle sınamak.','Diferansiyelli 48 V motor, SEM-G4 sürücü, 15s3p LFP batarya ve enerji modeli.',rules]
   ];

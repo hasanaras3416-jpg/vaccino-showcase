@@ -200,7 +200,7 @@ body:has(#season-intro[open]) :is(.v-hero-content,.v-hero-bottom) { opacity:0; v
 }
 @media(prefers-reduced-motion:reduce){ .v-link,.v-pathway-grid a,.v-hero-content,.v-hero-bottom { transition:none; } }
 
-/* Tasarım v8 galerisi */
+/* Tasarım V12 galerisi */
 .v-design { background:#090b0d; color:var(--v-ivory); padding:clamp(75px,9vw,125px) clamp(26px,7vw,120px); border-top:1px solid #1d2225; }
 .v-design h3 { font-size:clamp(2.8rem,5vw,6rem); line-height:1; font-weight:350; letter-spacing:-.065em; margin:16px 0 0; }
 .v-design h3 em { font-family:Georgia,serif; font-style:italic; color:var(--v-champagne); font-weight:400; }
@@ -212,5 +212,12 @@ body:has(#season-intro[open]) :is(.v-hero-content,.v-hero-bottom) { opacity:0; v
 .v-design-grid img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; transition:transform .6s ease; }
 .v-design-grid figure:hover img { transform:scale(1.02); }
 .v-design-grid figcaption { padding:.7rem 1rem; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:#8f9494; }
-@media(max-width:900px){ .v-design .v-pathways-head { flex-direction:column; align-items:start; } .v-design-grid { grid-template-columns:1fr; } }
+.v-design-specs { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0 clamp(20px,3vw,48px); margin:clamp(48px,6vw,80px) 0 0; padding:0; border-top:1px solid #23292c; }
+.v-design-specs > div { padding:18px 0 20px; border-bottom:1px solid #1d2225; }
+.v-design-specs dt { font-size:.78rem; color:#8f9494; letter-spacing:.02em; margin:0 0 6px; }
+.v-design-specs dd { margin:0; font-size:clamp(1.02rem,1.25vw,1.2rem); line-height:1.35; color:var(--v-ivory); font-variant-numeric:tabular-nums; }
+.v-design-specs dd small { display:block; margin-top:4px; font-size:.74rem; color:var(--v-champagne); }
+.v-design-note { max-width:760px; margin:26px 0 0; color:#8f9494; font-size:.82rem; line-height:1.65; }
+@media(max-width:900px){ .v-design .v-pathways-head { flex-direction:column; align-items:start; } .v-design-grid { grid-template-columns:1fr; } .v-design-specs { grid-template-columns:1fr 1fr; } }
+@media(max-width:520px){ .v-design-specs { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce){ .v-design-grid img { transition:none; } }
