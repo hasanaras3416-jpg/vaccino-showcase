@@ -1,6 +1,6 @@
 # Vaccino 2027 — Showcase Project Context
 
-**Last synchronized:** 2026-12-17  
+**Last synchronized:** 2026-12-21  
 **Status:** design direction agreed; interactive site in active development.
 
 ## Goal
@@ -15,15 +15,15 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 - Public showcase repo; hash routes and static HTML/CSS/JS ES modules.
 - The vehicle scene loads the team's **real Vaccino v3.1 CAD assembly** as a simplified GLB (`platform/assets/vehicle/vaccino_v31.glb`, ~3.7 MB, loaded lazily by `platform/src/cad-vehicle.js`). Until it loads, or if it fails, the earlier procedural model is shown. Computed checks (FEM, kinematics, interference) exist in the engineering repository; physical tests are still pending, so never present them as test results.
 - Intro uses lion/Vaccino brand asset.
-- `#/overview`: full-viewport interactive vehicle hero, lion-triggered camera approach and editorial storytelling.
+- `#/overview`: V12 render hero (since v13; see below), lion-triggered curtain reveal and editorial storytelling.
 - `#/experience/showroom`: chassis showroom. The draft exterior source remains available for future integration, while default public routes and Reset show the chassis.
 - `#/vehicle`: dedicated front three-quarter view of the chassis and wheels, with responsive framing and a matching reset.
 - `#/mechanical` and `#/electrical`: scoped 3D exhibits of each system. Electrical groups battery calculations and power distribution under separate disclosures.
 - `#/mechanical/transmission`: compare the Hub Motor and Merkezi Aktarma concepts in the shared Three.js scene. Part labels and comparison data are kept in `platform/data/project.json`.
 - `#/autonomy/simulation` and `#/autonomy/vision`: independent software exhibits. Previous perception, sensor and interface routes open Görüntü İşleme, with the corresponding technical resources expanded for the sensor and interface links.
-- `#/team/goals`, `#/inventory`: competition context and inventory. The team photo gallery and both software media showcases currently await approved media.
+- `#/team/goals`, `#/inventory`: competition context and inventory. The team photo gallery is hidden until approved media is listed.
 - Add media entries to `presentation.software[].media` or `presentation.competitionMedia` in `platform/data/project.json`. Each entry uses `type` (`image` or `video`), `src` relative to `platform/`, descriptive `alt` and an optional `caption`. Video entries can also reference a Turkish WebVTT file with `captions`.
-- `#/driver`: Driver Studio, a separate 3D equipment concept with a full-body view and close-ups of the helmet, suit and left glove. The pilot and equipment are visual concepts.
+- `#/driver`: Sürücü (formerly Driver Studio), a separate 3D equipment concept with a full-body view and close-ups of the helmet, suit and left glove. The pilot and equipment are visual concepts.
 - Nextion display: browser-only expandable dashboard prototype; mock data, not actual serial/Nextion firmware.
 - Intro logo hover grows rather than turning white.
 - Overview hero labels fade when dragging to inspect the vehicle, with a restore action.
@@ -65,3 +65,11 @@ The team captain approved publishing the real CAD as a **simplified visual GLB**
 
 ## Team's division of labor
 Real detailed structural CAD and production drawing: human CAD designer in Fusion 360. AI team: rapid website prototypes, interaction design, explanation, research and accessible visual concepts.
+
+## Visitor navigation, V12 hero and team story (v13, 2026-12-21)
+- **Menu:** Ana sayfa, Araç (`#/garage`), Mühendislik (`#/engineering`), Takım ve Yarışmalar (`#/team/goals`), İletişim (scrolls to the home contact section). Envanter (`#/inventory`), Mühendislik kararları (`#/decisions`) and Test planı (`#/tests`) are internal tools: still reachable by direct URL, not linked from the menu or the garage page.
+- **Araç page:** image cards for V12 tasarımı (scrolls to home section 03), 3B konsept modeli (önceki sürüm V3.1) and Sürücü; Showroom as a secondary link. **Mühendislik page** (new route `engineering` in `presentation.routes`): Mekanik, Elektrik, Yazılım cards; Pist ve simülasyon and Atölye ve lift as secondary links. Card images: `assets/garage/` (crops of V12 renders, line art for the 3B and Sürücü cards) and `assets/software/sensor-yerlesimi.svg`.
+- **Home hero:** a static V12 render (`assets/design/v12_hero.*`, narrow crop `v12_hero_dar.*` under 700 px) instead of the WebGL scene. Side by side above 1100 px, stacked (image above copy) at 1100 px and under. The hero links to the 3B model as "3B konsept modeli (önceki sürüm)".
+- **3D viewer loads on demand:** `vehicle.js` (WebGL and the 3.7 MB GLB) is imported only on routes that show it (`vehicle`, `mechanical`, `electrical`, `experience`) or when Sunum (Aracı Tanı) is opened. The overview no longer initializes WebGL. The intro lion now fades the curtain while the render settles in.
+- **Biz kimiz:** home section 04 with a short team description and a dated design timeline. The Takım ve Yarışmalar page shows a copy of the same block. Timeline facts come from the engineering repository (`DEVIR/KRONOLOJI.md`, `export/vaccino_v12/OKU_BENI.md`, `DEVIR/17_V12_TEST_RAPORU.md`); add a milestone only when it is dated there.
+- **Team photos:** drop files into `platform/assets/team/` and list them in `presentation.competitionMedia` (see the README in that folder). While the list is empty the gallery section is hidden; no placeholder text is shown.

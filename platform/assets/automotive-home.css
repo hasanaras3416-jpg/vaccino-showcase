@@ -150,7 +150,7 @@ body:has(#season-intro[open]) :is(.v-hero-content,.v-hero-bottom) { opacity:0; v
 .v-pathway-grid a:first-child { padding-left:0; }
 .v-pathway-grid a:last-child { border-right:0; }
 .v-pathway-grid a:hover { background:#1a1f22; }
-.v-pathway-grid small { color:var(--v-champagne); letter-spacing:.18em; font-size:.72rem; }
+.v-pathway-grid small { color:var(--v-champagne); letter-spacing:.18em; font-size:.72rem; text-transform:uppercase; }
 .v-pathway-grid strong { margin-top:auto; font-size:clamp(1.65rem,2.5vw,3rem); font-weight:400; letter-spacing:-.05em; }
 .v-pathway-grid p { color:#9fa4a4; font-size:.92rem; max-width:270px; margin-top:14px; line-height:1.65; }
 .v-pathway-grid .v-arrow { margin-top:18px; font-size:1.35rem; color:var(--v-champagne); }
@@ -245,3 +245,89 @@ body:has(#season-intro[open]) :is(.v-hero-content,.v-hero-bottom) { opacity:0; v
  .v-contact .v-contact-button { align-self:stretch; }
 }
 @media(prefers-reduced-motion:reduce){ .v-contact :is(.v-contact-address,.v-contact-button) { transition:none; } }
+
+/* V12 ilk ekran (v13): ışıklı stüdyo render'ı sağda, koyu zemine yumuşak geçiş. 3B model bu ekranda yüklenmez. */
+body[data-route="overview"] .studio-home > .v-hero { isolation:isolate; }
+.v-hero-visual {
+  position:absolute; inset:0 0 0 40%; z-index:0; margin:0; pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,rgb(0 0 0 / 12%) 6%,rgb(0 0 0 / 45%) 12%,rgb(0 0 0 / 82%) 18%,#000 24%),linear-gradient(to bottom,transparent 0,rgb(0 0 0 / 40%) 7%,#000 16%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,rgb(0 0 0 / 12%) 6%,rgb(0 0 0 / 45%) 12%,rgb(0 0 0 / 82%) 18%,#000 24%),linear-gradient(to bottom,transparent 0,rgb(0 0 0 / 40%) 7%,#000 16%);
+  mask-composite:intersect;
+}
+.v-hero-visual picture,.v-hero-visual img { display:block; width:100%; height:100%; }
+.v-hero-visual img { object-fit:cover; object-position:55% 50%; transform-origin:65% 55%;
+  animation:v-hero-in 1.6s cubic-bezier(.2,.7,.2,1) .15s both; }
+/* Açılış perdesi açıkken bekler; perde kalkarken render yerine oturur. */
+body:has(#season-intro[open]:not(.season-revealing)) .v-hero-visual img { animation-play-state:paused; }
+@keyframes v-hero-in { from { opacity:0; transform:scale(1.04); } to { opacity:1; transform:none; } }
+.v-hero-visual figcaption { position:absolute; right:var(--hero-gutter); bottom:30px; margin:0; color:#5d6366; font-size:.72rem; letter-spacing:.03em; }
+.v-hero .v-hero-bottom { justify-content:flex-start; }
+.v-hero-content .v-hero-3d { pointer-events:auto; display:inline-flex; align-items:center; min-height:44px; margin-top:12px;
+  color:rgb(245 242 237 / 66%); font-size:.84rem; text-decoration:underline; text-decoration-color:rgb(245 242 237 / 30%);
+  text-underline-offset:.32em; transition:color .2s; }
+.v-hero-content .v-hero-3d:hover { color:var(--v-champagne); text-decoration-color:currentColor; }
+@media(max-width:1100px){
+  body[data-route="overview"] .studio-home > .v-hero { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; padding-top:94px; }
+  .v-hero-visual { position:relative; inset:auto; flex:1 0 clamp(260px,50svh,620px); margin:0 calc(-1 * var(--hero-gutter)) clamp(4px,1.5vh,18px);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 78%,transparent 100%); -webkit-mask-composite:source-over;
+    mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 78%,transparent 100%); mask-composite:add; }
+  .v-hero-visual img { object-position:55% 62%; }
+  .v-hero-visual figcaption,.v-hero .v-hero-bottom { display:none; }
+  .v-hero-content { width:100%; }
+}
+@media(max-width:700px){ .v-hero-visual img { object-position:50% 50%; } }
+@media(max-width:600px){
+  body[data-route="overview"] .studio-home > .v-hero { padding-top:75px; padding-bottom:40px; }
+  .v-hero-visual { flex-basis:clamp(240px,40svh,420px); }
+}
+@media(prefers-reduced-motion:reduce){ .v-hero-visual img { animation:none; } .v-hero-content .v-hero-3d { transition:none; } }
+
+/* Biz kimiz ve tasarım yolculuğu (ana sayfa; Takım sayfasında kopyası) */
+.v-story { background:#0d1012; color:var(--v-ivory); padding:clamp(85px,11vw,150px) clamp(26px,7vw,120px); border-top:1px solid #1d2225; }
+.v-story-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(35px,8vw,140px); align-items:start; max-width:1500px; margin:auto; }
+.v-story .v-section-number { color:var(--v-champagne); }
+.v-story h3 { font-size:clamp(3rem,6vw,7rem); font-weight:350; letter-spacing:-.07em; line-height:.96; margin:25px 0 0; }
+.v-story h3:focus { outline:none; }
+.v-story h3:focus-visible { outline:2px solid var(--v-champagne); outline-offset:6px; }
+.v-story-lead { margin:0; max-width:590px; color:#c9c6bf; font-size:clamp(1.02rem,1.5vw,1.25rem); line-height:1.8; }
+.v-timeline-title { margin:clamp(44px,5vw,64px) 0 20px; color:var(--v-ivory); font-size:1rem; font-weight:600; letter-spacing:0; }
+.v-timeline { list-style:none; margin:0; padding:0; max-width:620px; border-left:1px solid #2c3236; }
+.v-timeline li { position:relative; padding:0 0 24px 28px; }
+.v-timeline li:last-child { padding-bottom:0; }
+.v-timeline li::before { content:""; position:absolute; left:-4px; top:.42em; width:7px; height:7px; border-radius:50%; background:#3d4448; }
+.v-timeline li.is-current::before { background:var(--v-champagne); box-shadow:0 0 0 4px rgb(203 185 139 / 16%); }
+.v-timeline time { display:block; color:#8f9494; font-size:.78rem; font-variant-numeric:tabular-nums; }
+.v-timeline p { margin:4px 0 0; color:#b9b6af; font-size:.98rem; line-height:1.6; }
+.v-timeline strong { margin-right:.45em; color:var(--v-ivory); font-weight:600; }
+.team-story { max-width:760px; margin:0 0 clamp(2.5rem,6vw,4.5rem); }
+.team-story-title { margin:0 0 .9rem; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:400; letter-spacing:-.04em; }
+.team-story .v-story-lead { font-size:clamp(1rem,1.3vw,1.12rem); }
+.team-story .v-timeline-title { margin-top:2.2rem; }
+@media(max-width:900px){ .v-story-grid { grid-template-columns:1fr; gap:36px; } }
+
+/* Araç ve Mühendislik sayfaları: görselli yönlendirme kartları */
+.route-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,3vw,40px) clamp(16px,2vw,28px); }
+.route-cards.is-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.route-card { display:flex; flex-direction:column; min-width:0; color:var(--v-ivory); text-decoration:none; }
+.route-card.is-wide { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; gap:clamp(20px,3vw,48px); }
+.route-card-media { display:block; overflow:hidden; aspect-ratio:4 / 3; background:#111417; border:1px solid #23292c; }
+.route-card.is-wide .route-card-media { aspect-ratio:16 / 9; }
+.route-card-media picture,.route-card-media img { display:block; width:100%; height:100%; }
+.route-card-media img { object-fit:cover; transition:transform .6s ease; }
+.route-card-media.is-art img { object-fit:contain; }
+.route-card:hover .route-card-media img { transform:scale(1.02); }
+.route-card-copy { display:block; padding:18px 2px 0; }
+.route-card.is-wide .route-card-copy { padding:0 0 6px; }
+.route-card-copy small { display:block; margin-bottom:6px; color:var(--v-champagne); font-size:.8rem; }
+.route-card-copy h2 { margin:0; color:var(--v-ivory); font-size:clamp(1.6rem,2.4vw,2.5rem); font-weight:400; letter-spacing:-.04em; line-height:1.1; transition:color .2s; }
+.route-card.is-wide .route-card-copy h2 { font-size:clamp(2rem,3.6vw,3.6rem); }
+.route-card-copy p { margin:10px 0 0; max-width:40ch; color:#a7abab; font-size:.95rem; line-height:1.6; }
+.route-card:hover .route-card-copy h2 { color:var(--v-champagne); }
+.route-card:focus-visible { outline:2px solid var(--v-champagne); outline-offset:5px; }
+@media(max-width:900px){
+  .route-cards,.route-cards.is-three { grid-template-columns:1fr; }
+  .route-card.is-wide { grid-template-columns:1fr; gap:0; }
+  .route-card.is-wide .route-card-copy { padding:18px 2px 0; }
+}
+@media(prefers-reduced-motion:reduce){ .route-card-media img,.route-card-copy h2 { transition:none; } }

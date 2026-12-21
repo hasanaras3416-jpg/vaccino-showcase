@@ -21,7 +21,7 @@
 .season-pack-year{font-size:clamp(4rem,13vw,5.6rem);font-weight:800;letter-spacing:-.06em;line-height:.85}
 .season-pack-title{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
 .season-pack-team{font-size:.9rem}
-.season-pack-count{position:absolute;right:22px;bottom:24px;font-size:.85rem;font-weight:600}
+.season-pack-count{position:absolute;right:22px;top:22px;font-size:.85rem;font-weight:600}
 .season-pack.is-open .season-pack-strip{transform:translate(110%,-40%) rotate(14deg);opacity:0}
 .season-pack.is-open .season-pack-face{animation:sc-pack-out .7s .25s forwards}
 @keyframes sc-pack-out{to{transform:translateY(18%) scale(.96);opacity:0}}
