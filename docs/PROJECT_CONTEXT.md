@@ -29,7 +29,7 @@ A polished public-facing digital presentation for Vaccino, an electric student c
 - Overview hero labels fade when dragging to inspect the vehicle, with a restore action.
 
 ## V12 update (2026-12-17)
-- Current design is **V12** (16 Dec 2026 STEP assembly, 595 parts). Home section 03 shows four V12 renders (`platform/assets/design/v12_*.jpg`, cropped from the engineering repo's 1600×1200 renders) and a spec list taken from the V12 drawing pack and `DEVIR/17_V12_TEST_RAPORU.md`. FEM, mass and turning radius are computed values, not physical tests.
+- Current design is **V12** (16 Dec 2026 STEP assembly, 595 parts). Home section 03 shows five V12 renders (`platform/assets/design/v12_*.webp`, cut out from the engineering repo's 1600×1200 renders; see v14 below) and a spec list taken from the V12 drawing pack and `DEVIR/17_V12_TEST_RAPORU.md`. FEM, mass and turning radius are computed values, not physical tests.
 - The interactive 3D model is still `vaccino_v31.glb` and is labelled as the earlier concept (V3.1). No V12 GLB exists yet.
 - `parameters.chassis` holds V12 overall dimensions. The old belt/pulley values moved to `parameters.historicalBeltConcept`; only the procedural fallback drawing in `vehicle.js` reads them.
 - Links to `../inputs/*` and `../docs/simulation-architecture.md` were removed because those files are not in this repository.
@@ -73,3 +73,9 @@ Real detailed structural CAD and production drawing: human CAD designer in Fusio
 - **3D viewer loads on demand:** `vehicle.js` (WebGL and the 3.7 MB GLB) is imported only on routes that show it (`vehicle`, `mechanical`, `electrical`, `experience`) or when Sunum (Aracı Tanı) is opened. The overview no longer initializes WebGL. The intro lion now fades the curtain while the render settles in.
 - **Biz kimiz:** home section 04 with a short team description and a dated design timeline. The Takım ve Yarışmalar page shows a copy of the same block. Timeline facts come from the engineering repository (`DEVIR/KRONOLOJI.md`, `export/vaccino_v12/OKU_BENI.md`, `DEVIR/17_V12_TEST_RAPORU.md`); add a milestone only when it is dated there.
 - **Team photos:** drop files into `platform/assets/team/` and list them in `presentation.competitionMedia` (see the README in that folder). While the list is empty the gallery section is hidden; no placeholder text is shown.
+
+## Dark-background renders (v14, 2026-12-21)
+- The V12 renders used on the site are **transparent WebP cut-outs**: the light grey studio backdrop and its shadows were removed and replaced by a soft contact/floor shadow baked into the image. The dark backdrop and the faint light behind the car come from CSS (`.scene-slot` gradient in the hero, `.v-design-grid figure` and `.route-card-media:not(.is-art)` gradient for gallery and cards). Do not add JPG copies of the light-background renders back.
+- Files: `assets/design/v12_hero.webp` (1920×1440) and `v12_hero_dar.webp` (1080×900) for the hero; gallery `v12_on34`, `v12_arka34`, `v12_arka`, `v12_on`, `v12_detay_arka` (.webp, 16:9); `assets/garage/mekanik.webp`, `elektrik.webp`. `v12_on34.jpg` stays as the opaque link-preview (og/twitter) image, composited on the dark backdrop.
+- The side render `v12_yan` is no longer used: it shows coloured CAD parts and backdrop seen through the wheels. The Araç page's V12 card uses the rear three-quarter cut-out.
+- Sources: `export/vaccino_v12/goruntu/*.png` in the engineering repository. The cut-outs were made with a colour/gradient flood fill from the image border and edge matting, not by hand; regenerate them the same way when the renders change.

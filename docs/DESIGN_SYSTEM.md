@@ -15,7 +15,7 @@ A site that looks like a **premium automotive design studio made it**, not a sch
 - No indiscriminate gradients, glowing neon borders, stacked generic cards, unnecessary spinners or random decorative icons.
 
 ## Home hero
-- Present the current V12 design as a large studio render (CAD render of the 16 Dec 2026 assembly). Above 1100 px the render sits on the right and fades into the graphite background on its left and top edges; the copy stays on the dark side. At 1100 px and under, the render is a full-bleed band under the top bar and above the copy, fading at its bottom edge.
+- Present the current V12 design as a large studio render (CAD render of the 16 Dec 2026 assembly). The render is a transparent cut-out with its own soft floor shadow; the graphite backdrop and a faint light behind the car come from CSS, so no light studio background is ever visible. Above 1100 px the car sits on the right and the copy stays on the dark side. At 1100 px and under, the render is a full-bleed band under the top bar and above the copy.
 - The render settles in once (fade and slight scale), when the intro curtain lifts; no motion with reduced motion.
 - Keep a clear secondary link to the interactive 3D model, labelled honestly as the previous version. Do not load WebGL on the home page.
 - Keep the vehicle and editorial typography as the two main elements. Reserve champagne for small accents and focus cues.
