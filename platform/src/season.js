@@ -26,12 +26,14 @@ export function initializeSeason(logo) {
     if(focus)document.getElementById('menu-toggle').focus({preventScroll:true});
   }
   start.onclick=()=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish();
-    // Ana sayfa ilk ekranı V12 render'ı: siyah perde açılırken render yerine oturur (CSS), sonra yazılar gelir.
+    const api=window.vaccino;
+    if(!api || matchMedia('(prefers-reduced-motion: reduce)').matches)return finish();
+    api.setStudioPose({az:-1.32,el:.16,rad:8.5,target:[0,.36,0]},0);
     intro.classList.add('season-revealing');
     start.disabled=true;
     skip.focus();
-    setTimeout(()=>finish({reset:false}),1150);
+    // Close the dialog after the final camera frame has been rendered.
+    api.resetHomeView(2700,()=>requestAnimationFrame(()=>finish({reset:false})));
   };
   skip.onclick=()=>finish();
   intro.addEventListener('cancel',event=>{

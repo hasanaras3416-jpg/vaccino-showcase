@@ -825,15 +825,8 @@
         "id": "garage",
         "label": "Araç",
         "title": "Araç",
-        "simple": "Güncel V12 tasarımı, etkileşimli 3B konsept modeli ve sürücü ekipmanı.",
+        "simple": "Vaccino V12’yi ve mühendislik sistemlerini keşfet.",
         "technical": "Vaccino V12 tasarımı ve teknik sistem kayıtları."
-      },
-      {
-        "id": "engineering",
-        "label": "Mühendislik",
-        "title": "Mühendislik",
-        "simple": "Mekanik, elektrik ve yazılım sistemlerini 3B model ve şemalar üzerinden incele.",
-        "technical": "Şase, süspansiyon, fren, aktarma, güç dağıtımı ve otonom yazılım."
       },
       {
         "id": "overview",
@@ -886,7 +879,7 @@
       },
       {
         "id": "team",
-        "label": "Takım ve Yarışmalar",
+        "label": "Takım & Yarışmalar",
         "title": "Birlikte tasarla. Birlikte ilerle.",
         "simple": "Disiplinleri, yarış hedeflerini ve kaynak dosyalarını bir arada gör.",
         "technical": "Takım çalışma alanları / yarış hedefleri / özgün kaynak kayıtları."

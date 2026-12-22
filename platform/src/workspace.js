@@ -49,12 +49,12 @@ function renderTabs() {
 }
 function updateHeading() {
   const route = routes.find(r => r.id === state.route);
-  $('screen-title').textContent = ({overview:'Vaccino stüdyosu',vehicle:'3B konsept modeli',mechanical:'Mekanik',electrical:'Elektrik',autonomy:'Yazılım',driver:'Sürücü',team:'Takım ve Yarışmalar',inventory:'Envanter'})[state.route] || route?.title || 'Vaccino';
+  $('screen-title').textContent = ({overview:'Vaccino stüdyosu',vehicle:'3B Model',mechanical:'Mekanik',electrical:'Elektrik',autonomy:'Yazılım',driver:'Driver',team:'Yarışmalar',inventory:'Envanter'})[state.route] || route?.title || 'Vaccino';
   $('breadcrumb').textContent = $('screen-title').textContent;
   const descriptions={overview:'',autonomy:'',mechanical:'Aracı oluşturan mekanik sistemleri 3B yerleşim üzerinden incele.',electrical:'Enerji, kontrol ve yardımcı sistemleri 3B yerleşim üzerinden incele.'};
   $('screen-description').textContent = descriptions[state.route] ?? route?.simple ?? (state.route==='driver'?'Pilot ekipmanı / konsept görselleştirme':'');
   $('footer-context').textContent = `${record.revision} / v${record.uiVersion}`;
-  document.title = `${route?.label || 'Sürücü'} — Vaccino 26/27`;
+  document.title = `${route?.label || 'Driver'} — Vaccino 26/27`;
 }
 function closeMenu(returnFocus = false) {
   document.body.classList.remove('menu-open');
@@ -89,27 +89,18 @@ $('menu-scrim').onclick = () => closeMenu(true);
 $('sidebar').addEventListener('click',event=>{
   if(event.target.closest('a')) closeMenu(true);
 });
-// Ana sayfa bölümleri: hash yönlendiricisi "#iletisim" gibi bağlantıları rota sanar; bu yüzden ana sayfaya dönüp bölüme JS ile kaydırılır.
-// data-contact-link iletişime, data-home-section="<başlık id>" o başlığın bölümüne gider.
-function showHomeSection(headingId) {
-  const heading=$(headingId);
-  const section=heading?.closest('section');
+// İletişim: hash yönlendiricisi "#iletisim" gibi bağlantıları rota sanar; bu yüzden ana sayfaya dönüp bölüme JS ile kaydırılır.
+function showContact() {
+  const section=$('v-contact');
   if(!section)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  heading.tabIndex=-1;
-  heading.focus({preventScroll:true});
+  $('v-contact-title').focus({preventScroll:true});
   section.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
 }
-document.querySelectorAll('[data-contact-link],[data-home-section]').forEach(link=>link.addEventListener('click',event=>{
+document.querySelectorAll('[data-contact-link]').forEach(link=>link.addEventListener('click',event=>{
   event.preventDefault();
-  const target=link.dataset.homeSection||'v-contact-title';
-  if(state.route==='overview'){requestAnimationFrame(()=>showHomeSection(target));return;}
-  const onRoute=event=>{
-    if(event.detail.route!=='overview')return;   // aradaki başka bir rota olayını (ör. 3B yüklemesi) atla
-    document.removeEventListener('vaccino:route',onRoute);
-    requestAnimationFrame(()=>showHomeSection(target));
-  };
-  document.addEventListener('vaccino:route',onRoute);
+  if(state.route==='overview'){requestAnimationFrame(showContact);return;}
+  document.addEventListener('vaccino:route',()=>requestAnimationFrame(showContact),{once:true});
   location.hash='#/overview';
 }));
 document.addEventListener('keydown', event => {
@@ -372,8 +363,7 @@ function navigate({focusHeading=false}={}) {
   if(state.route!=='mechanical'||state.sub!=='transmission')state.drivetrain='central';
   document.body.dataset.route=state.route;document.body.dataset.sub=state.sub;
   document.querySelectorAll('[data-screen]').forEach(screen=>{screen.hidden=screen.dataset.screen!==state.route;});
-  const menuRoute=['vehicle','driver'].includes(state.route)||(state.route==='experience'&&state.sub==='showroom')?'garage':['mechanical','electrical','autonomy','experience'].includes(state.route)?'engineering':state.route;
-  document.querySelectorAll('.primary-nav a').forEach(a=>{if(a.dataset.route===menuRoute)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelectorAll('.primary-nav a').forEach(a=>{if(a.dataset.route===(['vehicle','mechanical','electrical','autonomy','experience','decisions','tests'].includes(state.route)?'garage':state.route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   document.querySelectorAll('.subnav a').forEach(a=>{if(a.closest('[data-screen]')?.dataset.screen===state.route&&a.dataset.sub===state.sub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   const slot=document.querySelector(`[data-slot="${state.route}"]`);
   if(slot){slot.insertBefore(viewer,state.route==='overview'?$('v-hero-restore'):null);viewer.hidden=false;viewer.dataset.context=state.route;}
@@ -439,25 +429,10 @@ function filesAndTeam() {
   $('file-list').replaceChildren(...record.presentation.files.map(file=>{
     const a=link('',file.path);a.download='';const name=make('span');name.append(make('b',file.name),make('small',file.note));a.append(make('span',file.type,'file-type'),name,make('span','↗','file-arrow'));return a;
   }));
-  // Takım fotoğrafları: dosyalar assets/team/ altına, kayıtlar project.json › presentation.competitionMedia listesine eklenir.
-  // Liste boşken bölüm hiç gösterilmez (boş çerçeve veya "içerik eklenecek" yazısı yok).
-  const teamPhotos=record.presentation.competitionMedia??[];
-  $('competition-gallery').hidden=!teamPhotos.length;
-  if(teamPhotos.length)$('competition-media').replaceChildren(mediaFrame(teamPhotos,'gallery-media'));
+  $('competition-media').replaceChildren(mediaFrame(record.presentation.competitionMedia,'gallery-media'));
   const rules='https://www.shellecomarathon.com/about/global-rules.html';
   const goals=$('team-goals');
   if(goals&&!goals.querySelector('.season'))goals.prepend(seasonCards());   // Wrapped tarzı sezon kartları; ayrıntılı kayıt altta kalır
-  // "Biz kimiz" ve tasarım yolculuğu: tek kaynak ana sayfadaki bölüm; Takım sayfasına kopyası konur.
-  const story=document.querySelector('.v-story-body');
-  if(goals&&story&&!goals.querySelector('.team-story')){
-    const copy=story.cloneNode(true);
-    copy.className='team-story';
-    copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
-    const sub=copy.querySelector('.v-timeline-title');
-    if(sub){const h3=make('h3',sub.textContent,sub.className);sub.replaceWith(h3);}
-    copy.prepend(make('h2','Biz kimiz','team-story-title'));
-    goals.prepend(copy);
-  }
   const competitions=[
     ['TEKNOFEST','Robotaksi','Özgün Araç Yarışması','Özgün araçlarda otonom sürüşü sınamak.','Vaccino V12 üzerinde algılama, karar ve araç kontrolünü birleştirmek.','ZED 2i ve Hesai JT128, Jetson AGX Orin, motorlu fren ve step motorlu direksiyon.','https://www.teknofest.org/tr/yarismalar/robotaksi-binek-otonom-arac-yarismasi/'],
     ['Shell Eco-marathon','Autonomous Driving Competition','','Kapalı parkurda otonom sürüş görevlerini tamamlamak.','Parkur takibi ve araç kontrolünü demo ortamından araç testine taşımak.','Algılama, şerit takibi ve kontrol.',rules],
@@ -504,47 +479,23 @@ window.addEventListener('hashchange',()=>navigate({focusHeading:true}));
 document.body.dataset.data='ready';
 const logo=loadBrandLogo();
 const finishSeasonSetup=initializeSeason(logo);
-// 3B araç görüntüleyicisi (WebGL + 3,7 MB CAD GLB) yalnız onu kullanan bir sayfada yüklenir.
-// Ana sayfanın ilk ekranı V12 render'ıdır; ziyaretçi 3B sayfaya ya da sunuma geçtiğinde görüntüleyici bir kez başlatılır.
-const viewerRoutes=new Set(['vehicle','mechanical','electrical','experience']);
-let vehicleLoading=null;
-function reportViewerFailure(error){
-  console.error(error);
-  if(document.querySelector('[data-viewer-error]'))return;
-  const message=paragraph('3B görüntüleyici açılamadı. Sayfayı yenileyin.','noscript');
-  message.setAttribute('role','alert');message.dataset.viewerError='';
-  document.querySelector('.app-shell').before(message);
+const vehicle=await import('./vehicle.js');
+if(!Object.hasOwn(vehicle,'vehicleApi')||
+  (document.body.dataset.webgl==='ready'&&
+    (typeof vehicle.vehicleApi?.applyDrivetrain!=='function'||typeof vehicle.vehicleApi?.drivetrainTransitioning!=='function'))){
+  throw new Error(`Vaccino 3B görüntüleyici sürümü uyuşmuyor: ${import.meta.url}`);
 }
-function loadVehicle(){
-  vehicleLoading??=(async()=>{
-    const vehicle=await import('./vehicle.js');
-    if(!Object.hasOwn(vehicle,'vehicleApi')||
-      (document.body.dataset.webgl==='ready'&&
-        (typeof vehicle.vehicleApi?.applyDrivetrain!=='function'||typeof vehicle.vehicleApi?.drivetrainTransitioning!=='function'))){
-      throw new Error(`Vaccino 3B görüntüleyici sürümü uyuşmuyor: ${import.meta.url}`);
-    }
-    ({inspect:inspectPart,vehicleApi}=vehicle);
-    vehicleApi?.applyDrivetrain({immediate:true});
-    syncViewerControls({closeSettings:false});
-    syncDrivetrainPanel();
-    applySceneFocus();
-    const {initializePresentation}=await import('./presentation.js');initializePresentation();
-    const brandLogo=await logo;
-    if(brandLogo)document.querySelector('.presentation-brand')?.prepend(brandLogo.cloneNode());
-    // Görüntüleyiciden önce kurulan dinleyiciler (deneyim ortamı, parça listesi) güncel rotayı yeniden alsın.
-    document.dispatchEvent(new CustomEvent('vaccino:route',{detail:{route:state.route,sub:state.sub}}));
-    document.dispatchEvent(new Event('vaccino:resize'));
-  })();
-  return vehicleLoading;
-}
-// Sunum 3B sahneyi kullanır: görüntüleyici henüz yoksa önce yüklenir, sonra sunum açılır.
-// initializePresentation bu düğmeye kendi işleyicisini bağlar; bu işleyici yalnız ilk tıklama içindir.
-$('presentation-enter').onclick=()=>loadVehicle().then(()=>window.vaccinoPresentation?.start()).catch(reportViewerFailure);
-if(viewerRoutes.has(state.route))await loadVehicle();
-document.addEventListener('vaccino:route',event=>{
-  if(viewerRoutes.has(event.detail.route)&&!vehicleLoading)loadVehicle().catch(reportViewerFailure);
-});
+({inspect:inspectPart,vehicleApi}=vehicle);
+vehicleApi?.applyDrivetrain({immediate:true});
+syncDrivetrainPanel();
+applySceneFocus();
+const {initializePresentation}=await import('./presentation.js');initializePresentation();
 const {initializeExperienceUI}=await import('./experience-ui.js');initializeExperienceUI();
+const brandLogo=await logo;
+if(brandLogo){
+  const presentationBrand=document.querySelector('.presentation-brand');
+  presentationBrand?.prepend(brandLogo.cloneNode());
+}
 await finishSeasonSetup();
 document.body.dataset.app='ready';
 document.body.dataset.readyMs=String(performance.now());

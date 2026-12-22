@@ -70,7 +70,7 @@ export function seasonCards() {
   const paket = h('div', 'season-pack'); paket.tabIndex = 0; paket.setAttribute('role', 'button'); paket.setAttribute('aria-label', 'Paketi aç');
   const serit = h('div', 'season-pack-strip');
   const yuz = h('div', 'season-pack-face');
-  yuz.append(h('span', 'season-pack-year', '2027'), h('strong', 'season-pack-title', 'Yarışma kartları'), h('span', 'season-pack-team', 'Vaccino · Urban Concept'), h('span', 'season-pack-count', `${KARTLAR.length} yarışma, 1 sezon kartı`));
+  yuz.append(h('span', 'season-pack-year', '2027'), h('strong', 'season-pack-title', 'Yarışma kartları'), h('span', 'season-pack-team', 'Vaccino · Urban Concept'), h('span', 'season-pack-count', '4 kart'));
   paket.append(serit, yuz);
 
   // deste

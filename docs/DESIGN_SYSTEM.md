@@ -15,10 +15,10 @@ A site that looks like a **premium automotive design studio made it**, not a sch
 - No indiscriminate gradients, glowing neon borders, stacked generic cards, unnecessary spinners or random decorative icons.
 
 ## Home hero
-- Present the current V12 design as a large studio render (CAD render of the 16 Dec 2026 assembly). The render is a transparent cut-out with its own soft floor shadow; the graphite backdrop and a faint light behind the car come from CSS, so no light studio background is ever visible. Above 1100 px the car sits on the right and the copy stays on the dark side. At 1100 px and under, the render is a full-bleed band under the top bar and above the copy.
-- The render settles in once (fade and slight scale), when the intro curtain lifts; no motion with reduced motion.
-- Keep a clear secondary link to the interactive 3D model, labelled honestly as the previous version. Do not load WebGL on the home page.
-- Keep the vehicle and editorial typography as the two main elements. Reserve champagne for small accents and focus cues.
+- Present the Vaccino v3.1 CAD vehicle (chassis, suspension, wheels and installed systems) in the lower front three-quarter view. The home scene has a warm key light, a cool rim light and soft fill over a graphite backdrop. Keep the draft exterior shell and its controls out of the default views until the exterior design is ready.
+- Render the hero in a single viewport-wide canvas. Compose the vehicle to the right of the copy on desktop and above it at 900 px and under by shifting the camera projection and fitting the model bounds. Copy is an overlay. Only its links and the restore button capture pointer input.
+- Keep the vehicle and editorial typography as the two main elements. Use the existing Showroom and Engineering links, and reserve champagne for small accents and focus cues.
+- The lion reveal moves from a distant pose to the composed home view. Close the intro after the last camera frame and leave navigation closed. Keep vertical scrolling available on touch screens, share the inspection state across mouse, touch and keyboard, and show the static illustration when WebGL is unavailable.
 
 ## Functional UX
 - Mouse drag, touch drag and keyboard orbit or zoom hide the hero copy and reveal the restore control. Restore returns to the composed view and focuses the viewer. Escape restores the introduction when the viewer has focus.
@@ -40,7 +40,7 @@ A site that looks like a **premium automotive design studio made it**, not a sch
 - Give 3B Model its own front three-quarter chassis view. Fit it to the viewport using the chassis and wheel bounds. Route entry and Reset share that pose.
 - Put automatic graphics quality, contact shadows and advanced angles in the viewer settings disclosure. Keep reset and the relevant animation within reach. Use native keyboard behavior and return focus to Settings when Escape closes the disclosure.
 - Give Simülasyon and Görüntü İşleme independent routes. Each page has an introduction, a media showcase and concise engineering notes. Preserve sensor and interface records in Technical Resources.
-- Use the same media frame for competition photos. Hide the team gallery while it has no media; never show an empty slot on visitor pages. Add team-provided media in the project record with descriptive alt text and captions where available.
+- Use the same media frame for competition photos. Empty frames say “İçerik eklenecek.” Add team-provided media in the project record with descriptive alt text and captions where available.
 
 ## Drivetrain configurator
 - Keep a single vehicle canvas in Mechanical › Aktarma. Give Hub Motor and Merkezi Aktarma a compact keyboard-operable selector. Show the selected concept and its evaluation status above its component links and keep the detailed comparison in a disclosure.
